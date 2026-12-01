@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Secrets — never commit
+.env
+
+# Local database & SQLite WAL/SHM sidecars
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Logs
+*.log

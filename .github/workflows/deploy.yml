@@ -32,6 +32,7 @@ jobs:
             --exclude='_gen-pages.js' \
             --exclude='node_modules' \
             --exclude='vercel.json' \
+            --exclude='server' \
             -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes" \
             ./ ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:/var/www/wgih-staging/
 
@@ -44,6 +45,6 @@ jobs:
             "set -e
             mkdir -p ~/backups
             cp -a /var/www/wgih ~/backups/wgih-\$(date +%Y%m%d-%H%M%S)
-            rsync -a --delete --exclude='.git' --exclude='.github' /var/www/wgih-staging/ /var/www/wgih/
+            rsync -a --delete --exclude='.git' --exclude='.github' --exclude='server' /var/www/wgih-staging/ /var/www/wgih/
             sudo systemctl reload nginx
             echo Deployed: \$(git -C /var/www/wgih-staging log --oneline -1 2>/dev/null || echo ok)"
