@@ -54,8 +54,9 @@ const run = db.transaction(() => {
     display_order: 1, published: 1, status: 'active',
   });
 
-  // Admin
-  ensureUser({ username: 'admin', email: 'admin@wgih.net', password: 'admin123!', role: 'admin' });
+  // Admin. Email differs from the Super Admin's (admin@wgih.net) to avoid a
+  // unique-email collision; the login username is still "admin" per the spec.
+  ensureUser({ username: 'admin', email: 'admin.sample@wgih.net', password: 'admin123!', role: 'admin' });
 
   // Ethiopia Country Representative — assigned to the ethiopia country record.
   const repId = ensureUser({ username: 'Ethiopia', email: 'rep.ethiopia@wgih.net', password: 'Ethiopia123', role: 'country_rep', countryId: 'ethiopia' });
