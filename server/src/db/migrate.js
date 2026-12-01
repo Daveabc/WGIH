@@ -28,6 +28,61 @@ const HOMEPAGE_SECTIONS = [
   ['partners', 'Our Partners', 10],
 ];
 
+/**
+ * Rebuild the users table to make `email` optional and add `phone` /
+ * `phone_verified`, for databases created before those existed. SQLite cannot
+ * drop a NOT NULL constraint in place, so we rebuild: create the new shape,
+ * copy every row (ids preserved so all FKs stay valid), swap, re-index.
+ * Guarded (only runs if `phone` is missing) and transactional with a row-count
+ * check that aborts the swap on any mismatch.
+ */
+function rebuildUsersForPhone() {
+  const cols = db.prepare('PRAGMA table_info(users)').all();
+  if (!cols.length) return;                       // fresh DB: schema.sql already made the new shape
+  if (cols.some((c) => c.name === 'phone')) return; // already migrated
+
+  db.pragma('foreign_keys = OFF');
+  const run = db.transaction(() => {
+    db.exec(`
+      CREATE TABLE users_new (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        username TEXT NOT NULL UNIQUE,
+        email TEXT UNIQUE,
+        phone TEXT UNIQUE,
+        password_hash TEXT NOT NULL,
+        role_id INTEGER NOT NULL,
+        country_id TEXT,
+        full_name TEXT,
+        status TEXT NOT NULL DEFAULT 'active',
+        must_change_password INTEGER NOT NULL DEFAULT 0,
+        email_verified INTEGER NOT NULL DEFAULT 0,
+        phone_verified INTEGER NOT NULL DEFAULT 0,
+        created_by INTEGER,
+        created_at TEXT NOT NULL DEFAULT (datetime('now')),
+        updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+        FOREIGN KEY (role_id) REFERENCES roles(id),
+        FOREIGN KEY (country_id) REFERENCES countries(id) ON DELETE SET NULL,
+        FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE SET NULL
+      )`);
+    db.exec(`
+      INSERT INTO users_new (id, username, email, password_hash, role_id, country_id,
+                             full_name, status, must_change_password, email_verified, created_by, created_at, updated_at)
+      SELECT id, username, email, password_hash, role_id, country_id,
+             full_name, status, must_change_password, email_verified, created_by, created_at, updated_at
+      FROM users`);
+    const before = db.prepare('SELECT COUNT(*) n FROM users').get().n;
+    const after = db.prepare('SELECT COUNT(*) n FROM users_new').get().n;
+    if (before !== after) throw new Error(`users rebuild aborted: row count ${before} != ${after}`);
+    db.exec('DROP TABLE users');
+    db.exec('ALTER TABLE users_new RENAME TO users');
+    db.exec('CREATE INDEX IF NOT EXISTS idx_users_role ON users(role_id)');
+    db.exec('CREATE INDEX IF NOT EXISTS idx_users_country ON users(country_id)');
+  });
+  run();
+  db.pragma('foreign_keys = ON');
+  console.log('[migrate] rebuilt users table: email now optional, phone added');
+}
+
 /** Add a column only if the table exists and the column is missing. */
 function ensureColumn(table, column, ddl) {
   const exists = db.prepare(
@@ -44,6 +99,9 @@ function ensureColumn(table, column, ddl) {
 function migrate() {
   const schema = fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8');
   db.exec(schema);
+
+  // Make email optional + add phone for pre-existing databases.
+  rebuildUsersForPhone();
 
   // Additive migrations for pre-existing content tables (approval workflow).
   const CONTENT_TABLES = [

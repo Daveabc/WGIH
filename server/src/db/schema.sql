@@ -33,10 +33,15 @@ CREATE TABLE IF NOT EXISTS countries (
 );
 
 -- ---------- Users ----------
+-- email and phone are each optional and unique. A member may register with
+-- either one (SQLite treats multiple NULLs as distinct, so many accounts can
+-- have NULL email or NULL phone without violating UNIQUE). At least one contact
+-- is required — enforced in the application layer.
 CREATE TABLE IF NOT EXISTS users (
   id                   INTEGER PRIMARY KEY AUTOINCREMENT,
   username             TEXT NOT NULL UNIQUE,
-  email                TEXT NOT NULL UNIQUE,
+  email                TEXT UNIQUE,
+  phone                TEXT UNIQUE,
   password_hash        TEXT NOT NULL,
   role_id              INTEGER NOT NULL,
   country_id           TEXT,                       -- set for country_rep
@@ -44,6 +49,7 @@ CREATE TABLE IF NOT EXISTS users (
   status               TEXT NOT NULL DEFAULT 'active',  -- active | suspended | pending
   must_change_password INTEGER NOT NULL DEFAULT 0,
   email_verified       INTEGER NOT NULL DEFAULT 0,
+  phone_verified       INTEGER NOT NULL DEFAULT 0,
   created_by           INTEGER,                    -- actor user id (admin-created accounts)
   created_at           TEXT NOT NULL DEFAULT (datetime('now')),
   updated_at           TEXT NOT NULL DEFAULT (datetime('now')),

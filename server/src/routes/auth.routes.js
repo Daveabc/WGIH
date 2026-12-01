@@ -22,18 +22,42 @@ function establishSession(req, user) {
   });
 }
 
-// POST /api/auth/register  (public — always creates a member)
+// POST /api/auth/register  (public — always creates a member; email OR phone)
 router.post('/register', authLimiter, async (req, res, next) => {
   try {
-    const { username, email, password } = req.body || {};
-    const result = await authService.register({ username, email, password }, clientIp(req));
+    const { username, email, phone, password } = req.body || {};
+    const result = await authService.register({ username, email, phone, password }, clientIp(req));
     res.status(201).json({
       ok: true,
       user: result.user,
       requiresVerification: result.requiresVerification,
-      // Surface how a verification code was delivered, honestly (email vs server-log).
+      // Surface how a verification code was delivered, honestly (email/sms vs server-log).
       verificationDelivery: result.verification ? result.verification.via : null,
     });
+  } catch (err) { next(err); }
+});
+
+// POST /api/auth/forgot-password  — step 1: request a reset code.
+// Always returns a generic success so account existence is not revealed.
+router.post('/forgot-password', authLimiter, async (req, res, next) => {
+  try {
+    const { identifier } = req.body || {};
+    const result = await authService.requestPasswordReset(identifier, clientIp(req));
+    res.json({
+      ok: true,
+      message: 'If an account matches, a reset code has been sent.',
+      // Honest hint about delivery channel/mode when a code was actually issued.
+      delivery: result.issued && result.delivery ? result.delivery.via : null,
+    });
+  } catch (err) { next(err); }
+});
+
+// POST /api/auth/reset-password  — step 2: verify code + set new password.
+router.post('/reset-password', authLimiter, (req, res, next) => {
+  try {
+    const { identifier, code, newPassword } = req.body || {};
+    authService.resetPassword({ identifier, code, newPassword }, clientIp(req));
+    res.json({ ok: true, message: 'Password updated. You can now log in.' });
   } catch (err) { next(err); }
 });
 
@@ -78,10 +102,11 @@ router.post('/change-password', requireAuth, (req, res, next) => {
 // PATCH /api/auth/profile
 router.patch('/profile', requireAuth, (req, res, next) => {
   try {
-    const { username, email, fullName } = req.body || {};
-    const updated = authService.updateProfile(req.session.user.id, { username, email, fullName }, clientIp(req));
+    const { username, email, phone, fullName } = req.body || {};
+    const updated = authService.updateProfile(req.session.user.id, { username, email, phone, fullName }, clientIp(req));
     req.session.user.username = updated.username;
     req.session.user.email = updated.email;
+    req.session.user.phone = updated.phone;
     res.json({ ok: true, user: req.session.user });
   } catch (err) { next(err); }
 });

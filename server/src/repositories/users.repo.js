@@ -17,17 +17,20 @@ const SELECT_WITH_ROLE = `
 const byId = db.prepare(`${SELECT_WITH_ROLE} WHERE u.id = ?`);
 const byUsername = db.prepare(`${SELECT_WITH_ROLE} WHERE u.username = ?`);
 const byEmail = db.prepare(`${SELECT_WITH_ROLE} WHERE u.email = ?`);
+const byPhone = db.prepare(`${SELECT_WITH_ROLE} WHERE u.phone = ?`);
+// For password reset: match a single identifier against username, email or phone.
+const byIdentifier = db.prepare(`${SELECT_WITH_ROLE} WHERE u.username = @v OR u.email = @v OR u.phone = @v`);
 
 const insert = db.prepare(
-  `INSERT INTO users (username, email, password_hash, role_id, country_id, full_name, status, must_change_password, email_verified, created_by)
-   VALUES (@username, @email, @password_hash, @role_id, @country_id, @full_name, @status, @must_change_password, @email_verified, @created_by)`
+  `INSERT INTO users (username, email, phone, password_hash, role_id, country_id, full_name, status, must_change_password, email_verified, phone_verified, created_by)
+   VALUES (@username, @email, @phone, @password_hash, @role_id, @country_id, @full_name, @status, @must_change_password, @email_verified, @phone_verified, @created_by)`
 );
 
 const updatePassword = db.prepare(
   "UPDATE users SET password_hash = ?, must_change_password = 0, updated_at = datetime('now') WHERE id = ?"
 );
 const updateProfile = db.prepare(
-  "UPDATE users SET username = @username, email = @email, full_name = @full_name, updated_at = datetime('now') WHERE id = @id"
+  "UPDATE users SET username = @username, email = @email, phone = @phone, full_name = @full_name, updated_at = datetime('now') WHERE id = @id"
 );
 const updateStatus = db.prepare(
   "UPDATE users SET status = ?, updated_at = datetime('now') WHERE id = ?"
@@ -78,12 +81,17 @@ module.exports = {
   getById: (id) => byId.get(id),
   getByUsername: (username) => byUsername.get(username),
   getByEmail: (email) => byEmail.get(email),
+  getByPhone: (phone) => byPhone.get(phone),
+  getByIdentifier: (v) => byIdentifier.get({ v }),
   create: (row) => insert.run({
+    email: null,
+    phone: null,
     full_name: null,
     country_id: null,
     status: 'active',
     must_change_password: 0,
     email_verified: 0,
+    phone_verified: 0,
     created_by: null,
     ...row,
   }),

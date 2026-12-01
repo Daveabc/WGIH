@@ -81,7 +81,9 @@
     ov.addEventListener('click', (e) => {
       if (e.target === ov || e.target.closest('[data-auth-close]')) return close();
       const tab = e.target.closest('[data-auth-tab]');
-      if (tab) render(tab.dataset.authTab);
+      if (tab) return render(tab.dataset.authTab);
+      const goto = e.target.closest('[data-auth-goto]');
+      if (goto) { e.preventDefault(); render(goto.dataset.authGoto); }
     });
     return ov;
   }
@@ -93,22 +95,52 @@
     el.textContent = text || '';
   }
 
+  const TITLES = { login: 'Log in', register: 'Create your account', forgot: 'Reset your password', reset: 'Enter reset code', change: 'Change password' };
+
   function render(mode) {
     const ov = ensureModal();
-    ov.querySelector('#wa-title').textContent = mode === 'register' ? 'Create your account' : 'Log in';
+    ov.querySelector('#wa-title').textContent = TITLES[mode] || 'Log in';
+    // Tabs only make sense for login/register; hide them elsewhere.
+    const tabs = ov.querySelector('.wa-tabs');
+    tabs.style.display = (mode === 'login' || mode === 'register') ? 'flex' : 'none';
     ov.querySelectorAll('[data-auth-tab]').forEach((b) => b.classList.toggle('active', b.dataset.authTab === mode));
     const form = ov.querySelector('#wgih-auth-form');
+
     if (mode === 'register') {
       form.innerHTML = `
         <label>Username</label><input name="username" required autocomplete="username">
-        <label>Email</label><input name="email" type="email" required autocomplete="email">
+        <label>Email <span style="font-weight:400;color:#8aa;">(or use phone below)</span></label>
+        <input name="email" type="email" autocomplete="email" placeholder="you@example.com">
+        <label>Phone <span style="font-weight:400;color:#8aa;">(optional, e.g. +251…)</span></label>
+        <input name="phone" type="tel" autocomplete="tel" placeholder="+251911223344">
         <label>Password</label><input name="password" type="password" required minlength="8" autocomplete="new-password">
-        <button class="wa-submit" type="submit">Create account</button>`;
+        <button class="wa-submit" type="submit">Create account</button>
+        <p style="font-size:12px;color:#8aa;margin-top:10px;text-align:center;">Provide an email or a phone number — at least one is required.</p>`;
+    } else if (mode === 'forgot') {
+      form.innerHTML = `
+        <label>Username, email, or phone</label>
+        <input name="identifier" required autocomplete="username" placeholder="your account identifier">
+        <button class="wa-submit" type="submit">Send reset code</button>
+        <p style="font-size:13px;text-align:center;margin-top:12px;"><a href="#" data-auth-goto="login" style="color:#0b6e4f;">Back to login</a></p>`;
+    } else if (mode === 'reset') {
+      form.innerHTML = `
+        <label>Username, email, or phone</label>
+        <input name="identifier" required value="${escapeHtml(pendingIdentifier)}" placeholder="your account identifier">
+        <label>Reset code</label><input name="code" required inputmode="numeric" placeholder="6-digit code">
+        <label>New password</label><input name="newPassword" type="password" required minlength="8" autocomplete="new-password">
+        <button class="wa-submit" type="submit">Set new password</button>
+        <p style="font-size:13px;text-align:center;margin-top:12px;"><a href="#" data-auth-goto="forgot" style="color:#0b6e4f;">Resend code</a></p>`;
+    } else if (mode === 'change') {
+      form.innerHTML = `
+        <label>Current password</label><input name="currentPassword" type="password" required autocomplete="current-password">
+        <label>New password</label><input name="newPassword" type="password" required minlength="8" autocomplete="new-password">
+        <button class="wa-submit" type="submit">Update password</button>`;
     } else {
       form.innerHTML = `
         <label>Username</label><input name="username" required autocomplete="username">
         <label>Password</label><input name="password" type="password" required autocomplete="current-password">
-        <button class="wa-submit" type="submit">Log in</button>`;
+        <button class="wa-submit" type="submit">Log in</button>
+        <p style="font-size:13px;text-align:center;margin-top:12px;"><a href="#" data-auth-goto="forgot" style="color:#0b6e4f;">Forgot password?</a></p>`;
     }
     setMsg('');
     form.onsubmit = (e) => submit(e, mode);
@@ -116,17 +148,33 @@
     if (first) setTimeout(() => first.focus(), 30);
   }
 
+  let pendingIdentifier = '';
+
   async function submit(e, mode) {
     e.preventDefault();
     const payload = Object.fromEntries(new FormData(e.target).entries());
     const btn = e.target.querySelector('.wa-submit');
     btn.disabled = true;
-    setMsg(mode === 'register' ? 'Creating account…' : 'Logging in…');
+    const busy = { login: 'Logging in…', register: 'Creating account…', forgot: 'Sending…', reset: 'Updating…', change: 'Updating…' };
+    setMsg(busy[mode] || 'Working…');
     try {
       if (mode === 'register') {
         await api('POST', '/auth/register', payload);
         setMsg('Account created. You can now log in.');
         render('login');
+      } else if (mode === 'forgot') {
+        const r = await api('POST', '/auth/forgot-password', payload);
+        pendingIdentifier = payload.identifier || '';
+        render('reset');
+        setMsg(deliveryNote(r.delivery, 'A reset code has been sent if the account exists.'));
+      } else if (mode === 'reset') {
+        await api('POST', '/auth/reset-password', payload);
+        setMsg('Password updated. You can now log in.');
+        render('login');
+      } else if (mode === 'change') {
+        await api('POST', '/auth/change-password', payload);
+        setMsg('Password changed successfully.');
+        setTimeout(close, 900);
       } else {
         const r = await api('POST', '/auth/login', payload);
         onLoggedIn(r.user);
@@ -134,13 +182,22 @@
       }
     } catch (err) {
       if (err.message === 'csrf' || err.status === undefined) {
-        setMsg('Login is unavailable on this preview. Please use https://wgih.net.', 'error');
+        setMsg('This action is unavailable on this preview. Please use https://wgih.net.', 'error');
       } else {
         setMsg(err.message || 'Something went wrong.', 'error');
       }
     } finally {
       btn.disabled = false;
     }
+  }
+
+  // Honest note about how a code went out (email / sms / server log when no
+  // provider is configured).
+  function deliveryNote(via, fallback) {
+    if (via === 'email') return 'A reset code has been emailed to you.';
+    if (via === 'sms') return 'A reset code has been texted to your phone.';
+    if (via === 'log') return 'Delivery is not configured yet — ask the administrator for your reset code.';
+    return fallback;
   }
 
   function open(mode) { ensureModal(); render(mode || 'login'); document.getElementById('wgih-auth-ov').classList.add('open'); }
@@ -151,8 +208,11 @@
     const box = document.querySelector('.auth-buttons');
     if (!box || !user) return;
     const dash = dashboardFor(user.role);
+    // Logged-in header: dashboard link, a Change-password action (available any
+    // time, repeatable), and Logout.
     box.innerHTML = `
       <a href="${dash}" class="login-btn" title="${user.role}"><i class="fas fa-user-circle"></i> ${escapeHtml(user.username)}</a>
+      <a href="#" class="register-btn" data-auth-change title="Change password"><i class="fas fa-key"></i></a>
       <a href="#" class="register-btn" data-auth-logout>Logout</a>`;
   }
 
@@ -174,8 +234,6 @@
   }
 
   document.addEventListener('click', (e) => {
-    const login = e.target.closest('.login-btn');
-    const register = e.target.closest('.register-btn');
     const logout = e.target.closest('[data-auth-logout]');
     if (logout) {
       e.preventDefault();
@@ -184,6 +242,13 @@
         .finally(() => location.reload());
       return;
     }
+    // Change password — available any time while logged in (handle before the
+    // generic register-btn branch, since this link shares that class).
+    const change = e.target.closest('[data-auth-change]');
+    if (change) { e.preventDefault(); open('change'); return; }
+
+    const login = e.target.closest('.login-btn');
+    const register = e.target.closest('.register-btn');
     if (login && login.getAttribute('href') === '#') { e.preventDefault(); open('login'); }
     else if (register && register.getAttribute('href') === '#') { e.preventDefault(); open('register'); }
   });

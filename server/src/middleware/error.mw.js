@@ -6,12 +6,17 @@ const { AuthError } = require('../services/auth.service');
 const STATUS = {
   invalid_username: 400,
   invalid_email: 400,
+  invalid_phone: 400,
+  contact_required: 400,
   weak_password: 400,
   username_taken: 409,
   email_taken: 409,
+  phone_taken: 409,
   invalid_credentials: 401,
   account_suspended: 403,
   email_unverified: 403,
+  contact_unverified: 403,
+  invalid_reset: 400,
   not_found: 404,
 };
 
