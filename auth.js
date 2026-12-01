@@ -1,15 +1,43 @@
-/* WGIH frontend auth — progressive enhancement for the Login/Register header
-   buttons. Talks to the Node/Express API at /api/* (same origin, behind Nginx).
-   No framework; reuses the existing .modal/.sheet styles.
-
-   If the API is unreachable (e.g. the static-only Vercel preview), the buttons
-   fail gracefully with a clear message rather than throwing. */
+/* WGIH frontend auth — clicking the header Login/Register opens a small, fully
+   self-contained popup (its own injected CSS, so it looks right on every page
+   regardless of which stylesheet that page loads). Talks to the API at /api/*.
+   If the API is unreachable (e.g. a static-only preview) it shows a clear note
+   instead of throwing. */
 
 (function () {
   'use strict';
 
   const API = '/api';
   let csrfToken = null;
+
+  // ---- Inject popup styles once (no dependency on styles.css / pages.css) ----
+  function ensureStyles() {
+    if (document.getElementById('wgih-auth-style')) return;
+    const css = `
+      #wgih-auth-ov{position:fixed;inset:0;background:rgba(6,20,30,.55);display:none;align-items:center;justify-content:center;z-index:99999;padding:18px;}
+      #wgih-auth-ov.open{display:flex;}
+      #wgih-auth-ov .wa-box{background:#fff;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.3);width:min(380px,100%);padding:22px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;}
+      #wgih-auth-ov .wa-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;}
+      #wgih-auth-ov h3{margin:0;font-size:19px;color:#0b3b4a;}
+      #wgih-auth-ov .wa-x{border:none;background:none;font-size:24px;line-height:1;cursor:pointer;color:#8aa;padding:0 2px;}
+      #wgih-auth-ov .wa-tabs{display:flex;gap:8px;margin:14px 0 6px;}
+      #wgih-auth-ov .wa-tab{flex:1;border:1px solid #d5e4dc;background:#fff;color:#2c4a44;font-weight:700;font-size:14px;border-radius:9px;padding:9px;cursor:pointer;}
+      #wgih-auth-ov .wa-tab.active{background:#0b6e4f;border-color:#0b6e4f;color:#fff;}
+      #wgih-auth-ov label{display:block;font-size:12.5px;font-weight:700;color:#16324a;margin:12px 0 4px;}
+      #wgih-auth-ov input{width:100%;box-sizing:border-box;border:1px solid #d5e4dc;border-radius:9px;padding:10px 12px;font-size:14px;background:#fbfdfc;}
+      #wgih-auth-ov input:focus{outline:none;border-color:#0b6e4f;}
+      #wgih-auth-ov .wa-submit{width:100%;margin-top:16px;border:none;background:#0b6e4f;color:#fff;font-weight:700;font-size:15px;border-radius:9px;padding:11px;cursor:pointer;}
+      #wgih-auth-ov .wa-submit:hover{background:#054d36;}
+      #wgih-auth-ov .wa-submit:disabled{opacity:.6;cursor:default;}
+      #wgih-auth-ov .wa-msg{display:none;margin-top:12px;font-size:13px;border-radius:8px;padding:9px 11px;}
+      #wgih-auth-ov .wa-msg.show{display:block;}
+      #wgih-auth-ov .wa-msg.ok{background:#e3f6ec;color:#11814e;}
+      #wgih-auth-ov .wa-msg.err{background:#fde4e1;color:#b3261e;}`;
+    const style = document.createElement('style');
+    style.id = 'wgih-auth-style';
+    style.textContent = css;
+    document.head.appendChild(style);
+  }
 
   async function getCsrf() {
     if (csrfToken) return csrfToken;
@@ -23,74 +51,64 @@
     const headers = { 'Content-Type': 'application/json' };
     if (method !== 'GET') headers['x-csrf-token'] = await getCsrf();
     const res = await fetch(`${API}${pathname}`, {
-      method,
-      headers,
-      credentials: 'include',
+      method, headers, credentials: 'include',
       body: body ? JSON.stringify(body) : undefined,
     });
     let data = {};
-    try { data = await res.json(); } catch (_) { /* no body */ }
+    try { data = await res.json(); } catch (_) {}
     if (!res.ok) throw Object.assign(new Error(data.message || 'Request failed'), { data, status: res.status });
     return data;
   }
 
-  // ---- Modal construction (built once, reused) ----
+  // ---- Popup construction (built once, reused) ----
   function ensureModal() {
-    let modal = document.getElementById('auth-modal');
-    if (modal) return modal;
-    modal = document.createElement('div');
-    modal.id = 'auth-modal';
-    modal.className = 'modal';
-    modal.innerHTML = `
-      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="auth-title">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
-          <h3 id="auth-title" style="margin:0;"></h3>
-          <button type="button" data-auth-close aria-label="Close"
-            style="border:none;background:none;font-size:22px;cursor:pointer;color:#5d7380;">&times;</button>
+    let ov = document.getElementById('wgih-auth-ov');
+    if (ov) return ov;
+    ensureStyles();
+    ov = document.createElement('div');
+    ov.id = 'wgih-auth-ov';
+    ov.innerHTML = `
+      <div class="wa-box" role="dialog" aria-modal="true" aria-labelledby="wa-title">
+        <div class="wa-head"><h3 id="wa-title">Log in</h3><button type="button" class="wa-x" data-auth-close aria-label="Close">&times;</button></div>
+        <div class="wa-tabs">
+          <button type="button" class="wa-tab" data-auth-tab="login">Login</button>
+          <button type="button" class="wa-tab" data-auth-tab="register">Register</button>
         </div>
-        <div data-auth-tabs style="display:flex;gap:8px;margin:12px 0 4px;">
-          <button type="button" class="btn btn-ghost" data-auth-tab="login">Login</button>
-          <button type="button" class="btn btn-ghost" data-auth-tab="register">Register</button>
-        </div>
-        <form id="auth-form"></form>
-        <p class="note" data-auth-msg style="display:none;margin-top:12px;"></p>
+        <form id="wgih-auth-form"></form>
+        <div class="wa-msg" data-auth-msg></div>
       </div>`;
-    document.body.appendChild(modal);
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal || e.target.closest('[data-auth-close]')) close();
+    document.body.appendChild(ov);
+    ov.addEventListener('click', (e) => {
+      if (e.target === ov || e.target.closest('[data-auth-close]')) return close();
       const tab = e.target.closest('[data-auth-tab]');
       if (tab) render(tab.dataset.authTab);
     });
-    return modal;
+    return ov;
   }
 
   function setMsg(text, kind) {
-    const el = document.querySelector('#auth-modal [data-auth-msg]');
+    const el = document.querySelector('#wgih-auth-ov [data-auth-msg]');
     if (!el) return;
-    el.style.display = text ? 'block' : 'none';
+    el.className = 'wa-msg' + (text ? ' show ' + (kind === 'error' ? 'err' : 'ok') : '');
     el.textContent = text || '';
-    el.style.color = kind === 'error' ? '#b3261e' : '#0b6e4f';
   }
 
   function render(mode) {
-    const modal = ensureModal();
-    modal.querySelector('#auth-title').textContent = mode === 'register' ? 'Create your WGIH account' : 'Log in to WGIH';
-    modal.querySelectorAll('[data-auth-tab]').forEach((b) => {
-      b.classList.toggle('btn-green', b.dataset.authTab === mode);
-      b.classList.toggle('btn-ghost', b.dataset.authTab !== mode);
-    });
-    const form = modal.querySelector('#auth-form');
+    const ov = ensureModal();
+    ov.querySelector('#wa-title').textContent = mode === 'register' ? 'Create your account' : 'Log in';
+    ov.querySelectorAll('[data-auth-tab]').forEach((b) => b.classList.toggle('active', b.dataset.authTab === mode));
+    const form = ov.querySelector('#wgih-auth-form');
     if (mode === 'register') {
       form.innerHTML = `
         <label>Username</label><input name="username" required autocomplete="username">
         <label>Email</label><input name="email" type="email" required autocomplete="email">
         <label>Password</label><input name="password" type="password" required minlength="8" autocomplete="new-password">
-        <button class="btn btn-green" type="submit" style="margin-top:14px;width:100%;">Create account</button>`;
+        <button class="wa-submit" type="submit">Create account</button>`;
     } else {
       form.innerHTML = `
         <label>Username</label><input name="username" required autocomplete="username">
         <label>Password</label><input name="password" type="password" required autocomplete="current-password">
-        <button class="btn btn-green" type="submit" style="margin-top:14px;width:100%;">Log in</button>`;
+        <button class="wa-submit" type="submit">Log in</button>`;
     }
     setMsg('');
     form.onsubmit = (e) => submit(e, mode);
@@ -100,9 +118,8 @@
 
   async function submit(e, mode) {
     e.preventDefault();
-    const fd = new FormData(e.target);
-    const payload = Object.fromEntries(fd.entries());
-    const btn = e.target.querySelector('button[type="submit"]');
+    const payload = Object.fromEntries(new FormData(e.target).entries());
+    const btn = e.target.querySelector('.wa-submit');
     btn.disabled = true;
     setMsg(mode === 'register' ? 'Creating account…' : 'Logging in…');
     try {
@@ -117,7 +134,7 @@
       }
     } catch (err) {
       if (err.message === 'csrf' || err.status === undefined) {
-        setMsg('Accounts are not available on this preview. Please use https://wgih.net.', 'error');
+        setMsg('Login is unavailable on this preview. Please use https://wgih.net.', 'error');
       } else {
         setMsg(err.message || 'Something went wrong.', 'error');
       }
@@ -126,15 +143,8 @@
     }
   }
 
-  function open(mode) {
-    ensureModal();
-    render(mode || 'login');
-    document.getElementById('auth-modal').classList.add('open');
-  }
-  function close() {
-    const modal = document.getElementById('auth-modal');
-    if (modal) modal.classList.remove('open');
-  }
+  function open(mode) { ensureModal(); render(mode || 'login'); document.getElementById('wgih-auth-ov').classList.add('open'); }
+  function close() { const ov = document.getElementById('wgih-auth-ov'); if (ov) ov.classList.remove('open'); }
 
   // ---- Header state ----
   function onLoggedIn(user) {
@@ -142,13 +152,11 @@
     if (!box || !user) return;
     const dash = dashboardFor(user.role);
     box.innerHTML = `
-      <a href="${dash}" class="login-btn" title="${user.role}">
-        <i class="fas fa-user-circle"></i> ${escapeHtml(user.username)}</a>
+      <a href="${dash}" class="login-btn" title="${user.role}"><i class="fas fa-user-circle"></i> ${escapeHtml(user.username)}</a>
       <a href="#" class="register-btn" data-auth-logout>Logout</a>`;
   }
 
   function dashboardFor(role) {
-    // Dashboards are later-phase pages; link ahead so the header is meaningful.
     if (role === 'super_admin' || role === 'admin') return 'admin.html';
     if (role === 'country_rep') return 'rep.html';
     return 'account.html';
@@ -161,11 +169,8 @@
   async function refreshHeader() {
     try {
       const r = await fetch(`${API}/auth/me`, { credentials: 'include' });
-      if (r.ok) {
-        const data = await r.json();
-        if (data.user) onLoggedIn(data.user);
-      }
-    } catch (_) { /* API absent (e.g. Vercel preview) — leave default buttons */ }
+      if (r.ok) { const data = await r.json(); if (data.user) onLoggedIn(data.user); }
+    } catch (_) { /* API absent — leave default buttons */ }
   }
 
   document.addEventListener('click', (e) => {
@@ -179,12 +184,10 @@
         .finally(() => location.reload());
       return;
     }
-    // Only intercept the placeholder header buttons (href="#"), not real links.
     if (login && login.getAttribute('href') === '#') { e.preventDefault(); open('login'); }
     else if (register && register.getAttribute('href') === '#') { e.preventDefault(); open('register'); }
   });
 
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-
   document.addEventListener('DOMContentLoaded', refreshHeader);
 })();
