@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Representative Dashboard | WGIH</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dash">
+    <div class="dash-top">
+        <div class="brand"><img src="images/wgih-logo.png" alt="WGIH"> WGIH Representative</div>
+        <div class="who"><span data-who></span> <a href="#" data-logout><i class="fas fa-right-from-bracket"></i> Logout</a></div>
+    </div>
+    <div class="dash-wrap">
+        <nav class="dash-side">
+            <button data-view="overview" class="active"><i class="fas fa-gauge"></i> Overview</button>
+            <button data-view="profile-country"><i class="fas fa-flag"></i> Country Profile</button>
+            <button data-view="companies"><i class="fas fa-industry"></i> Companies</button>
+            <button data-view="opportunities"><i class="fas fa-handshake"></i> Opportunities</button>
+            <button data-view="programs"><i class="fas fa-graduation-cap"></i> Programs</button>
+            <button data-view="events"><i class="fas fa-calendar-days"></i> Events</button>
+            <button data-view="articles"><i class="fas fa-newspaper"></i> News</button>
+            <button data-view="announcements"><i class="fas fa-bullhorn"></i> Announcements</button>
+            <button data-view="galleries"><i class="fas fa-images"></i> Gallery</button>
+            <button data-view="account"><i class="fas fa-user"></i> My Account</button>
+        </nav>
+        <main class="dash-main">
+            <div class="dash-msg" data-msg></div>
+
+            <section class="view active" data-view-panel="overview">
+                <h1>Overview <span data-country-label style="font-size:14px;color:#5a726c;"></span></h1>
+                <p class="sub">Your country's activity and submission status.</p>
+                <div class="stat-row" data-stats></div>
+            </section>
+
+            <section class="view" data-view-panel="profile-country">
+                <h1>Country Profile</h1>
+                <p class="sub">Update your country office information. Visible on the public site once published by an admin.</p>
+                <div class="panel-card"><div data-country-form></div></div>
+            </section>
+
+            <section class="view" data-view-panel="companies"><h1>Companies</h1><p class="sub">Companies and organizations in your country.</p><div class="panel-card"><button class="dbtn dbtn-green" data-new="companies"><i class="fas fa-plus"></i> Add company</button></div><div class="panel-card"><div data-list="companies"></div></div></section>
+            <section class="view" data-view-panel="opportunities"><h1>Opportunities</h1><p class="sub">Local business and investment opportunities.</p><div class="panel-card"><button class="dbtn dbtn-green" data-new="opportunities"><i class="fas fa-plus"></i> Add opportunity</button></div><div class="panel-card"><div data-list="opportunities"></div></div></section>
+            <section class="view" data-view-panel="programs"><h1>Programs</h1><p class="sub">Training and academy programs.</p><div class="panel-card"><button class="dbtn dbtn-green" data-new="programs"><i class="fas fa-plus"></i> Add program</button></div><div class="panel-card"><div data-list="programs"></div></div></section>
+            <section class="view" data-view-panel="events"><h1>Events</h1><p class="sub">Local events and activities.</p><div class="panel-card"><button class="dbtn dbtn-green" data-new="events"><i class="fas fa-plus"></i> Add event</button></div><div class="panel-card"><div data-list="events"></div></div></section>
+            <section class="view" data-view-panel="articles"><h1>News</h1><p class="sub">News and updates from your country.</p><div class="panel-card"><button class="dbtn dbtn-green" data-new="articles"><i class="fas fa-plus"></i> Add article</button></div><div class="panel-card"><div data-list="articles"></div></div></section>
+            <section class="view" data-view-panel="announcements"><h1>Announcements</h1><p class="sub">Country announcements.</p><div class="panel-card"><button class="dbtn dbtn-green" data-new="announcements"><i class="fas fa-plus"></i> Add announcement</button></div><div class="panel-card"><div data-list="announcements"></div></div></section>
+            <section class="view" data-view-panel="galleries"><h1>Gallery</h1><p class="sub">Photos and media.</p><div class="panel-card"><button class="dbtn dbtn-green" data-new="galleries"><i class="fas fa-plus"></i> Add image</button></div><div class="panel-card"><div data-list="galleries"></div></div></section>
+
+            <section class="view" data-view-panel="account">
+                <h1>My Account</h1>
+                <p class="sub">Update your profile and password.</p>
+                <div class="panel-card"><div data-account></div></div>
+            </section>
+        </main>
+    </div>
+
+    <div class="dash-modal" data-modal><div class="sheet"><div data-modal-body></div></div></div>
+
+    <script src="dashboard-common.js"></script>
+    <script src="rep.js"></script>
+</body>
+</html>

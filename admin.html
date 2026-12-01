@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | WGIH</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dash">
+    <div class="dash-top">
+        <div class="brand"><img src="images/wgih-logo.png" alt="WGIH"> WGIH Admin</div>
+        <div class="who"><span data-who></span> <a href="#" data-logout><i class="fas fa-right-from-bracket"></i> Logout</a></div>
+    </div>
+    <div class="dash-wrap">
+        <nav class="dash-side">
+            <button data-view="overview" class="active"><i class="fas fa-gauge"></i> Overview</button>
+            <button data-view="users"><i class="fas fa-users"></i> Users</button>
+            <button data-view="countries"><i class="fas fa-flag"></i> Countries</button>
+            <button data-view="approvals"><i class="fas fa-clipboard-check"></i> Approvals</button>
+            <button data-view="companies"><i class="fas fa-industry"></i> Companies</button>
+            <button data-view="investors"><i class="fas fa-sack-dollar"></i> Investors</button>
+            <button data-view="programs"><i class="fas fa-graduation-cap"></i> Programs</button>
+            <button data-view="events"><i class="fas fa-calendar-days"></i> Events</button>
+            <button data-view="articles"><i class="fas fa-newspaper"></i> News</button>
+            <button data-view="announcements"><i class="fas fa-bullhorn"></i> Announcements</button>
+            <button data-view="opportunities"><i class="fas fa-handshake"></i> Opportunities</button>
+            <button data-view="partners"><i class="fas fa-people-group"></i> Partners</button>
+            <button data-view="hero_slides"><i class="fas fa-images"></i> Hero Slides</button>
+            <button data-view="homepage"><i class="fas fa-house"></i> Homepage</button>
+        </nav>
+        <main class="dash-main">
+            <div class="dash-msg" data-msg></div>
+
+            <section class="view active" data-view-panel="overview">
+                <h1>Overview</h1>
+                <p class="sub">Website activity and pending work at a glance.</p>
+                <div class="stat-row" data-stats></div>
+            </section>
+
+            <section class="view" data-view-panel="users">
+                <h1>Users</h1>
+                <p class="sub">Manage registered members, country representatives and admins.</p>
+                <div class="panel-card">
+                    <button class="dbtn dbtn-green" data-new-user><i class="fas fa-user-plus"></i> Create account</button>
+                </div>
+                <div class="panel-card"><div data-users></div></div>
+            </section>
+
+            <section class="view" data-view-panel="countries">
+                <h1>Countries</h1>
+                <p class="sub">Country offices and representative assignments.</p>
+                <div class="panel-card"><button class="dbtn dbtn-green" data-new-country><i class="fas fa-plus"></i> Add country</button></div>
+                <div class="panel-card"><div data-countries></div></div>
+            </section>
+
+            <section class="view" data-view-panel="approvals">
+                <h1>Pending Approvals</h1>
+                <p class="sub">Content submitted by representatives and members awaiting review.</p>
+                <div class="panel-card"><div data-approvals></div></div>
+            </section>
+
+            <!-- Generic content views share one renderer -->
+            <section class="view" data-view-panel="companies"><h1>Companies</h1><p class="sub">All company listings.</p><div class="panel-card"><button class="dbtn dbtn-green" data-new="companies"><i class="fas fa-plus"></i> Add company</button></div><div class="panel-card"><div data-list="companies"></div></div></section>
+            <section class="view" data-view-panel="investors"><h1>Investors</h1><p class="sub">All investor profiles.</p><div class="panel-card"><button class="dbtn dbtn-green" data-new="investors"><i class="fas fa-plus"></i> Add investor</button></div><div class="panel-card"><div data-list="investors"></div></div></section>
+            <section class="view" data-view-panel="programs"><h1>Programs</h1><p class="sub">Training & academy programs.</p><div class="panel-card"><button class="dbtn dbtn-green" data-new="programs"><i class="fas fa-plus"></i> Add program</button></div><div class="panel-card"><div data-list="programs"></div></div></section>
+            <section class="view" data-view-panel="events"><h1>Events</h1><p class="sub">Upcoming and past events.</p><div class="panel-card"><button class="dbtn dbtn-green" data-new="events"><i class="fas fa-plus"></i> Add event</button></div><div class="panel-card"><div data-list="events"></div></div></section>
+            <section class="view" data-view-panel="articles"><h1>News</h1><p class="sub">News articles and updates.</p><div class="panel-card"><button class="dbtn dbtn-green" data-new="articles"><i class="fas fa-plus"></i> Add article</button></div><div class="panel-card"><div data-list="articles"></div></div></section>
+            <section class="view" data-view-panel="announcements"><h1>Announcements</h1><p class="sub">Site-wide notices.</p><div class="panel-card"><button class="dbtn dbtn-green" data-new="announcements"><i class="fas fa-plus"></i> Add announcement</button></div><div class="panel-card"><div data-list="announcements"></div></div></section>
+            <section class="view" data-view-panel="opportunities"><h1>Opportunities</h1><p class="sub">Business & cooperation opportunities.</p><div class="panel-card"><button class="dbtn dbtn-green" data-new="opportunities"><i class="fas fa-plus"></i> Add opportunity</button></div><div class="panel-card"><div data-list="opportunities"></div></div></section>
+            <section class="view" data-view-panel="partners"><h1>Partners</h1><p class="sub">Partner organizations.</p><div class="panel-card"><button class="dbtn dbtn-green" data-new="partners"><i class="fas fa-plus"></i> Add partner</button></div><div class="panel-card"><div data-list="partners"></div></div></section>
+            <section class="view" data-view-panel="hero_slides"><h1>Hero Slides</h1><p class="sub">Homepage banner slides.</p><div class="panel-card"><button class="dbtn dbtn-green" data-new="hero_slides"><i class="fas fa-plus"></i> Add slide</button></div><div class="panel-card"><div data-list="hero_slides"></div></div></section>
+
+            <section class="view" data-view-panel="homepage">
+                <h1>Homepage Sections</h1>
+                <p class="sub">Toggle visibility and order of homepage sections.</p>
+                <div class="panel-card"><div data-homepage></div></div>
+            </section>
+        </main>
+    </div>
+
+    <div class="dash-modal" data-modal><div class="sheet"><div data-modal-body></div></div></div>
+
+    <script src="dashboard-common.js"></script>
+    <script src="admin.js"></script>
+    <script src="admin-extras.js"></script>
+</body>
+</html>

@@ -29,4 +29,19 @@ const requireAdmin = requireRole('admin', 'super_admin');
 /** Convenience: super_admin only (protected system-level controls). */
 const requireSuperAdmin = requireRole('super_admin');
 
-module.exports = { requireAuth, requireRole, requireAdmin, requireSuperAdmin };
+/**
+ * Block data mutations while a user still owes a forced password change.
+ * They may read and change their password, but not create/edit content until
+ * they have set a real password. Keeps demonstration accounts secure.
+ */
+function blockIfMustChangePassword(req, res, next) {
+  if (req.session && req.session.user && req.session.user.mustChangePassword) {
+    return res.status(403).json({
+      error: 'must_change_password',
+      message: 'Please change your temporary password before continuing.',
+    });
+  }
+  return next();
+}
+
+module.exports = { requireAuth, requireRole, requireAdmin, requireSuperAdmin, blockIfMustChangePassword };

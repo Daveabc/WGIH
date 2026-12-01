@@ -1,0 +1,107 @@
+'use strict';
+
+/**
+ * Declarative config for every manageable content type. One generic repository
+ * + route layer uses this so RBAC, country-scoping and the approval workflow are
+ * enforced identically everywhere. `fields` lists client-writable columns.
+ *
+ * ownership:
+ *   - countryScoped: true  → rows belong to a country; country_reps may only
+ *     touch rows for their own country_id.
+ *   - userOwned: true      → rows carry submitted_by; members may only touch
+ *     their own rows.
+ * idType: 'auto' = INTEGER autoincrement; 'slug' = caller/derived TEXT id.
+ */
+
+const TYPES = {
+  companies: {
+    table: 'companies',
+    idType: 'slug',
+    countryScoped: true,
+    userOwned: true,
+    fields: ['id', 'name', 'line', 'category', 'category_id', 'country', 'iso', 'flag',
+      'image', 'intro', 'capacity', 'contact_person', 'contact_phone', 'contact_email',
+      'contact_wechat', 'contact_address', 'price', 'country_id'],
+    required: ['name'],
+  },
+  investors: {
+    table: 'investors',
+    idType: 'slug',
+    countryScoped: true,
+    userOwned: true,
+    fields: ['id', 'name', 'headline', 'country', 'photo', 'background', 'budget_range', 'country_id'],
+    required: ['name'],
+  },
+  programs: {
+    table: 'programs',
+    idType: 'slug',
+    countryScoped: true,
+    userOwned: true,
+    fields: ['id', 'title', 'summary', 'organizer', 'dates', 'country', 'mode', 'funding', 'image', 'country_id'],
+    required: ['title'],
+  },
+  events: {
+    table: 'events',
+    idType: 'slug',
+    countryScoped: true,
+    userOwned: true,
+    fields: ['id', 'title', 'date', 'where_text', 'status', 'image', 'summary', 'country_id'],
+    required: ['title'],
+  },
+  articles: {
+    table: 'articles',
+    idType: 'slug',
+    countryScoped: true,
+    userOwned: true,
+    fields: ['id', 'title', 'cat', 'date', 'image', 'body', 'country_id'],
+    required: ['title'],
+  },
+  announcements: {
+    table: 'announcements',
+    idType: 'auto',
+    countryScoped: true,
+    userOwned: true,
+    fields: ['title', 'body', 'link', 'starts_at', 'ends_at', 'country_id'],
+    required: ['title'],
+  },
+  galleries: {
+    table: 'galleries',
+    idType: 'auto',
+    countryScoped: true,
+    userOwned: true,
+    fields: ['title', 'image', 'caption', 'country_id'],
+    required: ['image'],
+  },
+  opportunities: {
+    table: 'opportunities',
+    idType: 'auto',
+    countryScoped: true,
+    userOwned: true,
+    fields: ['title', 'role', 'where_text', 'need', 'country_id'],
+    required: ['title'],
+  },
+  partners: {
+    table: 'partners',
+    idType: 'auto',
+    countryScoped: false,
+    userOwned: false,
+    fields: ['name', 'logo', 'url', 'category'],
+    required: ['name'],
+    adminOnly: true, // partners are a global/admin-managed list
+  },
+  hero_slides: {
+    table: 'hero_slides',
+    idType: 'auto',
+    countryScoped: false,
+    userOwned: false,
+    fields: ['image', 'heading', 'subheading', 'primary_label', 'primary_href', 'secondary_label', 'secondary_href'],
+    required: ['image'],
+    adminOnly: true,
+  },
+};
+
+function get(typeName) {
+  return Object.prototype.hasOwnProperty.call(TYPES, typeName) ? TYPES[typeName] : null;
+}
+
+module.exports = { TYPES, get };

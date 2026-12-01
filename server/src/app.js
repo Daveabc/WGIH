@@ -17,6 +17,10 @@ const { notFound, errorHandler } = require('./middleware/error.mw');
 const authRoutes = require('./routes/auth.routes');
 const usersRoutes = require('./routes/users.routes');
 const healthRoutes = require('./routes/health.routes');
+const contentRoutes = require('./routes/content.routes');
+const countriesRoutes = require('./routes/countries.routes');
+const dashboardRoutes = require('./routes/dashboard.routes');
+const publicRoutes = require('./routes/public.routes');
 
 const app = express();
 const PORT = Number(process.env.PORT || 3001);
@@ -65,9 +69,23 @@ app.get('/api/csrf-token', (req, res) => {
 app.use('/api', apiLimiter);
 app.use('/api', healthRoutes);
 
-// Apply CSRF protection to state-changing auth/user routes.
+// Public, read-only content for the live website (no CSRF — safe GETs only).
+app.use('/api/public', publicRoutes);
+
+// Block content/country mutations (not GETs) while a forced password change is
+// outstanding. Reads and /api/auth/change-password stay available.
+const { blockIfMustChangePassword } = require('./middleware/auth.mw');
+function guardWrites(req, res, next) {
+  if (req.method === 'GET') return next();
+  return blockIfMustChangePassword(req, res, next);
+}
+
+// Apply CSRF protection to state-changing routes.
 app.use('/api/auth', doubleCsrfProtection, authRoutes);
 app.use('/api/users', doubleCsrfProtection, usersRoutes);
+app.use('/api/content', doubleCsrfProtection, guardWrites, contentRoutes);
+app.use('/api/countries', doubleCsrfProtection, guardWrites, countriesRoutes);
+app.use('/api/dashboard', doubleCsrfProtection, dashboardRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

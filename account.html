@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | WGIH</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dash">
+    <div class="dash-top">
+        <div class="brand"><img src="images/wgih-logo.png" alt="WGIH"> WGIH Member</div>
+        <div class="who"><span data-who></span> <a href="#" data-logout><i class="fas fa-right-from-bracket"></i> Logout</a></div>
+    </div>
+    <div class="dash-wrap">
+        <nav class="dash-side">
+            <button data-view="overview" class="active"><i class="fas fa-gauge"></i> Overview</button>
+            <button data-view="companies"><i class="fas fa-building"></i> My Companies</button>
+            <button data-view="opportunities"><i class="fas fa-handshake"></i> My Proposals</button>
+            <button data-view="notifications"><i class="fas fa-bell"></i> Notifications</button>
+            <button data-view="account"><i class="fas fa-user"></i> My Profile</button>
+        </nav>
+        <main class="dash-main">
+            <div class="dash-msg" data-msg></div>
+
+            <section class="view active" data-view-panel="overview">
+                <h1>Welcome <span data-name></span></h1>
+                <p class="sub">Your submissions and account at a glance.</p>
+                <div class="stat-row" data-stats></div>
+            </section>
+
+            <section class="view" data-view-panel="companies">
+                <h1>My Companies</h1>
+                <p class="sub">Company or organization information you have submitted.</p>
+                <div class="panel-card"><button class="dbtn dbtn-green" data-new="companies"><i class="fas fa-plus"></i> Submit company</button></div>
+                <div class="panel-card"><div data-list="companies"></div></div>
+            </section>
+
+            <section class="view" data-view-panel="opportunities">
+                <h1>My Proposals</h1>
+                <p class="sub">Business opportunities and cooperation proposals you have submitted.</p>
+                <div class="panel-card"><button class="dbtn dbtn-green" data-new="opportunities"><i class="fas fa-plus"></i> Submit proposal</button></div>
+                <div class="panel-card"><div data-list="opportunities"></div></div>
+            </section>
+
+            <section class="view" data-view-panel="notifications">
+                <h1>Notifications</h1>
+                <p class="sub">Updates about your account and submissions.</p>
+                <div class="panel-card"><div data-notifications></div></div>
+            </section>
+
+            <section class="view" data-view-panel="account">
+                <h1>My Profile</h1>
+                <p class="sub">Manage your personal information and password.</p>
+                <div class="panel-card"><div data-account></div></div>
+            </section>
+        </main>
+    </div>
+
+    <div class="dash-modal" data-modal><div class="sheet"><div data-modal-body></div></div></div>
+
+    <script src="dashboard-common.js"></script>
+    <script src="account.js"></script>
+</body>
+</html>

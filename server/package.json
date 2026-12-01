@@ -9,6 +9,7 @@
     "start": "node src/app.js",
     "migrate": "node src/db/migrate.js",
     "seed:superadmin": "node src/db/seed-superadmin.js",
+    "seed:samples": "node src/db/seed-samples.js",
     "dev": "node src/app.js"
   },
   "engines": {
