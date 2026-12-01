@@ -71,6 +71,8 @@
 .btn-yellow { background: #f5c518; color: #1a1a2e; }
 .btn-navy { background: #0c3f86; color: #fff; }
 .btn-ghost { background: #fff; color: #0b6e4f; }
+.btn-white { background: #fff; color: #0b6e4f; border: 2px solid #fff; }
+.btn-white:hover { background: #f0f9f7; }
 
 .section { padding: 28px 0 10px; }
 .section h2 {

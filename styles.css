@@ -36,6 +36,182 @@ body {
     overflow-x: hidden; /* page scrolls vertically only — no stray horizontal bar */
 }
 
+/* ===== CONFERENCE ANNOUNCEMENT BANNER ===== */
+.conf-announce {
+    background: linear-gradient(120deg, #032a1c 0%, #054d36 50%, #094d82 100%);
+    color: #fff;
+    padding: 0;
+}
+
+.conf-announce-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 30px 28px;
+}
+
+.conf-announce-badge {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.conf-badge-pill, .conf-badge-hybrid {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+    border-radius: 999px;
+    padding: 5px 14px;
+}
+
+.conf-badge-pill {
+    background: #ffc107;
+    color: #1a1a2e;
+}
+
+.conf-badge-hybrid {
+    background: rgba(255,255,255,.18);
+    border: 1px solid rgba(255,255,255,.4);
+    color: #fff;
+}
+
+.conf-announce-layout {
+    display: grid;
+    grid-template-columns: 480px 1fr;
+    gap: 28px;
+    align-items: center;
+}
+
+.conf-poster-link {
+    display: block;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 36px rgba(0,0,0,.45);
+    transition: transform .3s ease, box-shadow .3s ease;
+    flex-shrink: 0;
+}
+
+.conf-poster-link:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 20px 50px rgba(0,0,0,.55);
+}
+
+.conf-poster-img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.conf-info-panel {
+    padding: 4px 0;
+}
+
+.conf-edition {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    opacity: .88;
+    margin-bottom: 6px;
+}
+
+.conf-title {
+    font-size: 26px;
+    line-height: 1.18;
+    font-weight: 800;
+    letter-spacing: -.2px;
+    margin-bottom: 4px;
+}
+
+.conf-acronym {
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffc107;
+    margin-bottom: 16px;
+}
+
+.conf-facts {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+.conf-facts li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    margin-bottom: 7px;
+    opacity: .97;
+}
+
+.conf-facts li i {
+    color: #ffc107;
+    width: 16px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.conf-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.conf-btn-main {
+    background: #ffc107;
+    color: #1a1a2e;
+    font-weight: 800;
+    border: none;
+    padding: 12px 20px;
+    font-size: 13.5px;
+}
+
+.conf-btn-main:hover {
+    background: #e6a800;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(0,0,0,.35);
+}
+
+.conf-btn-sec {
+    background: rgba(255,255,255,.12);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.45);
+    padding: 11px 18px;
+    font-size: 13px;
+}
+
+.conf-btn-sec:hover {
+    background: rgba(255,255,255,.24);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 1050px) {
+    .conf-announce-layout {
+        grid-template-columns: 380px 1fr;
+        gap: 20px;
+    }
+    .conf-title { font-size: 22px; }
+}
+
+@media (max-width: 800px) {
+    .conf-announce-layout {
+        grid-template-columns: 1fr;
+    }
+    .conf-poster-link { max-width: 480px; margin: 0 auto; }
+    .conf-title { font-size: 20px; }
+}
+
+@media (max-width: 480px) {
+    .conf-announce-inner { padding: 20px 16px 24px; }
+    .conf-title { font-size: 17px; }
+    .conf-cta-row { flex-direction: column; }
+    .conf-cta-row .cta-button { text-align: center; justify-content: center; }
+}
+
 /* ===== HEADER ===== */
 .header {
     background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-teal) 100%);
@@ -272,6 +448,31 @@ body {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+/* Poster slide — show the full poster (contain), dark background fills the letterbox */
+.slide.slide-poster img {
+    object-fit: contain;
+    background: #04120a;
+}
+
+.slide-overlay-poster {
+    background: linear-gradient(90deg,
+        rgba(3, 18, 10, 0.72) 0%,
+        rgba(3, 18, 10, 0.18) 55%,
+        rgba(3, 18, 10, 0.0) 100%
+    ) !important;
+}
+
+.cta-button.secondary {
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.cta-button.secondary:hover {
+    background: rgba(255, 255, 255, 0.32);
+    transform: translateX(2px);
 }
 
 .slide-overlay {
@@ -518,6 +719,27 @@ body {
     text-align: center;
     position: relative;
     overflow: hidden;
+}
+
+/* Blinking red attention dot */
+.live-dot {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 11px;
+    height: 11px;
+    background: #e63946;
+    border-radius: 50%;
+    display: block;
+    z-index: 2;
+    box-shadow: 0 0 0 0 rgba(230, 57, 70, 0.7);
+    animation: live-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+    0%   { box-shadow: 0 0 0 0   rgba(230, 57, 70, 0.75); }
+    60%  { box-shadow: 0 0 0 9px rgba(230, 57, 70, 0);    }
+    100% { box-shadow: 0 0 0 0   rgba(230, 57, 70, 0);    }
 }
 
 .featured-event::before {

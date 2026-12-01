@@ -60,8 +60,7 @@ function initializeSlider() {
         });
     });
 
-    // Auto-advance slides
-    setInterval(nextSlide, 5000);
+    // Auto-advance disabled — slides change on arrow/indicator click only.
 }
 
 // ===== NEWS TICKER =====

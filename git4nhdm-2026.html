@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GiT4NHDM 2026 | 11th International Conference on Geoinformation Technologies for Natural Hazards &amp; Disaster Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== GiT4NHDM 2026 conference page ===== */
+
+        .conf-hero {
+            position: relative;
+            color: #fff;
+            background: linear-gradient(120deg, #054d36 0%, #0b6e4f 45%, #0c6eaf 100%);
+            overflow: hidden;
+        }
+        .conf-hero .wrap { padding: 54px 0 46px; }
+        .conf-hero .conf-kicker {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35);
+            padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+            letter-spacing: .6px; text-transform: uppercase; margin-bottom: 16px;
+        }
+        .conf-hero h1 { font-size: 36px; line-height: 1.15; max-width: 760px; letter-spacing: -.3px; }
+        .conf-hero .conf-theme {
+            font-size: 16px; font-style: italic; opacity: .95; max-width: 640px; margin: 12px 0 18px;
+        }
+        .conf-meta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+        .conf-meta span {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,.12); border-radius: 8px; padding: 8px 14px;
+            font-size: 13px; font-weight: 600;
+        }
+        .conf-hero .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+        /* Poster showcase */
+        .conf-poster-band { background: #f3f7f6; padding: 30px 0 6px; }
+        .conf-poster-frame {
+            background: #fff; border-radius: 16px; box-shadow: 0 10px 30px rgba(15,60,50,.14);
+            padding: 14px; max-width: 980px; margin: 0 auto 26px;
+        }
+        .conf-poster-frame img {
+            display: block; width: 100%; height: auto; border-radius: 10px;
+        }
+        .conf-poster-frame figcaption {
+            text-align: center; font-size: 12px; color: #666; margin-top: 10px;
+        }
+
+        /* Section accents reuse .section/.panel from pages.css */
+        .conf-page .section h2 { color: #0b3b4a; }
+        .conf-tag {
+            display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .8px;
+            text-transform: uppercase; color: #0b6e4f; background: #e8f6ee;
+            border-radius: 6px; padding: 4px 10px; margin-bottom: 10px;
+        }
+        .conf-list { list-style: none; }
+        .conf-list li {
+            position: relative; padding-left: 26px; margin-bottom: 8px; color: #2c4a44; font-size: 14px;
+        }
+        .conf-list li::before {
+            content: "\f058"; font-family: "Font Awesome 6 Free"; font-weight: 900;
+            position: absolute; left: 0; top: 1px; color: #0b6e4f; font-size: 13px;
+        }
+        .committee-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px;
+        }
+        .committee-card {
+            background: #f4fbf7; border-radius: 10px; padding: 12px 14px; font-size: 13px;
+        }
+        .committee-card b { display: block; color: #16324a; }
+        .committee-card span { color: #5a726c; font-size: 12px; }
+        .committee-card.lead { background: #e8f6ee; border: 1px solid #bfe3d2; }
+
+        /* Keynote speakers */
+        .speaker-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .speaker-card {
+            background: #fff; border-radius: 14px; box-shadow: 0 6px 18px rgba(15,60,50,.09);
+            padding: 18px; display: flex; flex-direction: column; gap: 8px;
+            border-top: 3px solid #0b6e4f;
+        }
+        .speaker-card .sp-icon {
+            width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+            background: linear-gradient(135deg, #0b6e4f, #0c6eaf); color: #fff; font-size: 18px;
+        }
+        .speaker-card h3 { font-size: 15px; color: #16324a; }
+        .speaker-card .sp-topic { font-size: 13px; color: #0b6e4f; font-weight: 700; }
+        .speaker-card .sp-org { font-size: 12px; color: #5a726c; }
+        .speaker-card .sp-mode { font-size: 11px; color: #9a6b00; font-weight: 700; }
+
+        /* Schedule tables */
+        .sched-day { margin-bottom: 26px; }
+        .sched-day h3 {
+            display: flex; align-items: center; gap: 10px; font-size: 18px; color: #0b3b4a;
+            margin-bottom: 12px;
+        }
+        .sched-day h3 .day-chip {
+            background: linear-gradient(135deg, #0b6e4f, #0c6eaf); color: #fff; font-size: 12px;
+            border-radius: 8px; padding: 5px 12px; font-weight: 700; white-space: nowrap;
+        }
+        .sched-tbl-wrap { overflow-x: auto; border-radius: 12px; box-shadow: 0 6px 18px rgba(15,60,50,.08); }
+        table.sched { width: 100%; border-collapse: collapse; background: #fff; font-size: 13px; min-width: 640px; }
+        table.sched caption {
+            caption-side: top; text-align: left; font-weight: 700; font-size: 13px;
+            padding: 12px 14px 8px; color: #0b6e4f; background: #e8f6ee;
+        }
+        table.sched th, table.sched td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid #edf3f0; }
+        table.sched th { background: #f4fbf7; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: #4d6470; }
+        table.sched td.time { white-space: nowrap; font-weight: 700; color: #0b6e4f; width: 150px; }
+        table.sched tr.break td { background: #fff8e6; }
+
+        /* Venue cards */
+        .venue-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .venue-card {
+            background: #fff; border-radius: 14px; padding: 18px;
+            box-shadow: 0 6px 18px rgba(15,60,50,.09); border-left: 4px solid #0b6e4f;
+        }
+        .venue-card h3 { font-size: 15px; color: #16324a; margin-bottom: 6px; }
+        .venue-card p { font-size: 13px; color: #4d6470; margin-bottom: 6px; }
+        .venue-note {
+            background: #fff8e6; border-left: 4px solid #f5c518; border-radius: 10px;
+            padding: 12px 16px; font-size: 13px; color: #6b5514; margin: 14px 0;
+        }
+
+        /* Partners strip */
+        .partner-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .partner-chips span {
+            background: #f4fbf7; border: 1px solid #d5eae0; color: #2c4a44;
+            border-radius: 999px; padding: 6px 14px; font-size: 12.5px; font-weight: 600;
+        }
+
+        /* Proceedings CTA */
+        .proc-cta {
+            display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between;
+            background: linear-gradient(120deg, #054d36, #0b6e4f 60%, #0c6eaf); color: #fff;
+            border-radius: 16px; padding: 26px 28px;
+        }
+        .proc-cta h3 { font-size: 20px; margin-bottom: 6px; }
+        .proc-cta p { font-size: 13.5px; opacity: .92; max-width: 560px; }
+        .proc-cta .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+        .msg-block { border-left: 4px solid #0b6e4f; background: #fff; border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(15,60,50,.08); padding: 18px 22px; margin-bottom: 14px; }
+        .msg-block h3 { font-size: 15px; color: #16324a; margin-bottom: 4px; }
+        .msg-block .msg-role { font-size: 12px; color: #0b6e4f; font-weight: 700; margin-bottom: 10px; }
+        .msg-block p { font-size: 13.5px; color: #3d5450; margin-bottom: 8px; }
+        .msg-block .msg-sign { font-weight: 700; font-size: 13px; color: #16324a; }
+
+        .online-box {
+            background: #fff; border-radius: 12px; box-shadow: 0 6px 18px rgba(15,60,50,.08);
+            padding: 14px 16px; font-size: 13px; overflow-x: auto;
+        }
+        .online-box code { background: #f4fbf7; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+
+        /* Participation Info Banner */
+        .part-info-banner {
+            background: linear-gradient(135deg, #f4fbf7 0%, #fff 100%);
+            padding: 24px 0;
+            margin: 0 0 26px;
+        }
+        .part-info-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 14px;
+        }
+        .part-info-card {
+            background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 4px 12px rgba(15,60,50,.08);
+            border-left: 4px solid #0b6e4f;
+        }
+        .part-info-card strong { display: block; color: #0b6e4f; font-size: 14px; margin-bottom: 6px; text-transform: uppercase; letter-spacing: .4px; }
+        .part-info-card span { font-size: 13px; color: #3d5450; line-height: 1.4; }
+        .part-info-card a { color: #0b6e4f; font-weight: 600; text-decoration: none; }
+        .part-info-card a:hover { text-decoration: underline; }
+        .part-cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+        /* Tabs styling - prominent tab interface */
+        .conf-tabs-section {
+            background: #fff;
+            border-bottom: 1px solid #edf3f0;
+            padding: 0;
+            margin-bottom: 32px;
+        }
+        .pills {
+            display: flex; flex-wrap: wrap; gap: 8px; padding: 20px; margin: 0;
+            background: linear-gradient(90deg, #f9fcfb 0%, #fff 100%);
+            border-bottom: 2px solid #0b6e4f;
+        }
+        .pills button {
+            background: #fff; border: 2px solid #d5eae0; padding: 12px 20px; font-size: 14px; font-weight: 600;
+            color: #2c4a44; cursor: pointer; border-radius: 10px; transition: all 0.3s ease;
+            display: flex; align-items: center; gap: 10px; white-space: nowrap;
+        }
+        .pills button:hover {
+            background: #f4fbf7; border-color: #0b6e4f; color: #0b6e4f;
+            transform: translateY(-2px); box-shadow: 0 4px 12px rgba(11, 110, 79, 0.15);
+        }
+        .pills button.active {
+            color: #fff; background: #0b6e4f; border-color: #0b6e4f;
+            box-shadow: 0 6px 16px rgba(11, 110, 79, 0.25);
+        }
+        .tab-panel { display: none; padding: 0 20px 20px; }
+        .tab-panel.active { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Location & Travel Section */
+        .location-hero {
+            background: linear-gradient(135deg, rgba(11, 110, 79, 0.9), rgba(12, 110, 175, 0.9)),
+                        url('images/world-map.jpg') center/cover;
+            color: #fff; padding: 60px 0; margin: 32px 0; border-radius: 16px; text-align: center;
+        }
+        .location-hero h2 { font-size: 32px; margin-bottom: 10px; letter-spacing: -0.5px; }
+        .location-hero p { font-size: 16px; opacity: 0.95; margin-bottom: 24px; }
+        .location-hero .cta-buttons { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+
+        .venue-showcase {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 32px;
+        }
+        .venue-photo-card {
+            border-radius: 14px; overflow: hidden; box-shadow: 0 10px 30px rgba(15,60,50,.12);
+            background: #fff; transition: all 0.3s ease;
+        }
+        .venue-photo-card:hover { transform: translateY(-8px); box-shadow: 0 16px 40px rgba(15,60,50,.18); }
+        .venue-photo {
+            width: 100%; height: 240px; object-fit: cover; display: block;
+        }
+        .venue-photo-label {
+            padding: 16px; font-weight: 700; font-size: 15px; color: #0b3b4a;
+            border-top: 4px solid #0b6e4f;
+        }
+
+        .travel-options {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px 0;
+        }
+        .travel-option {
+            background: #fff; border: 2px solid #d5eae0; border-radius: 12px; padding: 20px;
+            text-align: center; transition: all 0.3s ease;
+        }
+        .travel-option:hover { border-color: #0b6e4f; background: #f4fbf7; transform: translateY(-4px); }
+        .travel-option i { font-size: 36px; color: #0b6e4f; margin-bottom: 12px; display: block; }
+        .travel-option h4 { color: #0b3b4a; margin: 10px 0 8px; font-size: 15px; }
+        .travel-option p { font-size: 13px; color: #5a726c; line-height: 1.5; }
+
+        .online-join-box {
+            background: linear-gradient(135deg, #0b6e4f 0%, #0c6eaf 100%); color: #fff;
+            border-radius: 16px; padding: 40px; text-align: center; margin: 32px 0;
+            box-shadow: 0 10px 40px rgba(11, 110, 79, 0.2);
+        }
+        .online-join-box h3 { font-size: 28px; margin-bottom: 10px; letter-spacing: -0.5px; }
+        .online-join-box p { font-size: 15px; opacity: 0.95; margin-bottom: 20px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .online-join-box .btn { margin: 0 8px; }
+
+        @media (max-width: 1100px) {
+            .part-info-grid { grid-template-columns: repeat(2, 1fr); }
+            .travel-options { grid-template-columns: 1fr; }
+            .venue-showcase { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 900px) {
+            .conf-hero h1 { font-size: 27px; }
+            .speaker-grid { grid-template-columns: 1fr 1fr; }
+            .venue-grid { grid-template-columns: 1fr; }
+            .part-info-grid { grid-template-columns: 1fr; }
+            .pills { flex-wrap: nowrap; overflow-x: auto; padding: 16px; }
+            .pills button { flex-shrink: 0; }
+            .location-hero h2 { font-size: 24px; }
+            .location-hero .cta-buttons { flex-direction: column; align-items: center; }
+        }
+        @media (max-width: 620px) {
+            .conf-hero h1 { font-size: 22px; }
+            .speaker-grid { grid-template-columns: 1fr; }
+            .two-col { grid-template-columns: 1fr; }
+            .part-info-card { padding: 14px; }
+            .part-cta-row { flex-direction: column; }
+            .part-cta-row .btn { width: 100%; }
+            .pills { gap: 6px; }
+            .pills button { padding: 10px 14px; font-size: 13px; gap: 6px; }
+            .travel-options { gap: 12px; }
+            .online-join-box { padding: 28px 16px; }
+            .online-join-box h3 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-top">
+            <div class="header-left">
+                <a href="index.html" class="logo-section" style="text-decoration:none;color:inherit;">
+                    <img src="images/wgih-logo.png" alt="WGIH Logo" class="logo">
+                    <div class="logo-text"><div class="org-name">WGIH</div><div class="org-subtitle">World Geospatial<br>Information Home</div></div>
+                </a>
+                <div class="tagline">Connect the World • Empower the Future</div>
+            </div>
+            <div class="header-right">
+                <div class="language-selector"><i class="fas fa-globe"></i>
+                    <select aria-label="Language"><option>English</option><option>中文</option><option>Español</option></select>
+                </div>
+                <div class="auth-buttons"><a href="#" class="login-btn">Login</a><a href="#" class="register-btn">Register</a></div>
+                <div class="search-box">
+                    <input type="text" placeholder="Search WGIH..." data-site-search>
+                    <button type="button" aria-label="Search"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </div>
+        <nav class="navbar">
+            <button class="nav-toggle" type="button" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-item"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="solutions.html" class="nav-item"><i class="fas fa-satellite"></i> Space &amp; Geospatial Solutions</a></li>
+                <li><a href="business.html" class="nav-item"><i class="fas fa-industry"></i> Business &amp; Manufacturers</a></li>
+                <li><a href="academy.html" class="nav-item"><i class="fas fa-graduation-cap"></i> Training &amp; Academy</a></li>
+                <li><a href="countries.html" class="nav-item"><i class="fas fa-map-marker-alt"></i> Country Offices</a></li>
+                <li><a href="news.html" class="nav-item active"><i class="fas fa-newspaper"></i> News &amp; Events</a></li>
+                <li><a href="partners.html" class="nav-item"><i class="fas fa-users"></i> Our Partners</a></li>
+                <li><a href="about.html" class="nav-item"><i class="fas fa-info-circle"></i> About WGIH</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="page-main conf-page">
+        <!-- HERO -->
+        <section class="conf-hero">
+            <div class="wrap">
+                <span class="conf-kicker"><i class="fas fa-bullhorn"></i> 11th International Conference • Hybrid Event</span>
+                <h1>Geoinformation Technologies for Natural Hazards &amp; Disaster Management</h1>
+                <p class="conf-theme">Theme: "Deep Dive in GeoAI for Sustainable Future and PostSDG Transformation"</p>
+                <div class="conf-meta">
+                    <span><i class="fas fa-calendar"></i> 10–11 December 2026 (Thursday–Friday)</span>
+                    <span><i class="fas fa-location-dot"></i> Shaoxing, China</span>
+                    <span><i class="fas fa-laptop"></i> Online &amp; Onsite</span>
+                </div>
+                <div class="btn-row">
+                    <a class="btn btn-yellow" href="#program"><i class="fas fa-calendar-list"></i> View Conference Program (PDF)</a>
+                    <a class="btn btn-ghost" href="images/documents/Abstract%20Proceedings_Final.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i> Download Abstract Proceedings</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMMITTEES TABS SECTION -->
+        <section class="conf-tabs-section">
+            <div class="wrap">
+                <div data-tabs>
+                    <div class="pills">
+                        <button type="button" class="active" data-tab="org-partners"><i class="fas fa-landmark"></i> Organizations &amp; Knowledge Partners</button>
+                        <button type="button" data-tab="local-committee"><i class="fas fa-house-flag"></i> Local Organizing Committee</button>
+                        <button type="button" data-tab="scientific-committee"><i class="fas fa-flask"></i> Scientific Committee</button>
+                    </div>
+
+                    <!-- TAB 1: Organization & Partners -->
+                    <section class="tab-panel active" data-panel="org-partners">
+                        <h3 style="margin-bottom:14px;"><i class="fas fa-landmark"></i> Hosted &amp; Organized Jointly by</h3>
+                        <div class="committee-grid" style="grid-template-columns:1fr;margin-bottom:20px;">
+                            <div class="committee-card lead"><b>Institute of Artificial Intelligence, Shaoxing University</b><span>Shaoxing, China</span></div>
+                            <div class="committee-card lead"><b>Keqiao International Park</b><span>Shaoxing, China</span></div>
+                        </div>
+
+                        <h3 style="margin-bottom:14px;margin-top:18px;"><i class="fas fa-handshake"></i> Co-Organized by</h3>
+                        <div class="committee-grid" style="grid-template-columns:1fr;margin-bottom:20px;">
+                            <div class="committee-card"><b>Bayanat Geographical Consulting (BGC)</b><span>Sultanate of Oman</span></div>
+                            <div class="committee-card"><b>Shaoxing Internet Technology Association</b><span>China</span></div>
+                        </div>
+
+                        <h3 style="margin-bottom:14px;"><i class="fas fa-globe"></i> Supporting Organizations &amp; Knowledge Partners</h3>
+                        <div class="partner-chips">
+                            <span>ISPRS ICWG III/IVa (Disaster Management)</span>
+                            <span>IEEE GSEO Disaster Management and Early Warning</span>
+                            <span>Canadian Institute of Geomatics (CIG), Canada</span>
+                            <span>Universidad Autónoma de Nuevo León, Mexico</span>
+                            <span>Zhejiang–Saudi Arabia Joint Laboratory, China</span>
+                            <span>University of South Africa (UNISA), South Africa</span>
+                            <span>Frequency Coordination Dept., Egyptian Space Agency, Egypt</span>
+                            <span>Yarmouk University, Jordan</span>
+                            <span>UN Global Geospatial Knowledge and Innovation Centre (UNGGKIC)</span>
+                            <span>Institute of Engineering and Technology (IET), China</span>
+                            <span>Université Continentale de Libreville, Gabon</span>
+                            <span>Asian Academy of Sciences (AASci)</span>
+                            <span>GeoGPT Ltd., China</span>
+                            <span>GeoIME Inc., Canada</span>
+                            <span>ECOCODE, Saudi Arabia</span>
+                            <span>King Abdulaziz University, Saudi Arabia</span>
+                            <span>Association of Geoinformation &amp; Communication Technologies (AgeoICT), Canada</span>
+                            <span>World Geospatial Information Home (Deqing iSpatial Co., Ltd.), China</span>
+                            <span>JAR Partner, Keqiao International Park, China</span>
+                            <span>Science Café, Zhejiang Association for Science and Technology, China</span>
+                            <span>XIAOTU Ltd., China</span>
+                        </div>
+
+                        <h3 style="margin-bottom:14px;margin-top:20px;"><i class="fas fa-book-open"></i> Publication Committee</h3>
+                        <div class="committee-grid">
+                            <div class="committee-card lead"><b>Aminreza Neshat</b><span>Chair • Azad University of Tehran, Iran</span></div>
+                            <div class="committee-card lead"><b>Xuying Liu</b><span>Co-Chair • Shaoxing University, China</span></div>
+                            <div class="committee-card lead"><b>Saied Pirasteh</b><span>Co-Chair • Shaoxing University, China</span></div>
+                        </div>
+
+                        <h3 style="margin-bottom:14px;margin-top:20px;"><i class="fas fa-compass"></i> International Advisory</h3>
+                        <div class="committee-grid">
+                            <div class="committee-card lead"><b>Amor Laaribi</b><span>Chair • Retiree UN, USA</span></div>
+                            <div class="committee-card lead"><b>Hans Ni</b><span>Co-Chair • Deqing iSpatial Co., Ltd, China</span></div>
+                            <div class="committee-card lead"><b>Ahmed Alhatmi</b><span>Co-Chair • Bayanat Geographical Consulting, Oman</span></div>
+                            <div class="committee-card"><b>Abbas Rajabifard</b><span>University of Melbourne, Australia</span></div>
+                            <div class="committee-card"><b>Alya Talib Al Farsi</b><span>Middle East College, Oman</span></div>
+                            <div class="committee-card"><b>Fabiola Yépez</b><span>National Autonomous University of Nuevo León, Mexico</span></div>
+                            <div class="committee-card"><b>Hishmi Jamel Husain</b><span>Saudi Aramco, Saudi Arabia</span></div>
+                            <div class="committee-card"><b>Jean Guy Fontaine</b><span>University of South Africa, South Africa</span></div>
+                            <div class="committee-card"><b>Jean Jacques Houphouet</b><span>Université Continentale de Libreville, Gabon</span></div>
+                            <div class="committee-card"><b>Ji Shen</b><span>Nanjing Normal University, China</span></div>
+                            <div class="committee-card"><b>Laurent Polidori</b><span>Universidade Federal do Pará (UFPA), Brazil</span></div>
+                            <div class="committee-card"><b>Mehdi Ketabchy</b><span>Water Resources Consulate, State of Maryland, USA</span></div>
+                            <div class="committee-card"><b>Said Irandoust</b><span>American University of Technology, Uzbekistan</span></div>
+                            <div class="committee-card"><b>Yongze Song</b><span>Curtin University, Australia</span></div>
+                        </div>
+                    </section>
+
+                    <!-- TAB 2: Local Organizing Committee -->
+                    <section class="tab-panel" data-panel="local-committee">
+                        <h3 style="margin-bottom:14px;"><i class="fas fa-house-flag"></i> Local Organizing Committee</h3>
+                        <p class="note" style="font-size:13px;color:#4d6470;margin-bottom:14px;"><strong>Chair:</strong> Zhaoxi Fang (Shaoxing University) • <strong>Co-Chairs:</strong> Jianping Zhang (Keqiao International Park), Azim Uddin (Keqiao International Park)</p>
+                        <div class="committee-grid">
+                            <div class="committee-card"><b>Hamza Nadeem</b><span>Zhejiang University, China</span></div>
+                            <div class="committee-card"><b>Haonan Li</b><span>Shaoxing University, China</span></div>
+                            <div class="committee-card"><b>Hongyu Shen</b><span>Shaoxing University, China</span></div>
+                            <div class="committee-card"><b>Huxiong Li</b><span>Shaoxing University, China</span></div>
+                            <div class="committee-card"><b>Jiahui Kong</b><span>Shaoxing University, China</span></div>
+                            <div class="committee-card"><b>Jiangda Wang</b><span>Shaoxing University, China</span></div>
+                            <div class="committee-card"><b>Lawan Gabriel Simon</b><span>Shaoxing University, China &amp; Nigeria</span></div>
+                            <div class="committee-card"><b>Mahdieh Shirmohammadi</b><span>Nanjing Normal University, China</span></div>
+                            <div class="committee-card"><b>Marjan Entezar Shabestari</b><span>Shaoxing GeoGPT Ltd., China</span></div>
+                            <div class="committee-card"><b>Quartey Joel Nii Kpakpa</b><span>Shaoxing University, China &amp; Ghana</span></div>
+                            <div class="committee-card"><b>Sheng Feng</b><span>Shaoxing University, China</span></div>
+                            <div class="committee-card"><b>Tcheubou Toukoguy Depardieu</b><span>Shaoxing University, China &amp; Cameroon</span></div>
+                            <div class="committee-card"><b>Wensheng Linghu</b><span>Shaoxing University, China</span></div>
+                            <div class="committee-card"><b>Xiuqing Wang</b><span>Shaoxing University, China</span></div>
+                            <div class="committee-card"><b>Xuying Liu</b><span>Shaoxing University, China</span></div>
+                            <div class="committee-card"><b>Yajie Gu</b><span>Shaoxing University, China</span></div>
+                            <div class="committee-card"><b>Yubo Lou</b><span>Shaoxing University, China</span></div>
+                            <div class="committee-card"><b>Zhongda Wu</b><span>Shaoxing University, China</span></div>
+                        </div>
+                    </section>
+
+                    <!-- TAB 3: Scientific Committee -->
+                    <section class="tab-panel" data-panel="scientific-committee">
+                        <h3 style="margin-bottom:14px;"><i class="fas fa-flask"></i> Scientific Committee</h3>
+                        <p class="note" style="font-size:13px;color:#4d6470;margin-bottom:14px;"><strong>Chair:</strong> Mansour Al Mazroui (King Abdulaziz University, Saudi Arabia) • <strong>Co-Chairs:</strong> Weilian Li (Southwest Jiaotong University, China), Ashraf Dewan (Curtin University, Australia)</p>
+                        <div class="committee-grid">
+                            <div class="committee-card"><b>Abolghasem Sadeghi Niaraki</b><span>Sejong University, Republic of Korea</span></div>
+                            <div class="committee-card"><b>Adamu Bala</b><span>Ahmadu Bello University, Nigeria</span></div>
+                            <div class="committee-card"><b>Arnis Asmat</b><span>Universiti Teknologi MARA (UiTM), Malaysia</span></div>
+                            <div class="committee-card"><b>Arun K. Saraf</b><span>IIT Roorkee, India</span></div>
+                            <div class="committee-card"><b>Chao Chen</b><span>Suzhou University of Science and Technology, China</span></div>
+                            <div class="committee-card"><b>Chaima Kefi</b><span>University of Manouba, Tunisia</span></div>
+                            <div class="committee-card"><b>Esmail Isazade</b><span>Tarbiat Modares University, Iran</span></div>
+                            <div class="committee-card"><b>Fabiola Yépez</b><span>Universidad Autónoma de Nuevo León, Mexico</span></div>
+                            <div class="committee-card"><b>Faith Chan</b><span>University of Nottingham Ningbo Campus, China</span></div>
+                            <div class="committee-card"><b>Fei Zhang</b><span>Zhejiang Normal University, China</span></div>
+                            <div class="committee-card"><b>Frank Zhang</b><span>University of the Fraser Valley, Canada</span></div>
+                            <div class="committee-card"><b>Hamid Tahaei</b><span>Shaoxing University, China</span></div>
+                            <div class="committee-card"><b>Haiyan Guan</b><span>Nanjing University of Information Science and Technology, China</span></div>
+                            <div class="committee-card"><b>Homa Omarzadeh</b><span>K. N. Toosi University of Technology, Iran</span></div>
+                            <div class="committee-card"><b>Jean Jacques Houphouet</b><span>Université Continentale de Libreville, Gabon</span></div>
+                            <div class="committee-card"><b>Jianwan Ji</b><span>Suzhou University of Science and Technology, China</span></div>
+                            <div class="committee-card"><b>Joseph Balikuddembe</b><span>Sichuan University, China</span></div>
+                            <div class="committee-card"><b>Joseph Muliaro Wafula</b><span>Jomo Kenyatta University of Agriculture and Technology, Kenya</span></div>
+                            <div class="committee-card"><b>Keren Dai</b><span>Chengdu University of Technology, China</span></div>
+                            <div class="committee-card"><b>Lingfei Ma</b><span>East China Normal University, China</span></div>
+                            <div class="committee-card"><b>Leila Hashemi-Beni</b><span>North Carolina A&amp;T State University, USA</span></div>
+                            <div class="committee-card"><b>Laurent Polidori</b><span>Universidade Federal do Pará (UFPA), Brazil</span></div>
+                            <div class="committee-card"><b>Liyuan Qian</b><span>Southwest Jiaotong University, China</span></div>
+                            <div class="committee-card"><b>Masood Varshosaz</b><span>KNT University, Iran</span></div>
+                            <div class="committee-card"><b>Maryam Pashaei</b><span>Isfahan University, Iran</span></div>
+                            <div class="committee-card"><b>Marius Massala Mbindzoukou</b><span>Université Continentale de Libreville, Gabon</span></div>
+                            <div class="committee-card"><b>Md. Jalil Piran</b><span>Sejong University, Republic of Korea</span></div>
+                            <div class="committee-card"><b>Mahdi Ketabchi</b><span>Water Resources Consultant, State of Maryland, USA</span></div>
+                            <div class="committee-card"><b>Mir Abolfazl Mostafavi</b><span>Laval University, Canada</span></div>
+                            <div class="committee-card"><b>M. Santosh</b><span>China University of Geosciences Beijing, China</span></div>
+                            <div class="committee-card"><b>Mohammad El-Diasty</b><span>Sultan Qaboos University, Oman</span></div>
+                            <div class="committee-card"><b>Mohammad Firuz Ramli</b><span>Universiti Putra Malaysia, Malaysia</span></div>
+                            <div class="committee-card"><b>Nelly Lucero Ramírez Serrato</b><span>National Autonomous University of Mexico, Mexico</span></div>
+                            <div class="committee-card"><b>Ran Tao</b><span>Wuhan University, China</span></div>
+                            <div class="committee-card"><b>Saeid Homayooni</b><span>INSR, Canada</span></div>
+                            <div class="committee-card"><b>Shattri Mansor</b><span>Universiti Putra Malaysia, Malaysia</span></div>
+                            <div class="committee-card"><b>Shuai Hong</b><span>Zhejiang University of Technology, China</span></div>
+                            <div class="committee-card"><b>Timo Balz</b><span>Wuhan University, China</span></div>
+                            <div class="committee-card"><b>Vahid Isazade</b><span>University of Tehran, Iran</span></div>
+                            <div class="committee-card"><b>Vidhtalakshmi S.</b><span>Saveetha Institute of Medical and Technical Sciences, India</span></div>
+                            <div class="committee-card"><b>Wenfei Mao</b><span>Southwest Jiaotong University, China</span></div>
+                            <div class="committee-card"><b>Xiucheng Yang</b><span>University of Victoria, Canada</span></div>
+                            <div class="committee-card"><b>Xiang Wei</b><span>Chinese Academy of Sciences, China</span></div>
+                            <div class="committee-card"><b>Yasir Mohammad</b><span>China University of Petroleum (East China), China</span></div>
+                            <div class="committee-card"><b>Yanmin Shuai</b><span>Zhejiang Normal University, China</span></div>
+                            <div class="committee-card"><b>Yang Gao</b><span>University of Calgary, Canada</span></div>
+                            <div class="committee-card"><b>Yiping Chen</b><span>Sun Yat-sen University, China</span></div>
+                            <div class="committee-card"><b>Yufeng Gu</b><span>Ministry of Natural Resources, China</span></div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+
+        <!-- OFFICIAL POSTER -->
+        <section class="conf-poster-band">
+            <div class="wrap">
+                <figure class="conf-poster-frame">
+                    <a href="images/documents/Weixin%20Image_20261128141815_291_25.png" target="_blank" rel="noopener">
+                        <img src="images/git4nhdm-2026-poster.jpg" alt="GiT4NHDM 2026 official conference poster — 11th International Conference on Geoinformation Technologies for Natural Hazards and Disaster Management, 10-11 December 2026, Shaoxing, China">
+                    </a>
+                    <figcaption>Official GiT4NHDM 2026 conference poster — click to view the full-resolution original.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- PARTICIPATION INFO BANNER -->
+        <div class="part-info-banner">
+            <div class="wrap">
+                <div class="part-info-grid">
+                    <div class="part-info-card">
+                        <strong><i class="fas fa-calendar-check"></i> Conference Dates</strong>
+                        <span><strong>10–11 December 2026</strong><br>Thursday–Friday</span>
+                    </div>
+                    <div class="part-info-card">
+                        <strong><i class="fas fa-map-pin"></i> Venue</strong>
+                        <span><strong>Shaoxing, China</strong><br><a href="#venue">View directions &amp; maps</a></span>
+                    </div>
+                    <div class="part-info-card">
+                        <strong><i class="fas fa-laptop"></i> Hybrid Event</strong>
+                        <span><strong>Online &amp; Onsite</strong><br><a href="#venue">Join online via VOOV</a></span>
+                    </div>
+                    <div class="part-info-card">
+                        <strong><i class="fas fa-file"></i> Documents</strong>
+                        <span><a href="images/documents/Program-Final.pdf" target="_blank" rel="noopener"><i class="fas fa-download"></i> Program (PDF)</a><br><a href="images/documents/Abstract%20Proceedings_Final.pdf" target="_blank" rel="noopener"><i class="fas fa-download"></i> Proceedings</a></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ONLINE JOIN CTA -->
+        <div class="online-join-box">
+            <div class="wrap">
+                <h3><i class="fas fa-video"></i> Join the Conference Online</h3>
+                <p>Can't attend in person? Join us virtually! Participate in real-time sessions, access keynotes, and network with colleagues from around the world via our hybrid platform.</p>
+                <div class="cta-buttons">
+                    <a href="#" class="btn btn-white" title="Join via VOOV Meeting (Hybrid Event Link)"><i class="fas fa-link"></i> Join Online via VOOV</a>
+                    <a href="images/documents/Program-Final.pdf" target="_blank" rel="noopener" class="btn btn-white"><i class="fas fa-calendar-list"></i> View Full Program</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="wrap section" id="about">
+            <!-- INTRODUCTION -->
+            <span class="conf-tag">About the Conference</span>
+            <div class="two-col">
+                <article class="panel">
+                    <h2><i class="fas fa-info-circle"></i> Conference Introduction</h2>
+                    <p>Welcome to the <strong>11th International Conference on Geoinformation Technologies for Natural Hazards &amp; Disaster Management (GiT4NHDM 2026)</strong>, formerly known as GiT4NDM. Building on a longstanding tradition of international collaboration and scientific exchange, GiT4NHDM continues to advance geospatial technologies and their applications in understanding, managing, and mitigating natural hazards and environmental challenges.</p>
+                    <p style="margin-top:10px;">Organized by Shaoxing University and Keqiao International Park in Shaoxing, China, and co-organized by Bayanat Geographical Consulting (BGC), Sultanate of Oman, GiT4NHDM 2026 will take place 10–11 December 2026 in Shaoxing, China, as a hybrid event (online &amp; onsite).</p>
+                    <p style="margin-top:10px;">Under the theme <em>"Deep Dive in GeoAI for Sustainable Future and PostSDG Transformation,"</em> the conference will explore emerging scientific developments, technological innovations, and practical GeoAI applications to support sustainable development and a more resilient future, including forward-looking discussions on how geospatial intelligence can contribute to global sustainability priorities beyond the 2030 Sustainable Development Goals (SDGs).</p>
+                </article>
+                <article class="panel">
+                    <h2><i class="fas fa-layer-group"></i> Focus Areas</h2>
+                    <ul class="conf-list">
+                        <li>Geospatial Artificial Intelligence (GeoAI) and cognitive, agentic geospatial ecosystems</li>
+                        <li>Earth observation, remote sensing and GIS for hazard monitoring</li>
+                        <li>Floods, earthquakes, landslides, droughts and wildfire risk intelligence</li>
+                        <li>Social vulnerability, environmental degradation and climate-related risks</li>
+                        <li>Disaster resilience, early warning and geospatial decision support</li>
+                        <li>AI-enabled disaster early warning and multimodal Earth observation</li>
+                        <li>Post-SDG transformation and sustainable development</li>
+                    </ul>
+                    <p style="margin-top:12px;font-size:13px;color:#4d6470;">The two-day program features keynote presentations, parallel technical sessions, a poster session, panel discussions, interactive brainstorming activities, networking opportunities, social programs, and industrial and educational visits.</p>
+                </article>
+            </div>
+
+            <!-- WELCOME MESSAGES -->
+            <span class="conf-tag" style="margin-top:18px;">Welcome Messages</span>
+            <h2><i class="fas fa-envelope-open-text"></i> Messages from the Conference Leadership</h2>
+
+            <div class="msg-block">
+                <h3>Message from the Chair — Saied Pirasteh</h3>
+                <div class="msg-role">Chair, 11th GiT4NHDM • Professor and Associate Dean, Institute of Artificial Intelligence, Shaoxing University</div>
+                <p>It is my great pleasure and privilege to welcome you to the 11th International Conference on Geoinformation Technologies for Natural Hazards and Disaster Management, held under the theme "Deep Dive into GeoAI for Sustainable Future and PostSDG Transformation."</p>
+                <p>Hazards such as earthquakes, floods, droughts, and hurricanes are natural; disasters are not. Disasters emerge when hazards interact with exposed and vulnerable communities, infrastructure, ecosystems, and governance systems — which is why the international disaster-risk community increasingly emphasizes Disaster Risk Reduction (DRR) and Disaster Risk Management (DRM).</p>
+                <p>We are entering a new era of GeoAI: cognitive systems that continuously integrate satellite observations, UAVs, sensors, GIS, remote sensing, models, knowledge, and human expertise to sense, understand, fuse, reason, decide, act, and learn. Our goal should not simply be to develop more sophisticated algorithms — it should be to transform data into knowledge, knowledge into intelligence, and intelligence into action.</p>
+                <p class="msg-sign">Saied Pirasteh, Ph.D., SMIEEE, FIET, Academician (AASci)</p>
+            </div>
+
+            <div class="msg-block">
+                <h3>Message from the Nobel Peace Prize Winner — Prof. Rae-Kwon Chung</h3>
+                <div class="msg-role">Personal copy recipient of Nobel Peace Prize 2007 of IPCC • Pioneer of the Green Growth paradigm • Former Climate Change Principal Adviser to the UN Secretary-General, Climate Change Ambassador of Korea</div>
+                <p>Ecological sustainability cannot be achieved through policies and international commitments alone; it must begin with people, communities, and local actions. Local knowledge, community participation, scientific innovation, and appropriate technologies must be integrated to translate global sustainability goals into practical actions on the ground.</p>
+                <p>I strongly believe that the future of ecological sustainability lies in empowering people to become part of change. Let us move beyond sustainability as a policy aspiration and make it a shared responsibility, driven by communities and supported by science, technology, and collective action. My best wishes for the success of the 11th GiT4NHDM 2026.</p>
+            </div>
+
+            <div class="msg-block">
+                <h3>Message from the Co-Chair — Fabiola D. Yépez-Rincón</h3>
+                <div class="msg-role">Co-Chair, GiT4NHDM 2026 • Professor at Universidad Autónoma de Nuevo León (UANL) • President of SELPER México • Vice-President of SELPER International</div>
+                <p>The Global Assessment Report (GAR) 2025: <em>Resilience Pays</em> reported that global disaster costs exceed $2.3 trillion annually in indirect and cascading system losses. What is missing to find better and more effective solutions? Two answers: the use of Geospatial Artificial Intelligence — moving disaster management from reactive aid to precisely targeted resilience — and enhanced proactive collaboration, which is exactly what GiT4NHDM was born to do as a global platform.</p>
+                <p>GiT4NHDM 2026 underscores a paradigm shift in nature-based solutions, socio-environmental resilience, and proactive and anticipatory governance. I am more than confident that the contributions presented in the conference proceedings reflect the remarkable evolution of the field and our community pushing towards the boundaries of how Artificial Geointelligence can contribute to protecting human lives and natural and man-made infrastructures.</p>
+            </div>
+
+            <div class="msg-block">
+                <h3>Message from the Chair of the Local Organizing Committee — Zhaoxi Fang</h3>
+                <div class="msg-role">GiT4NHDM 2026 Co-Chair • Chair, Local Organizing Committee • Professor and Associate Dean, Institute of Artificial Intelligence, Shaoxing University</div>
+                <p>Natural hazards are increasing in both frequency and intensity worldwide. Rapid disaster mapping, early warning systems, and intelligent risk modeling are no longer future concepts; they are essential capabilities that save lives and protect communities.</p>
+                <p>As the local host in Shaoxing, Shaoxing University is deeply committed to advancing interdisciplinary research and fostering technological innovations that serve real-world needs. We extend a warm welcome to all delegates and look forward to an inspiring and successful conference in Shaoxing!</p>
+            </div>
+
+            <div class="msg-block">
+                <h3>Message from the Founder &amp; CEO, Bayanat Geographical Consulting — Ahmed Alhatmi</h3>
+                <div class="msg-role">CEO, Bayanat Geographical Consulting (Sultanate of Oman)</div>
+                <p>In the Sultanate of Oman, our experience with tropical cyclones and flash floods has shown that reliable spatial data, early-warning analysis and rapid field mapping are not technical luxuries; they save lives and protect communities. Artificial intelligence is reshaping how we interpret Earth observation data, model risk, and support decision-makers.</p>
+                <p>Since 2013, BGC has served government, utility, oil and gas, and industrial clients in GIS, surveying, remote sensing and spatial data infrastructure. We see this conference as a valuable bridge between research and practice, and we are proud to contribute to it.</p>
+            </div>
+
+        <!-- KEYNOTES / SPEAKERS -->
+        <div class="wrap section" id="speakers">
+            <span class="conf-tag">Keynotes &amp; Speakers</span>
+            <h2><i class="fas fa-microphone"></i> Keynote Speakers and Presentations</h2>
+            <div class="speaker-grid">
+                <article class="speaker-card">
+                    <div class="sp-icon"><i class="fas fa-temperature-low"></i></div>
+                    <h3>Prof. Rae-Kwon Chung</h3>
+                    <p class="sp-topic">Opening Address</p>
+                    <p class="sp-org">Nobel Peace Prize 2007 of IPCC • Former Climate Change Principal Adviser to UN Secretary-General, Climate Change Ambassador, Republic of Korea</p>
+                    <p class="sp-mode"><i class="fas fa-video"></i> Online</p>
+                </article>
+                <article class="speaker-card">
+                    <div class="sp-icon"><i class="fas fa-leaf"></i></div>
+                    <h3>Prof. Mansour Almazroui</h3>
+                    <p class="sp-topic">The Role of Vegetation Cover in Reducing Carbon Emissions: A Critical Strategy for the Arabian Peninsula</p>
+                    <p class="sp-org">King Abdulaziz University, Saudi Arabia</p>
+                </article>
+                <article class="speaker-card">
+                    <div class="sp-icon"><i class="fas fa-city"></i></div>
+                    <h3>Prof. Fabiola D. Yépez-Rincón</h3>
+                    <p class="sp-topic">From Pixels to Policy: Operationalizing GeoAI for Post-SDG Urban Resilience and Disaster Risk Reduction</p>
+                    <p class="sp-org">Universidad Autónoma de Nuevo León, Mexico</p>
+                </article>
+                <article class="speaker-card">
+                    <div class="sp-icon"><i class="fas fa-building-shield"></i></div>
+                    <h3>Prof. Chunwei Zhang</h3>
+                    <p class="sp-topic">Health Monitoring and Vibration Control for Infrastructures against Natural Disasters</p>
+                    <p class="sp-org">Shaoxing University, China</p>
+                </article>
+                <article class="speaker-card">
+                    <div class="sp-icon"><i class="fas fa-satellite"></i></div>
+                    <h3>Prof. Yang Gao</h3>
+                    <p class="sp-topic">PNT: The invisible backbone of natural disaster management</p>
+                    <p class="sp-org">University of Calgary, Canada</p>
+                    <p class="sp-mode"><i class="fas fa-video"></i> Online</p>
+                </article>
+                <article class="speaker-card">
+                    <div class="sp-icon"><i class="fas fa-globe"></i></div>
+                    <h3>Sandro José Ferreira Semedo</h3>
+                    <p class="sp-topic">Strengthening Geospatial Information Management for Disaster Risk Reduction: From Integrated Frameworks to National Action</p>
+                    <p class="sp-org">UN Global Geospatial Knowledge and Innovation Centre (UN-GGKIC) • UN Statistics Division (UNSD), United Nations</p>
+                </article>
+                <article class="speaker-card">
+                    <div class="sp-icon"><i class="fas fa-fire"></i></div>
+                    <h3>Prof. Frank Zhang</h3>
+                    <p class="sp-topic">Multi-Source Data Fusion for Wildfire Monitoring in British Columbia: Integrating Multi-Spectral Satellite Imagery and Drone Remote Sensing</p>
+                    <p class="sp-org">University of the Fraser Valley (UFV), Canada</p>
+                </article>
+                <article class="speaker-card">
+                    <div class="sp-icon"><i class="fas fa-seedling"></i></div>
+                    <h3>Mrs. Mariya Al Balushi</h3>
+                    <p class="sp-topic">Defining Agricultural Holdings in the Najd Region of Dhofar Governorate: An Integrated GeoAI, GIS, and Remote Sensing Approach</p>
+                    <p class="sp-org">Bayanat Geographical Consulting, Sultanate of Oman</p>
+                </article>
+                <article class="speaker-card">
+                    <div class="sp-icon"><i class="fas fa-mountain"></i></div>
+                    <h3>Prof. Dai Keren</h3>
+                    <p class="sp-topic">Early Identification, Monitoring, and Warning of Landslide Hazards in Steep Mountainous Areas with InSAR</p>
+                    <p class="sp-org">Chengdu University of Technology, China</p>
+                </article>
+                <article class="speaker-card">
+                    <div class="sp-icon"><i class="fas fa-robot"></i></div>
+                    <h3>Mrs. Birgit Bortoluzzi</h3>
+                    <p class="sp-topic">Post-Conflict Technology Residues (PCTR): A Neutral, EO-Detectable Multi-Hazard Class for GeoAI and PostSDG Governance</p>
+                    <p class="sp-org">Birgit Author, Germany</p>
+                    <p class="sp-mode"><i class="fas fa-video"></i> Online</p>
+                </article>
+                <article class="speaker-card">
+                    <div class="sp-icon"><i class="fas fa-wave-square"></i></div>
+                    <h3>Hassan Abouseada</h3>
+                    <p class="sp-topic">Bridging the Last-Mile Gap in Disaster Intelligence: A Standards-Based Framework for the Utilization of Earth Observation and GeoAI</p>
+                    <p class="sp-org">Director of Frequency Coordination Department, Egyptian Space Agency, Egypt</p>
+                    <p class="sp-mode"><i class="fas fa-video"></i> Online</p>
+                </article>
+                <article class="speaker-card">
+                    <div class="sp-icon"><i class="fas fa-droplet"></i></div>
+                    <h3>Elnaz Sharghi</h3>
+                    <p class="sp-topic">Conjunction of Cluster Ensemble – Model Ensemble Techniques for Groundwater Drought Assessment in Semi-Arid Regions</p>
+                    <p class="sp-org">Associate Professor, Faculty of Civil Engineering, University of Tabriz, Iran</p>
+                </article>
+                <article class="speaker-card">
+                    <div class="sp-icon"><i class="fas fa-mountain-sun"></i></div>
+                    <h3>Prof. M. Muthukumar</h3>
+                    <p class="sp-topic">Optimum Geospatial Modelling Techniques for Landslide Vulnerability Mapping</p>
+                    <p class="sp-org">Gandhigram Rural University, India</p>
+                </article>
+                <article class="speaker-card">
+                    <div class="sp-icon"><i class="fas fa-chalkboard-user"></i></div>
+                    <h3>Prof. Saied Pirasteh</h3>
+                    <p class="sp-topic">Workshop: An AI-Powered Geospatial Infrastructure Management Ecosystem (GeoIME) for Disaster Risk Assessment, Resilience, and Decision Support</p>
+                    <p class="sp-org">Shaoxing University, China</p>
+                </article>
+            </div>
+
+            <h2 style="margin-top:24px;"><i class="fas fa-gears"></i> Workshop — GeoIME Ecosystem</h2>
+            <article class="panel">
+                <p style="font-size:13.5px;color:#3d5450;"><strong>An AI-Powered Geospatial Infrastructure Management Ecosystem (GeoIME) for Disaster Risk Assessment, Resilience, and Decision Support</strong> — Day 2, 3:25 PM – 4:30 PM, Keqiao International Park.</p>
+                <p style="margin-top:10px;font-size:13.5px;color:#3d5450;">This workshop introduces the GeoIME ecosystem and its newly developed GeoIME Studio platform, demonstrating how geospatial technologies, remote sensing, GIS, AI, GeoGPT, machine learning, and Generative AI can be integrated to support disaster risk assessment and management. Applications include infrastructure (buildings and bridges) vulnerability assessment, Rapid Visual Screening (RVS), hazard and risk mapping, flood and dust-storm monitoring, geospatial analysis, 3D visualization, utility planning for urban resilience, and AI-assisted decision support. Intended for researchers, academics, GIS and remote sensing specialists, engineers, disaster management practitioners, decision makers, policymakers, and students.</p>
+                <p style="margin-top:10px;font-size:13px;"><strong>Instructor:</strong> Saied Pirasteh</p>
+            </article>
+        </div>
+
+        <!-- SCHEDULE -->
+        <div class="wrap section" id="program">
+            <span class="conf-tag">Two-Day Conference Schedule</span>
+            <h2><i class="fas fa-calendar-days"></i> Conference Program</h2>
+            <p style="margin-bottom:18px;">
+                <a class="btn btn-green" href="images/documents/Program-Final.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i> Open the Full Program (Program-Final.pdf)</a>
+            </p>
+
+            <!-- Pre-registration -->
+            <div class="sched-day">
+                <h3><span class="day-chip">DEC 9</span> Registration — Wednesday, December 9, 2026</h3>
+                <div class="sched-tbl-wrap">
+                    <table class="sched">
+                        <caption>Venue: Veegle by Landison Shaoxing (Lu Xun Hometown, Shaoxing University)</caption>
+                        <thead><tr><th>Time</th><th>Activity</th></tr></thead>
+                        <tbody><tr><td class="time">2:00 PM – 8:00 PM</td><td>Registration</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Day 1 -->
+            <div class="sched-day">
+                <h3><span class="day-chip">DAY 1 • DEC 10</span> Thursday, December 10, 2026 — Veegle by Landison Shaoxing (Lu Xun Hometown, Shaoxing University)</h3>
+                <div class="sched-tbl-wrap" style="margin-bottom:14px;">
+                    <table class="sched">
+                        <caption>Registration, Opening Ceremony &amp; Addresses (Coordinator: Saied Pirasteh)</caption>
+                        <thead><tr><th>Time</th><th>Program</th></tr></thead>
+                        <tbody>
+                            <tr><td class="time">8:00 AM – 5:00 PM</td><td>Registration</td></tr>
+                            <tr><td class="time">8:15 AM – 8:20 AM</td><td>Introduction to the 11th GiT4NHDM &amp; Speakers</td></tr>
+                            <tr><td class="time">8:20 AM – 8:30 AM</td><td>Welcome Speech — Mrs. Mu Xiaoqing, Deputy Director of Shaoxing Science &amp; Technology Association</td></tr>
+                            <tr><td class="time">8:30 AM – 8:40 AM</td><td>Prof. Hongyu Shen, Secretary General of Shaoxing Internet Technology Association</td></tr>
+                            <tr><td class="time">8:40 AM – 8:50 AM</td><td>Prof. Rae-Kwon Chung, Nobel Peace Prize 2007 of IPCC and Former Climate Change Principal Adviser to UN Secretary-General, Climate Change Ambassador, Republic of Korea (Online)</td></tr>
+                            <tr><td class="time">8:50 AM – 9:00 AM</td><td>Mr. Ahmed Alhatmi, Bayanat Geospatial Consulting (BGC), Sultanate of Oman</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="sched-tbl-wrap">
+                    <table class="sched">
+                        <caption>Speakers (Coordinator: Masood Varshosaz &amp; Fabiola D. Yépez-Rincón)</caption>
+                        <thead><tr><th>Time</th><th>Topic</th><th>Speaker</th></tr></thead>
+                        <tbody>
+                            <tr><td class="time">9:00 AM – 9:20 AM</td><td>The Role of Vegetation Cover in Reducing Carbon Emissions: A Critical Strategy for the Arabian Peninsula</td><td>Mansour Almazroui, Professor, King Abdulaziz University, Saudi Arabia</td></tr>
+                            <tr><td class="time">9:20 AM – 9:40 AM</td><td>From Pixels to Policy: Operationalizing GeoAI for Post-SDG Urban Resilience and Disaster Risk Reduction</td><td>Fabiola D. Yépez-Rincón, Professor, Universidad Autónoma de Nuevo León, Mexico</td></tr>
+                            <tr><td class="time">9:40 AM – 10:00 AM</td><td>Health Monitoring and Vibration Control for Infrastructures against Natural Disasters</td><td>Chunwei Zhang, Professor, Shaoxing University</td></tr>
+                            <tr><td class="time">10:00 AM – 10:20 AM</td><td>PNT: The invisible backbone of natural disaster management</td><td>Yang Gao, Professor, University of Calgary, Canada (Online)</td></tr>
+                            <tr class="break"><td class="time">10:20 AM – 10:30 AM</td><td>Refreshment</td><td></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="sched-tbl-wrap" style="margin-top:14px;">
+                    <table class="sched">
+                        <caption>Continue — Speakers' Session (Coordinator: Mary-Jane Morongwa Bopape)</caption>
+                        <thead><tr><th>Time</th><th>Topic</th><th>Speaker</th></tr></thead>
+                        <tbody>
+                            <tr><td class="time">10:30 AM – 10:50 AM</td><td>Strengthening Geospatial Information Management for Disaster Risk Reduction: From Integrated Frameworks to National Action</td><td>Sandro José Ferreira Semedo, UN Global Geospatial Knowledge and Innovation Centre (UN-GGKIC), UN Statistics Division (UNSD), United Nations</td></tr>
+                            <tr><td class="time">10:50 AM – 11:10 AM</td><td>Multi-Source Data Fusion for Wildfire Monitoring in British Columbia: Integrating Multi-Spectral Satellite Imagery and Drone Remote Sensing</td><td>Frank Zhang, Professor, University of the Fraser Valley (UFV), Canada</td></tr>
+                            <tr><td class="time">11:10 AM – 11:30 AM</td><td>Defining Agricultural Holdings in the Najd Region of Dhofar Governorate: An Integrated GeoAI, GIS, and Remote Sensing Approach</td><td>Mariya Al Balushi, Mrs., Bayanat Geographical Consulting, Sultanate of Oman</td></tr>
+                            <tr><td class="time">11:30 AM – 11:50 AM</td><td>Early Identification, Monitoring, and Warning of Landslide Hazards in Steep Mountainous Areas with InSAR</td><td>Dai Keren, Professor, Chengdu University of Technology, China</td></tr>
+                            <tr><td class="time">11:50 AM – 12:10 PM</td><td>Post-Conflict Technology Residues (PCTR): A Neutral, EO-Detectable Multi-Hazard Class for GeoAI and PostSDG Governance</td><td>Birgit Bortoluzzi, Mrs., Birgit Author, Germany (Online)</td></tr>
+                            <tr><td class="time">12:10 PM – 12:15 PM</td><td>Group Photo</td><td></td></tr>
+                            <tr class="break"><td class="time">12:15 PM – 2:00 PM</td><td>Lunch Break &amp; Side Activities</td><td></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Day 1 parallel sessions -->
+            <div class="sched-day">
+                <h3><span class="day-chip">DAY 1 • DEC 10</span> Parallel Sessions — 2:00 PM – 5:00 PM, Shaoxing University</h3>
+                <div class="sched-tbl-wrap" style="margin-bottom:14px;">
+                    <table class="sched">
+                        <caption>Technical Session 1: Natural Hazards and Disaster Risk Intelligence — Parallel Session Room 1 (Coordinators: Keren Dai &amp; Frank Zhang / Fabiola D. Yépez-Rincón &amp; Rizwan Niaz)</caption>
+                        <thead><tr><th>Time</th><th>Paper</th><th>Authors</th></tr></thead>
+                        <tbody>
+                            <tr><td class="time">2:00 PM – 2:15 PM</td><td>106: Decoupling hydrodynamic drivers of suspended sediment in hypersaline lakes: A physics-informed machine learning approach</td><td>Jiarong Tang, Fei Zhang</td></tr>
+                            <tr><td class="time">2:15 PM – 2:30 PM</td><td>107: Integrating multi-source earth observation and cloud-based geospatial analytics for hydrological hazard assessment and resilient environmental management</td><td>Vahid Isazade, Houriyeh Omarzadeh, Fereshte Rezaee, Homa Omarzadeh</td></tr>
+                            <tr><td class="time">2:30 PM – 2:45 PM</td><td>109: Geospatial intelligence for climate risk and natural disaster management: a systematic review of remote sensing technologies and emerging GeoAI applications</td><td>Vahid Isazade, Homa Omarzadeh, Fereshte Rezaee, Houriyeh Omarzadeh, Esmail Isazade</td></tr>
+                            <tr><td class="time">2:45 PM – 3:00 PM</td><td>112: Gradient-boosting fusion of physics-based extrapolation and deep learning for radar precipitation nowcasting</td><td>Minwoo Park, Mindo Jeong, Hyun-Han Kwon, Md. Jalil Piran</td></tr>
+                            <tr><td class="time">3:00 PM – 3:15 PM</td><td>116: GeoAI multi-hazard and cascading disaster risk intelligence: A systematic review of spatiotemporal intelligence, earth observation, and decision support</td><td>Asnakew Melku Fenta and Masengo Ilunga</td></tr>
+                            <tr><td class="time">3:15 PM – 3:30 PM</td><td>125: GeoAI-based forest fire probability prediction using GEDI LiDAR-derived biomass</td><td>Maryam Pashaei, Mehran Satari, Payam Ghadirian, Mohammad Amin Ehsani</td></tr>
+                            <tr class="break"><td class="time">3:30 PM – 3:45 PM</td><td>Refreshment</td><td></td></tr>
+                            <tr><td class="time">3:45 PM – 4:00 PM</td><td>132: Landslide susceptibility mapping of the Kerio Valley, Kenya: A Google Earth Engine and AHP-based multi-criteria analysis</td><td>Esther Maina, John Juma, Clifford Okembo, Joan Nyika, Ednah Onyari</td></tr>
+                            <tr><td class="time">4:00 PM – 4:15 PM</td><td>138: Satellite-derived soil moisture variability in KwaZulu-Natal: Implications for the April 2022 flood event</td><td>C. Mothilal, J Nyika, and E Onyari</td></tr>
+                            <tr><td class="time">4:15 PM – 4:30 PM</td><td>148: Trend analysis of the standardized vegetation index (SVI) for drought monitoring in Google Earth Engine: Case of the Chris Hani District Municipality, South Africa</td><td>Odwa August and Masengo Ilunga</td></tr>
+                            <tr><td class="time">4:30 PM – 4:45 PM</td><td>143: An integrated approach to flood estimation under changing climate and land use/land cover conditions: A case study of Ladysmith, South Africa</td><td>Dunisani Chabalala</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="sched-tbl-wrap">
+                    <table class="sched">
+                        <caption>Technical Session 2: Climate, Environment, Water Security, and Smart Cities — Parallel Session Room 2 (Coordinators: Vahid Nourani &amp; Vidhtalakshmi S. / M. Muthukumar &amp; Rizwan Niaz)</caption>
+                        <thead><tr><th>Time</th><th>Paper</th><th>Authors</th></tr></thead>
+                        <tbody>
+                            <tr><td class="time">2:00 PM – 3:15 PM</td><td>105: Cloud-based mapping of potential peatlands in Mongolia using coupled optical and microwave remote sensing and hierarchical decision tree</td><td>Yue Liu, Mengfei Shi, Chi Yung Jim et al.</td></tr>
+                            <tr><td class="time"></td><td>117: GeoAI-enabled BIM and digital twins for spatial carbon assessment and sustainable transformation of the built environment: A PRISMA-based systematic and bibliometric review</td><td>Funmilayo C. Jayeola and Masengo F. Ilunga</td></tr>
+                            <tr><td class="time"></td><td>118: A review of vulnerability assessment for air pollution in Sub-Saharan Africa cities</td><td>Violet Patricia Dudu, Vincent Tinashe Munyati, Masengo Ilunga, and Dunisani Thomas Chabalala</td></tr>
+                            <tr><td class="time"></td><td>123: GEOAI-enabled construction site monitoring: A bibliometric review of research trends and technological applications</td><td>Abeba Getawa Abtew and Masengo Ilunga</td></tr>
+                            <tr><td class="time"></td><td>124: Household food security in semi-arid regions of Zimbabwe in the face of climate change: Status and coping strategies</td><td>Vincent Tinashe Munyati, Violet Patricia Dudu, and Masengo ILUNGA</td></tr>
+                            <tr><td class="time"></td><td>130: Ensemble machine learning for multi-parameter water quality prediction: A Case study of the Vaal River, South Africa</td><td>Landry S. Omalanga and Ednah K. Onyari</td></tr>
+                            <tr class="break"><td class="time">3:30 PM – 3:45 PM</td><td>Refreshment</td><td></td></tr>
+                            <tr><td class="time">3:45 PM – 5:00 PM</td><td>131: Smart water and artificial intelligence for source water quality monitoring in Vaal River, South Africa: A GeoAI framework for sustainable water security</td><td>Landry S. Omalanga, Gloria U. Fayomi, Joan, M. Nyika, and Ednah K. Onyari</td></tr>
+                            <tr><td class="time"></td><td>139: GeoAI-based identification of spatial precipitation regimes and their association with land-use/land-cover changes in the Monterrey Metropolitan area 2005–2018</td><td>Dariela Amaranta Vazquez-Rodriguez, Aylet Vega-Aguilar, Fabiola Doracely Yépez-Rincón, Daniel Salas-Limón</td></tr>
+                            <tr><td class="time"></td><td>140: Assessment of future rainfall trends for sustainable small-scale irrigation projects within the Alfred Duma Municipality, KwaZulu-Natal, South Africa</td><td>Dunisani Chabalala, Lusiwe Maduna, Mpho Muloiwa</td></tr>
+                            <tr><td class="time"></td><td>144: Rapid prediction of thermo-mechanical response of energy piles based on physics-constrained deep operator learning</td><td>Guohang Tang, Xianfeng Ma</td></tr>
+                            <tr><td class="time"></td><td>147: Geospatial assessment of urban green infrastructure and ecosystem services for climate-resilient and Post-SDG urban planning in Chengdu, China</td><td>Mojdeh Amini Pishro, Gaofei Yin, Liyuan Qian</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Day 2 -->
+            <div class="sched-day">
+                <h3><span class="day-chip">DAY 2 • DEC 11</span> Friday, December 11, 2026 — Parallel Sessions, 9:00 AM – 12:00 PM, Shaoxing University</h3>
+                <div class="sched-tbl-wrap" style="margin-bottom:14px;">
+                    <table class="sched">
+                        <caption>Technical Session 1: Natural Hazards and Disaster Risk Intelligence — Parallel Session Room 1 (Coordinators: Elnaz Sharghi &amp; Sheng Feng / Jean-Guy Alex Fontaine)</caption>
+                        <thead><tr><th>Time</th><th>Paper</th><th>Authors</th></tr></thead>
+                        <tbody>
+                            <tr><td class="time">9:00 AM – 9:15 AM</td><td>155: A hybrid deep learning framework for multi-temporal flood susceptibility mapping: A satellite-based approach</td><td>Masoumeh Abed and Aminreza Neshat</td></tr>
+                            <tr><td class="time">9:15 AM – 9:30 AM</td><td>162: Torsion-aware physics-informed neural network for post-earthquake monitoring of RC buildings</td><td>Zeshan Alam and Chunwei Zhang</td></tr>
+                            <tr><td class="time">9:30 AM – 9:45 AM</td><td>165: Decadal evolution and dynamics of the Longxigou landslide's composite deforming surface revealed by space-air-ground remote sensing</td><td>Shumin Feng, Keren Dai, Zhiyu Li</td></tr>
+                            <tr><td class="time">9:45 AM – 10:00 AM</td><td>161: Evaluating the sensitivity of Sentinel-1 flood detection to backscatter-change thresholds using a reference flood map: A case study of Agh Ghala and the Gorganrood River Basin, Golestan Province, Iran</td><td>Mahdieh Shirmohammadi, Jie Shen, Saied Pirasteh</td></tr>
+                            <tr><td class="time">10:00 AM – 10:15 AM</td><td>153: Evaluating long-period and event-based HEC-HMS rainfall-runoff simulation in the Luvuvhu River catchment, South Africa</td><td>Sheila Fiona Moagi, Ednah Onyari, and Joan Nyika</td></tr>
+                            <tr class="break"><td class="time">10:15 AM – 10:30 AM</td><td>Refreshment</td><td></td></tr>
+                            <tr><td class="time">10:30 AM – 10:45 AM</td><td>160: When drought meets conflict: spatial spillovers and the co-production of acute food insecurity in Tigray, Ethiopia</td><td>Girmay Abreha, Jessica Kritz, Pavel Raska</td></tr>
+                            <tr><td class="time">10:45 AM – 11:00 AM</td><td>149: Assessing climatic variability in the King Cetshwayo District Municipality of South Africa</td><td>Laim Naidoo and Masengo Ilunga</td></tr>
+                            <tr><td class="time">11:00 AM – 11:15 AM</td><td>154: Integrating climate system science, environmental monitoring and advanced computing for climate resilience in Africa</td><td>Mary-Jane M Bopape, Jonas Mphepya, Thembela K Hillie and et al.</td></tr>
+                            <tr><td class="time">11:15 AM – 11:30 AM</td><td>159: Modeling flash flood susceptibility in two selected basins in Jordan, based on morphometric parameters and El-Shamy approach using geospatial techniques</td><td>Mouns Salameh Alnajjar, Khaled Hazaymeh</td></tr>
+                            <tr><td class="time">11:30 AM – 12:00 PM</td><td>Session Interactive Discussion</td><td></td></tr>
+                            <tr class="break"><td class="time">12:00 PM – 1:15 PM</td><td>Lunch Break &amp; Side Activities</td><td></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="sched-tbl-wrap">
+                    <table class="sched">
+                        <caption>Technical Session 2: Climate, Environment, Water Security, and Smart Cities — Parallel Session Room 2 (Coordinators: Elnaz Sharghi &amp; Azim Uddin) &amp; Poster Session (Coordinator: Mahdieh Shirmohammadi)</caption>
+                        <thead><tr><th>Time</th><th>Paper</th><th>Authors</th></tr></thead>
+                        <tbody>
+                            <tr><td class="time">9:00 AM – 9:15 AM</td><td>158: Bayesian geostatistical modelling of changing rainfall concentration under future climates</td><td>Rizwan Niaz</td></tr>
+                            <tr><td class="time">9:15 AM – 9:30 AM</td><td>167: Comparative seismic analysis of a mid-rise residential building with a reinforced concrete frame structural system according to the seismic design codes of China and Kyrgyzstan</td><td>Ulugbek Begaliev, Aidarbek Stamov, Daniiar Abdykalykov, Emil Adbygany Uulu, Marat Abdybaliev</td></tr>
+                            <tr><td class="time">9:30 AM – 9:45 AM</td><td>168: Integrating geospatial data, IoT and agent-based simulation for emergency management in urban and logistics environments</td><td>Marco Gotelli, Giovanni Maria Ferraris, Filippo Ghisi, Turgay Ozdemir, and Xhulia Sina</td></tr>
+                            <tr><td class="time">9:45 AM – 10:00 AM</td><td>166: Enhancing 3D parametric curve reconstruction with neural edge fields in geometric modeling</td><td>Jianing Yang, Sheng Feng, Huxiong Li and et al.</td></tr>
+                            <tr><td class="time">10:00 AM – 10:15 AM</td><td>169: SG-BoxFusion: Semantic association and geometric consensus fusion for online open-vocabulary 3D object detection</td><td>Sheng Feng, Heng Liu, Huxiong Li, Ernest Mnkandla, Xuyuan Wang, Qi Yuan</td></tr>
+                            <tr class="break"><td class="time">10:15 AM – 10:30 AM</td><td>Refreshment</td><td></td></tr>
+                            <tr><td class="time">10:30 AM – 12:00 PM</td><td>Poster Session</td><td></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="venue-note">
+                    <strong><i class="fas fa-triangle-exclamation"></i> Important:</strong> At 1:15 PM all participants will transfer to Keqiao International Park. Estimated time to arrive at Keqiao International Park: 30 minutes.
+                </div>
+            </div>
+
+            <!-- Day 2 afternoon -->
+            <div class="sched-day">
+                <h3><span class="day-chip">DAY 2 • DEC 11</span> Afternoon — 2:00 PM – 6:00 PM, Venue: Keqiao International Park</h3>
+                <div class="sched-tbl-wrap">
+                    <table class="sched">
+                        <caption>Welcome Speech &amp; Speakers (Coordinator: Vahid Nourani &amp; Azim Uddin)</caption>
+                        <thead><tr><th>Time</th><th>Program</th><th>Speaker</th></tr></thead>
+                        <tbody>
+                            <tr><td class="time">2:00 PM – 2:10 PM</td><td>Welcome Speech</td><td>Mr. Jiang Ping, Director of Keqiao International Park</td></tr>
+                            <tr><td class="time">2:10 PM – 2:30 PM</td><td>Bridging the Last-Mile Gap in Disaster Intelligence: A Standards-Based Framework for the Utilization of Earth Observation and GeoAI</td><td>Hassan Abouseada, Director of Frequency Coordination Department, Egyptian Space Agency, Egypt (Online)</td></tr>
+                            <tr><td class="time">2:30 PM – 2:50 PM</td><td>Conjunction of cluster ensemble – model ensemble techniques for groundwater drought assessment in semi-arid regions</td><td>Elnaz Sharghi, Associate Professor, Faculty of Civil Engineering, University of Tabriz, Iran</td></tr>
+                            <tr><td class="time">2:50 PM – 3:10 PM</td><td>Optimum Geospatial Modelling Techniques for Landslide Vulnerability Mapping</td><td>M. Muthukumar, Professor, Gandhigram Rural University, India</td></tr>
+                            <tr class="break"><td class="time">3:10 PM – 3:25 PM</td><td>Refreshment</td><td></td></tr>
+                            <tr><td class="time">3:25 PM – 4:30 PM</td><td>Workshop: An AI-Powered Geospatial Infrastructure Management Ecosystem (GeoIME) for Disaster Risk Assessment, Resilience, and Decision Support</td><td>Saied Pirasteh, Professor, Shaoxing University, China</td></tr>
+                            <tr><td class="time">4:30 PM – 5:00 PM</td><td>Closure</td><td></td></tr>
+                            <tr><td class="time">5:00 PM – 5:15 PM</td><td></td><td></td></tr>
+                            <tr><td class="time">5:15 PM – 6:00 PM</td><td>Brainstorming • Closure &amp; Awards</td><td></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Day 3 -->
+            <div class="sched-day">
+                <h3><span class="day-chip">POST-CONF • DEC 12</span> Saturday, December 12, 2026 — Explore Shaoxing City</h3>
+                <div class="sched-tbl-wrap">
+                    <table class="sched">
+                        <caption>Venue: Shaoxing University — Institute of Artificial Intelligence &amp; Cultural Visits and Local Heritage Exploration</caption>
+                        <thead><tr><th>Time</th><th>Activity</th></tr></thead>
+                        <tbody>
+                            <tr><td class="time">10:00 AM – 5:00 PM</td><td>An opportunity for conference participants to explore the Institute of Artificial Intelligence, Shaoxing's rich cultural heritage, historic landmarks, traditional architecture, and local customs.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="venue-note" style="background:#f4fbf7;border-left-color:#0b6e4f;color:#2c4a44;">
+                    <strong><i class="fas fa-circle-info"></i></strong> Participants who wish to join cultural visits and local heritage tours may contact the organizer for arrangements. Registration fees apply to participants.
+                </div>
+            </div>
+        </div>
+
+        <!-- PROCEEDINGS -->
+        <div class="wrap section" id="proceedings">
+            <span class="conf-tag">Research &amp; Abstract Proceedings</span>
+            <h2><i class="fas fa-book"></i> Research and Abstract Proceedings</h2>
+            <div class="two-col">
+                <article class="panel">
+                    <p style="font-size:13.5px;color:#3d5450;">The <strong>Abstract Proceedings of GiT4NHDM 2026</strong> (81 pages) collect the invited keynote abstracts and all accepted oral and poster presentation abstracts — spanning GeoAI multi-hazard intelligence, flood susceptibility mapping, InSAR landslide identification, wildfire monitoring, groundwater drought assessment, water quality prediction, digital twins, climate resilience and more, from authors across China, Canada, Mexico, Iran, South Africa, Kenya, Zimbabwe, Ethiopia, Jordan, Kyrgyzstan, Germany, Oman, India, and beyond.</p>
+                    <ul class="conf-list" style="margin-top:12px;">
+                        <li>Keynote and invited speaker abstracts</li>
+                        <li>Technical Session 1 — Natural Hazards and Disaster Risk Intelligence</li>
+                        <li>Technical Session 2 — Climate, Environment, Water Security, and Smart Cities</li>
+                        <li>Poster session contributions</li>
+                    </ul>
+                </article>
+                <article class="panel">
+                    <h2><i class="fas fa-newspaper"></i> Publication Opportunities</h2>
+                    <p style="font-size:13.5px;color:#3d5450;">Following an initial screening and peer-review process, selected high-quality papers presented at the conference may be invited for submission to relevant international journals. Authors of selected papers will be invited to submit extended and substantially enhanced manuscripts directly to the designated special issues of confirmed journals, where applicable. All invited submissions will undergo the respective journal's standard peer-review process and must meet its editorial standards, publication requirements, and quality criteria. An invitation to submit will not guarantee acceptance or publication.</p>
+                    <p style="margin-top:12px;font-size:13.5px;color:#3d5450;">Beyond scientific exchange, the conference promotes joint research initiatives, collaborative postdoctoral positions, research laboratory development and funding, research start-up support, talent recruitment, joint patent development, academic and industrial visits, and long-term institutional partnerships.</p>
+                </article>
+            </div>
+            <div class="proc-cta" style="margin-top:18px;">
+                <div>
+                    <h3><i class="fas fa-file-pdf"></i> Conference Documents</h3>
+                    <p>Download the official Program (23 pages) and the complete Abstract Proceedings (81 pages), hosted locally on this website.</p>
+                </div>
+                <div class="btn-row">
+                    <a class="btn btn-yellow" href="images/documents/Program-Final.pdf" target="_blank" rel="noopener"><i class="fas fa-calendar-list"></i> Program-Final.pdf</a>
+                    <a class="btn btn-ghost" href="images/documents/Abstract%20Proceedings_Final.pdf" target="_blank" rel="noopener" download><i class="fas fa-download"></i> Abstract Proceedings_Final.pdf</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- VENUE -->
+        <div class="wrap section" id="venue">
+            <span class="conf-tag">Venue &amp; Participation</span>
+            <h2><i class="fas fa-map-location-dot"></i> Venue and Participation Information</h2>
+            <div class="venue-grid">
+                <article class="venue-card">
+                    <h3><i class="fas fa-hotel"></i> Veegle by Landison Shaoxing</h3>
+                    <p>(Lu Xun Hometown, Shaoxing University) — registration and conference sessions</p>
+                    <p><i class="fas fa-location-dot"></i> Shaoxing University, 1077 Chengnan Avenue, Yuecheng District, Shaoxing City, Zhejiang Province, Postal Code 312000, China</p>
+                    <p><i class="fas fa-clock"></i> Registration: Dec 9, 2:00–8:00 PM • Dec 10, 8:00 AM–5:00 PM</p>
+                </article>
+                <article class="venue-card">
+                    <h3><i class="fas fa-building"></i> Keqiao International Park</h3>
+                    <p>Day 2 afternoon venue (2:00 PM – 6:00 PM) — speakers' sessions, workshop, closure &amp; awards, and the technology park visit</p>
+                    <p><i class="fas fa-location-dot"></i> Room 12028, Building 12, 199 Chuangyi Road, Keqiao, Zhejiang, China</p>
+                    <p><i class="fas fa-clock"></i> Transfer from Shaoxing University at 1:15 PM (approx. 30 minutes)</p>
+                </article>
+            </div>
+            <div class="venue-note">
+                <strong><i class="fas fa-circle-info"></i> Note on venues:</strong> The conference is jointly organized by Shaoxing University and Keqiao International Park. Registration and the main conference sessions take place at <strong>Veegle by Landison Shaoxing (Lu Xun Hometown, Shaoxing University)</strong>, with Day 1 parallel sessions at Shaoxing University; the Day 2 afternoon program, workshop, closure and awards take place at <strong>Keqiao International Park</strong>, including a visit to the park and its companies.
+            </div>
+
+            <div class="two-col" style="margin-top:18px;">
+                <article class="panel">
+                    <h2><i class="fas fa-plane-arrival"></i> How to Reach Shaoxing</h2>
+                    <ul class="conf-list">
+                        <li><strong>By air:</strong> Fly into Hangzhou Xiaoshan International Airport (HGH), ~30 km from Shaoxing (Ningbo Lishe and Shanghai airports are farther options)</li>
+                        <li><strong>To Shaoxing University:</strong> ~40 km / about 1 hour by car — taxi ~150–200 RMB, or airport shuttle + taxi, or high-speed train to Shaoxing North (~20 min) then taxi (~20 min)</li>
+                        <li><strong>To Keqiao International Park:</strong> ~25 km / 35–40 minutes by car — taxi ~100–150 RMB, or shuttle bus + taxi</li>
+                        <li><strong>Pickup assistance:</strong> email sapirasteh1@usx.edu.cn, CC spirasteh71@gmail.com</li>
+                    </ul>
+                    <h2 style="margin-top:16px;"><i class="fas fa-bed"></i> Accommodation</h2>
+                    <p style="font-size:13.5px;color:#3d5450;">Suggested hotels are listed at jarpartner.com; booking via www.booking.com or any preferred platform is also possible. For accommodation contact: sapirasteh1@usx.edu.cn (CC spirasteh71@gmail.com).</p>
+                </article>
+                <article class="panel">
+                    <h2><i class="fas fa-laptop"></i> Join Online (Hybrid)</h2>
+                    <p style="font-size:13.5px;color:#3d5450;margin-bottom:10px;">All sessions will be recorded, and the complete set of recording links will be made available to participants after the event.</p>
+                    <div class="online-box">
+                        <p><strong>Day 1 — GiT4NHDM-1210</strong><br>
+                        Time: 2026/12/10 08:00–17:30 (GMT+8)<br>
+                        Link: <a href="https://voovmeeting.com/dm/aM3I9e64tkat" target="_blank" rel="noopener">voovmeeting.com/dm/aM3I9e64tkat</a><br>
+                        Meeting ID: 975726396 • Password: 980733</p>
+                        <p style="margin-top:8px;"><strong>Day 2 — GiT4NHDM-1211, Session 1</strong><br>
+                        Time: 2026/12/11 08:00–17:30 (GMT+8)<br>
+                        Link: <a href="https://voovmeeting.com/dm/VZl09JHERyLe" target="_blank" rel="noopener">voovmeeting.com/dm/VZl09JHERyLe</a><br>
+                        Meeting ID: 859526895 • Password: 980733</p>
+                        <p style="margin-top:8px;"><strong>Day 2 — GiT4NHDM-1211, Session 2</strong><br>
+                        Time: 2026/12/11 08:00–17:30 (GMT+8)<br>
+                        Link: <a href="https://voovmeeting.com/dm/3AalUZv0wETC" target="_blank" rel="noopener">voovmeeting.com/dm/3AalUZv0wETC</a><br>
+                        Meeting ID: 846350821 • Password: 980733</p>
+                    </div>
+                    <p style="font-size:12.5px;color:#4d6470;margin-top:10px;"><i class="fas fa-language"></i> The conference language is English. WiFi is available at the venue — contact the organizer for assistance.</p>
+                </article>
+            </div>
+
+            <h2 style="margin-top:20px;"><i class="fas fa-headset"></i> Need Help?</h2>
+            <div class="venue-grid">
+                <article class="venue-card">
+                    <h3><i class="fas fa-user-tie"></i> Conference Organizer</h3>
+                    <p>Prof. Saied Pirasteh</p>
+                    <p><i class="fas fa-envelope"></i> sapirasteh1@usx.edu.cn (CC s2pirast@uwaterloo.ca; spirasteh71@gmail.com)</p>
+                    <p><i class="fas fa-phone"></i> +86-131-8381-9193 • +1-416-835-5930</p>
+                    <p><i class="fas fa-globe"></i> <a href="https://sxai.usx.edu.cn/ywb/Faculty.htm" target="_blank" rel="noopener">sxai.usx.edu.cn</a> (Institute of AI) • <a href="https://www.jarpartner.com/" target="_blank" rel="noopener">jarpartner.com</a> (Keqiao International Park)</p>
+                </article>
+                <article class="venue-card">
+                    <h3><i class="fas fa-graduation-cap"></i> About the Hosts</h3>
+                    <p><strong>Shaoxing University</strong> — founded in 1909 as the Shankuai Primary Normal School (the great modern Chinese author Lu Xun was the school's education inspector), established as Shaoxing University in 1996. The <strong>Institute of Artificial Intelligence</strong>, founded by a Canadian Academy of Engineering academician and IEEE Fellow, holds 20+ researchers including six professors and seven international experts, covering GeoAI, LiDAR, digital twins, Earth observation, GIS and more.</p>
+                    <p style="margin-top:8px;"><strong>Keqiao International Park</strong> (Zhejiang High-level Foreign Experts Innovation Center, est. 2017, operational since October 2019) — a 13,000 m² innovation hub for high-level foreign experts combining talent introduction, technology R&amp;D, achievement transformation and logistical support.</p>
+                </article>
+            </div>
+        </div>
+
+        <div style="height:30px;"></div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section"><div class="footer-logo"><img src="images/wgih-logo-white.svg" alt="WGIH"><h4>WGIH</h4><p>Together for a Connected, Innovative and Prosperous World</p></div></div>
+            <div class="footer-section"><h5>Quick Links</h5><ul><li><a href="about.html">About WGIH</a></li><li><a href="news.html">News &amp; Events</a></li><li><a href="about.html#contact">Contact Us</a></li></ul></div>
+            <div class="footer-section"><h5>Services</h5><ul><li><a href="solutions.html">Geospatial Solutions</a></li><li><a href="academy.html">Training Programs</a></li><li><a href="business.html">Marketplace</a></li></ul></div>
+            <div class="footer-section"><h5>Follow Us</h5><div class="social-links"><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a><a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a><a href="#" aria-label="X"><i class="fab fa-twitter"></i></a><a href="#" aria-label="WeChat"><i class="fab fa-weixin"></i></a></div></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 WGIH. All Rights Reserved | Building a Global Geospatial Community</p></div>
+    </footer>
+    <script src="pages.js"></script>
+</body>
+</html>
