@@ -10,10 +10,41 @@
 
 const express = require('express');
 const bcrypt = require('bcryptjs');
+const db = require('../db');
 const usersRepo = require('../repositories/users.repo');
 const rolesRepo = require('../repositories/roles.repo');
 const audit = require('../repositories/audit.repo');
 const { requireAdmin, requireSuperAdmin } = require('../middleware/auth.mw');
+
+// Tables whose rows reference a user and must be DETACHED (never deleted) when
+// that user is removed. We null the references explicitly in a transaction so
+// behaviour is identical regardless of how each column's FK was created.
+const USER_REF_COLUMNS = [
+  ['countries', 'rep_user_id'],
+  ['companies', 'submitted_by'],
+  ['investors', 'submitted_by'],
+  ['programs', 'submitted_by'],
+  ['events', 'submitted_by'],
+  ['articles', 'submitted_by'],
+  ['announcements', 'submitted_by'],
+  ['galleries', 'submitted_by'],
+  ['opportunities', 'submitted_by'],
+];
+
+function columnExists(table, column) {
+  return db.prepare(`PRAGMA table_info(${table})`).all().some((c) => c.name === column);
+}
+
+// Detach all of a user's references (set them NULL), preserving the rows, then
+// delete the user — all atomically.
+const detachAndDelete = db.transaction((userId) => {
+  for (const [table, col] of USER_REF_COLUMNS) {
+    if (columnExists(table, col)) {
+      db.prepare(`UPDATE ${table} SET ${col} = NULL WHERE ${col} = ?`).run(userId);
+    }
+  }
+  usersRepo.remove(userId);
+});
 
 const router = express.Router();
 const clientIp = (req) => req.ip || null;
@@ -98,6 +129,71 @@ router.patch('/:id/role', requireSuperAdmin, (req, res) => {
   usersRepo.setRole(id, roleRow.id, role === 'country_rep' ? (countryId || target.country_id) : null);
   audit.log({ actorUserId: actor.id, action: 'user.role_change', targetType: 'user', targetId: id, detail: { from: target.role, to: role }, ip: clientIp(req) });
   res.json({ ok: true, user: usersRepo.toPublic(usersRepo.getById(id)) });
+});
+
+// PUT /api/users/:id  — edit an account (username, email, full name, and for
+// representatives the assigned country). Works for ANY country — the country is
+// just a value admins set. Admins cannot edit admins/super_admins; only a
+// super_admin can. Changing country only rewrites users.country_id; it never
+// touches the country office record or any content.
+router.put('/:id', requireAdmin, (req, res) => {
+  const actor = req.session.user;
+  const id = Number(req.params.id);
+  const target = usersRepo.getById(id);
+  if (!target) return res.status(404).json({ error: 'not_found', message: 'User not found.' });
+
+  if (target.role === 'super_admin') {
+    return res.status(403).json({ error: 'forbidden', message: 'The Super Admin account cannot be modified.' });
+  }
+  if (actor.role !== 'super_admin' && target.role === 'admin') {
+    return res.status(403).json({ error: 'forbidden', message: 'Only a Super Admin can modify an Admin.' });
+  }
+
+  const { username, email, fullName, countryId } = req.body || {};
+  const nextUsername = username || target.username;
+  const nextEmail = email || target.email;
+
+  const uClash = usersRepo.getByUsername(nextUsername);
+  if (uClash && uClash.id !== id) return res.status(409).json({ error: 'username_taken', message: 'Username already exists.' });
+  const eClash = usersRepo.getByEmail(nextEmail);
+  if (eClash && eClash.id !== id) return res.status(409).json({ error: 'email_taken', message: 'Email already exists.' });
+
+  usersRepo.updateProfile({ id, username: nextUsername, email: nextEmail, full_name: fullName ?? target.full_name });
+
+  // Country (re)assignment applies to representatives. Setting it for a
+  // representative moves which country's data they manage — nothing is deleted.
+  if (countryId !== undefined && target.role === 'country_rep') {
+    usersRepo.setCountry(id, countryId || null);
+  }
+  audit.log({ actorUserId: actor.id, action: 'user.update', targetType: 'user', targetId: id, detail: { countryId }, ip: clientIp(req) });
+  res.json({ ok: true, user: usersRepo.toPublic(usersRepo.getById(id)) });
+});
+
+// DELETE /api/users/:id  — remove an account. Thanks to ON DELETE SET NULL on
+// countries.rep_user_id and content.submitted_by, deleting a representative
+// detaches them from their country office and submissions but DELETES NO
+// country data or content. Admins cannot delete admins/super_admins or self.
+router.delete('/:id', requireAdmin, (req, res) => {
+  const actor = req.session.user;
+  const id = Number(req.params.id);
+  const target = usersRepo.getById(id);
+  if (!target) return res.status(404).json({ error: 'not_found', message: 'User not found.' });
+
+  if (target.role === 'super_admin') {
+    return res.status(403).json({ error: 'forbidden', message: 'The Super Admin account cannot be deleted.' });
+  }
+  if (actor.role !== 'super_admin' && target.role === 'admin') {
+    return res.status(403).json({ error: 'forbidden', message: 'Only a Super Admin can delete an Admin.' });
+  }
+  if (target.id === actor.id) {
+    return res.status(400).json({ error: 'self_action', message: 'You cannot delete your own account.' });
+  }
+
+  // Detach the user from its country office and any content (set references
+  // NULL), then delete the account. Country data and content are preserved.
+  detachAndDelete(id);
+  audit.log({ actorUserId: actor.id, action: 'user.delete', targetType: 'user', targetId: id, detail: { username: target.username, role: target.role, country_id: target.country_id }, ip: clientIp(req) });
+  res.json({ ok: true });
 });
 
 // PATCH /api/users/:id/status  — suspend/restore.

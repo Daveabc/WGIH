@@ -9,18 +9,33 @@
 
   const CONTENT_APPROVABLE = ['companies', 'investors', 'programs', 'events', 'articles', 'announcements', 'galleries', 'opportunities'];
 
+  // Cache of countries for the dynamic assignment dropdowns. Refreshed whenever
+  // the Users view loads so newly-added countries appear immediately.
+  let COUNTRIES = [];
+  async function refreshCountries() {
+    try { COUNTRIES = (await api('GET', '/countries')).countries || []; } catch (_) { COUNTRIES = []; }
+    return COUNTRIES;
+  }
+  function countryOptions(selected) {
+    const opts = COUNTRIES.map((c) => `<option value="${esc(c.id)}" ${c.id === selected ? 'selected' : ''}>${esc(c.name)} (${esc(c.id)})</option>`).join('');
+    return `<option value="">— none —</option>${opts}`;
+  }
+
   // ---------- Users ----------
   async function renderUsers() {
     const host = document.querySelector('[data-users]');
     host.innerHTML = '<p class="empty">Loading…</p>';
     try {
+      await refreshCountries();
       const { users } = await api('GET', '/users');
       host.innerHTML = `<table class="dash-tbl"><thead><tr><th>Username</th><th>Email</th><th>Role</th><th>Country</th><th>Status</th><th></th></tr></thead><tbody>${users.map((u) => `
         <tr>
           <td>${esc(u.username)}</td><td>${esc(u.email)}</td><td>${esc(u.role)}</td><td>${esc(u.country_id || '—')}</td>
           <td><span class="badge-status ${u.status === 'active' ? 'approved' : 'rejected'}">${esc(u.status)}</span></td>
           <td class="row-actions">
+            <button class="dbtn dbtn-ghost dbtn-sm" data-edit-user="${u.id}"><i class="fas fa-pen"></i></button>
             <button class="dbtn ${u.status === 'active' ? 'dbtn-amber' : 'dbtn-green'} dbtn-sm" data-user-status="${u.id}" data-val="${u.status === 'active' ? 'suspended' : 'active'}">${u.status === 'active' ? 'Suspend' : 'Activate'}</button>
+            <button class="dbtn dbtn-red dbtn-sm" data-del-user="${u.id}" data-username="${esc(u.username)}"><i class="fas fa-trash"></i></button>
           </td>
         </tr>`).join('')}</tbody></table>`;
     } catch (e) { host.innerHTML = `<p class="empty">Error: ${esc(e.message)}</p>`; }
@@ -33,10 +48,22 @@
         <label>Temporary password (min 8)</label><input name="tempPassword" required minlength="8">
         <div class="grid2">
           <div><label>Role</label><select name="role"><option value="member">Member</option><option value="country_rep">Country Representative</option><option value="admin">Admin</option></select></div>
-          <div><label>Country ID (for representatives)</label><input name="countryId" placeholder="e.g. ethiopia"></div>
+          <div><label>Assigned country (representatives)</label><select name="countryId">${countryOptions('')}</select></div>
         </div>
-        <p style="font-size:12px;color:#5a726c;margin-top:8px;">The account will be required to change this password at first login.</p>
+        <p style="font-size:12px;color:#5a726c;margin-top:8px;">A representative can be assigned to any country above and can log in immediately. The account must change this password at first login.</p>
         <div style="display:flex;gap:8px;margin-top:14px;"><button class="dbtn dbtn-green" type="submit">Create</button><button class="dbtn dbtn-ghost" type="button" data-close>Cancel</button></div>
+      </form>`;
+  }
+
+  function editUserForm(u) {
+    const isRep = u.role === 'country_rep';
+    return `<h3>Edit account — ${esc(u.username)}</h3>
+      <form class="dash-form" data-edit-user-form data-id="${u.id}" data-role="${esc(u.role)}">
+        <div class="grid2"><div><label>Username</label><input name="username" value="${esc(u.username)}" required></div><div><label>Email</label><input name="email" value="${esc(u.email)}" required></div></div>
+        <label>Full name</label><input name="fullName" value="${esc(u.full_name || '')}">
+        ${isRep ? `<label>Assigned country</label><select name="countryId">${countryOptions(u.country_id)}</select>
+        <p style="font-size:12px;color:#5a726c;margin-top:6px;">Changing the country moves which country's data this representative manages. It does not delete any country office or content.</p>` : ''}
+        <div style="display:flex;gap:8px;margin-top:14px;"><button class="dbtn dbtn-green" type="submit">Save</button><button class="dbtn dbtn-ghost" type="button" data-close>Cancel</button></div>
       </form>`;
   }
 
@@ -105,6 +132,14 @@
     if (ec) { const { countries } = await api('GET', '/countries'); openModal(countryForm(countries.find((c) => c.id === ec.dataset.editCountry))); return; }
     const us = e.target.closest('[data-user-status]');
     if (us) { try { await api('PATCH', `/users/${us.dataset.userStatus}/status`, { status: us.dataset.val }); toast(msg, 'Updated.'); renderUsers(); } catch (err) { toast(msg, err.message, 'err'); } return; }
+    const eu = e.target.closest('[data-edit-user]');
+    if (eu) { try { await refreshCountries(); const { user } = await api('GET', `/users/${eu.dataset.editUser}`); openModal(editUserForm(user)); } catch (err) { toast(msg, err.message, 'err'); } return; }
+    const du = e.target.closest('[data-del-user]');
+    if (du) {
+      if (!confirm(`Delete account "${du.dataset.username}"? The account is removed, but their country office and any content are preserved.`)) return;
+      try { await api('DELETE', `/users/${du.dataset.delUser}`); toast(msg, 'Account deleted. Country data and content preserved.'); renderUsers(); } catch (err) { toast(msg, err.message, 'err'); }
+      return;
+    }
     const ap = e.target.closest('[data-approve]');
     if (ap) { try { await api('PATCH', `/content/${ap.dataset.approve}/${ap.dataset.id}/status`, { approvalStatus: 'approved', published: 1 }); toast(msg, 'Approved.'); renderApprovals(); } catch (err) { toast(msg, err.message, 'err'); } return; }
     const rj = e.target.closest('[data-reject]');
@@ -118,7 +153,14 @@
     if (nu) {
       e.preventDefault();
       const p = Object.fromEntries(new FormData(nu).entries());
-      try { await api('POST', '/users', p); closeModal(); toast(msg, 'Account created.'); renderUsers(); } catch (err) { toast(msg, err.message, 'err'); }
+      try { await api('POST', '/users', p); closeModal(); toast(msg, 'Account created — the user can log in now.'); renderUsers(); } catch (err) { toast(msg, err.message, 'err'); }
+      return;
+    }
+    const euf = e.target.closest('[data-edit-user-form]');
+    if (euf) {
+      e.preventDefault();
+      const p = Object.fromEntries(new FormData(euf).entries());
+      try { await api('PUT', `/users/${euf.dataset.id}`, p); closeModal(); toast(msg, 'Account updated.'); renderUsers(); } catch (err) { toast(msg, err.message, 'err'); }
       return;
     }
     const cf = e.target.closest('[data-country-form]');

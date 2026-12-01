@@ -32,6 +32,10 @@ const updateProfile = db.prepare(
 const updateStatus = db.prepare(
   "UPDATE users SET status = ?, updated_at = datetime('now') WHERE id = ?"
 );
+const updateCountry = db.prepare(
+  "UPDATE users SET country_id = ?, updated_at = datetime('now') WHERE id = ?"
+);
+const deleteById = db.prepare('DELETE FROM users WHERE id = ?');
 const updateRole = db.prepare(
   "UPDATE users SET role_id = ?, country_id = ?, updated_at = datetime('now') WHERE id = ?"
 );
@@ -87,6 +91,8 @@ module.exports = {
   updateProfile: (row) => updateProfile.run(row),
   setStatus: (id, status) => updateStatus.run(status, id),
   setRole: (id, roleId, countryId = null) => updateRole.run(roleId, countryId, id),
+  setCountry: (id, countryId) => updateCountry.run(countryId, id),
+  remove: (id) => deleteById.run(id),
   markEmailVerified: (id) => setEmailVerified.run(id),
   list,
   toPublic,
