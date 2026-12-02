@@ -36,15 +36,32 @@ jobs:
             -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes" \
             ./ ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:/var/www/wgih-staging/
 
-      - name: Promote staging to production and reload Nginx
+      - name: Deploy backend and promote frontend
         run: |
           ssh -i ~/.ssh/deploy_key \
             -o IdentitiesOnly=yes \
             -o StrictHostKeyChecking=yes \
             ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }} \
             "set -e
+            echo '=== Backend Deployment ==='
             mkdir -p ~/backups
+            rsync -avz --delete \
+              --exclude='node_modules' \
+              --exclude='.git' \
+              -e 'ssh' \
+              /var/www/wgih-staging/server/ /opt/wgih-api/
+            cd /opt/wgih-api && npm install --production
+            DB_PATH=/opt/wgih-api/data/wgih.db npm run migrate
+            echo 'Backend deployed and migrations complete'
+
+            echo '=== Frontend Promotion ==='
             cp -a /var/www/wgih ~/backups/wgih-\$(date +%Y%m%d-%H%M%S)
             rsync -a --delete --exclude='.git' --exclude='.github' --exclude='server' /var/www/wgih-staging/ /var/www/wgih/
+
+            echo '=== Service Restart ==='
+            sudo systemctl restart wgih-api
             sudo systemctl reload nginx
-            echo Deployed: \$(git -C /var/www/wgih-staging log --oneline -1 2>/dev/null || echo ok)"
+
+            echo 'Deployment complete'
+            echo 'Frontend: '\$(git -C /var/www/wgih log --oneline -1 2>/dev/null || echo ok)
+            echo 'Backend health: '\$(curl -s http://127.0.0.1:3001/api/health || echo 'pending')"
