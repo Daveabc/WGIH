@@ -1,187 +1,275 @@
-/* Admin dashboard — users, countries, approvals, homepage sections.
-   Loaded after admin.js; uses the hooks it exposes. */
-(function () {
-  'use strict';
-  const { api, esc, statusBadge, toast } = window.Dash;
-  const msg = window.__adminMsg;
-  const openModal = window.__adminOpenModal;
-  const closeModal = window.__adminCloseModal;
+/**
+ * Admin Extras — Approvals workflow, homepage section management, analytics dashboard
+ */
 
-  const CONTENT_APPROVABLE = ['companies', 'investors', 'programs', 'events', 'articles', 'announcements', 'galleries', 'opportunities'];
+'use strict';
 
-  // Cache of countries for the dynamic assignment dropdowns. Refreshed whenever
-  // the Users view loads so newly-added countries appear immediately.
-  let COUNTRIES = [];
-  async function refreshCountries() {
-    try { COUNTRIES = (await api('GET', '/countries')).countries || []; } catch (_) { COUNTRIES = []; }
-    return COUNTRIES;
-  }
-  function countryOptions(selected) {
-    const opts = COUNTRIES.map((c) => `<option value="${esc(c.id)}" ${c.id === selected ? 'selected' : ''}>${esc(c.name)} (${esc(c.id)})</option>`).join('');
-    return `<option value="">— none —</option>${opts}`;
-  }
+/** Load and display pending approvals */
+async function loadApprovals() {
+  try {
+    const data = await apiCall('GET', '/content?filter=pending');
+    const items = data.items || [];
 
-  // ---------- Users ----------
-  async function renderUsers() {
-    const host = document.querySelector('[data-users]');
-    host.innerHTML = '<p class="empty">Loading…</p>';
-    try {
-      await refreshCountries();
-      const { users } = await api('GET', '/users');
-      host.innerHTML = `<table class="dash-tbl"><thead><tr><th>Username</th><th>Email</th><th>Role</th><th>Country</th><th>Status</th><th></th></tr></thead><tbody>${users.map((u) => `
-        <tr>
-          <td>${esc(u.username)}</td><td>${esc(u.email)}</td><td>${esc(u.role)}</td><td>${esc(u.country_id || '—')}</td>
-          <td><span class="badge-status ${u.status === 'active' ? 'approved' : 'rejected'}">${esc(u.status)}</span></td>
-          <td class="row-actions">
-            <button class="dbtn dbtn-ghost dbtn-sm" data-edit-user="${u.id}"><i class="fas fa-pen"></i></button>
-            <button class="dbtn ${u.status === 'active' ? 'dbtn-amber' : 'dbtn-green'} dbtn-sm" data-user-status="${u.id}" data-val="${u.status === 'active' ? 'suspended' : 'active'}">${u.status === 'active' ? 'Suspend' : 'Activate'}</button>
-            <button class="dbtn dbtn-red dbtn-sm" data-del-user="${u.id}" data-username="${esc(u.username)}"><i class="fas fa-trash"></i></button>
-          </td>
-        </tr>`).join('')}</tbody></table>`;
-    } catch (e) { host.innerHTML = `<p class="empty">Error: ${esc(e.message)}</p>`; }
-  }
-
-  function newUserForm() {
-    return `<h3>Create account</h3>
-      <form class="dash-form" data-new-user-form>
-        <div class="grid2"><div><label>Username</label><input name="username" required></div><div><label>Email</label><input name="email" type="email" required></div></div>
-        <label>Temporary password (min 8)</label><input name="tempPassword" required minlength="8">
-        <div class="grid2">
-          <div><label>Role</label><select name="role"><option value="member">Member</option><option value="country_rep">Country Representative</option><option value="admin">Admin</option></select></div>
-          <div><label>Assigned country (representatives)</label><select name="countryId">${countryOptions('')}</select></div>
+    const html = items.length ? items.map(item => `
+      <div class="approval-card">
+        <div class="approval-header">
+          <h4>${item.title || item.name}</h4>
+          <span class="badge">${item.type || 'unknown'}</span>
         </div>
-        <p style="font-size:12px;color:#5a726c;margin-top:8px;">A representative can be assigned to any country above and can log in immediately. The account must change this password at first login.</p>
-        <div style="display:flex;gap:8px;margin-top:14px;"><button class="dbtn dbtn-green" type="submit">Create</button><button class="dbtn dbtn-ghost" type="button" data-close>Cancel</button></div>
-      </form>`;
-  }
+        <p class="approval-info">
+          Submitted by: <strong>${item.submitted_by || 'Unknown'}</strong><br>
+          Date: <small>${new Date(item.created_at).toLocaleDateString()}</small>
+        </p>
+        <div class="approval-actions">
+          <button class="dbtn dbtn-green" onclick="approveContent('${item.id}', '${item.type}')">
+            <i class="fas fa-check"></i> Approve
+          </button>
+          <button class="dbtn dbtn-red" onclick="rejectContent('${item.id}', '${item.type}')">
+            <i class="fas fa-times"></i> Reject
+          </button>
+          <button class="dbtn dbtn-sm" onclick="viewApprovalDetail('${item.id}', '${item.type}')">
+            View
+          </button>
+        </div>
+      </div>
+    `).join('') : '<p class="empty">No pending approvals</p>';
 
-  function editUserForm(u) {
-    const isRep = u.role === 'country_rep';
-    return `<h3>Edit account — ${esc(u.username)}</h3>
-      <form class="dash-form" data-edit-user-form data-id="${u.id}" data-role="${esc(u.role)}">
-        <div class="grid2"><div><label>Username</label><input name="username" value="${esc(u.username)}" required></div><div><label>Email</label><input name="email" value="${esc(u.email)}" required></div></div>
-        <label>Full name</label><input name="fullName" value="${esc(u.full_name || '')}">
-        ${isRep ? `<label>Assigned country</label><select name="countryId">${countryOptions(u.country_id)}</select>
-        <p style="font-size:12px;color:#5a726c;margin-top:6px;">Changing the country moves which country's data this representative manages. It does not delete any country office or content.</p>` : ''}
-        <div style="display:flex;gap:8px;margin-top:14px;"><button class="dbtn dbtn-green" type="submit">Save</button><button class="dbtn dbtn-ghost" type="button" data-close>Cancel</button></div>
-      </form>`;
+    const container = document.querySelector('[data-approvals]');
+    if (container) container.innerHTML = html;
+  } catch (e) {
+    console.error('[approvals] load error:', e);
+    showMessage('Error loading approvals', true);
   }
+}
 
-  // ---------- Countries ----------
-  async function renderCountries() {
-    const host = document.querySelector('[data-countries]');
-    host.innerHTML = '<p class="empty">Loading…</p>';
+/** Approve a pending content item */
+async function approveContent(id, type) {
+  try {
+    await apiCall('PUT', `/content/${id}?type=${type}`, { approval_status: 'approved' });
+    showMessage('Content approved');
+    loadApprovals();
+  } catch (e) {
+    showMessage('Error approving content', true);
+  }
+}
+
+/** Reject a pending content item */
+async function rejectContent(id, type) {
+  const reason = prompt('Reason for rejection:');
+  if (!reason) return;
+
+  try {
+    await apiCall('PUT', `/content/${id}?type=${type}`, {
+      approval_status: 'rejected',
+      rejection_reason: reason
+    });
+    showMessage('Content rejected');
+    loadApprovals();
+  } catch (e) {
+    showMessage('Error rejecting content', true);
+  }
+}
+
+/** View approval detail in modal */
+async function viewApprovalDetail(id, type) {
+  try {
+    const data = await apiCall('GET', `/content/${id}?type=${type}`);
+    const item = data.items?.[0] || {};
+
+    const html = `
+      <h2>${item.title || item.name}</h2>
+      <div class="approval-detail">
+        <h3>Details</h3>
+        <dl>
+          <dt>Type:</dt><dd>${type}</dd>
+          <dt>Status:</dt><dd>${item.approval_status}</dd>
+          <dt>Submitted:</dt><dd>${new Date(item.created_at).toLocaleDateString()}</dd>
+          <dt>By:</dt><dd>${item.submitted_by || 'Unknown'}</dd>
+        </dl>
+
+        ${item.description || item.body ? `
+          <h3>Content</h3>
+          <div class="preview">${item.description || item.body}</div>
+        ` : ''}
+
+        ${item.image ? `
+          <h3>Image</h3>
+          <img src="${item.image}" style="max-width:400px;border-radius:4px;">
+        ` : ''}
+
+        <div class="approval-actions" style="margin-top:20px;">
+          <button class="dbtn dbtn-green" onclick="approveContent('${id}', '${type}')">Approve</button>
+          <button class="dbtn dbtn-red" onclick="rejectContent('${id}', '${type}')">Reject</button>
+          <button class="dbtn dbtn-ghost" data-close>Close</button>
+        </div>
+      </div>
+    `;
+
+    showModal(html);
+  } catch (e) {
+    showMessage('Error loading approval detail', true);
+  }
+}
+
+/** Load and render homepage section visibility settings */
+async function renderHomepageManager() {
+  try {
+    const data = await apiCall('GET', '/dashboard/homepage-sections');
+    const sections = data.items || [];
+
+    const html = sections.length ? `
+      <div class="sections-grid">
+        ${sections.map(s => `
+          <div class="section-card">
+            <div class="section-toggle">
+              <label>
+                <input type="checkbox" ${s.visible ? 'checked' : ''}
+                       onchange="updateSectionVisibility('${s.section_key}', this.checked)">
+                <strong>${s.title}</strong>
+              </label>
+            </div>
+            <div class="section-order">
+              <label>Order <input type="number" value="${s.display_order}"
+                     onchange="updateSectionOrder('${s.section_key}', this.value)" min="1"></label>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    ` : '<p>No sections</p>';
+
+    const container = document.querySelector('[data-homepage]');
+    if (container) container.innerHTML = html;
+  } catch (e) {
+    console.error('[homepage] load error:', e);
+  }
+}
+
+/** Update section visibility */
+async function updateSectionVisibility(key, visible) {
+  try {
+    await apiCall('PUT', `/dashboard/homepage-sections/${key}`, { visible });
+    showMessage('Section updated');
+  } catch (e) {
+    showMessage('Error updating section', true);
+  }
+}
+
+/** Update section display order */
+async function updateSectionOrder(key, order) {
+  try {
+    await apiCall('PUT', `/dashboard/homepage-sections/${key}`, { display_order: parseInt(order) });
+    showMessage('Order updated');
+  } catch (e) {
+    showMessage('Error updating order', true);
+  }
+}
+
+/** Load analytics dashboard */
+async function loadAnalyticsDashboard() {
+  try {
+    const data = await apiCall('GET', '/analytics/dashboard');
+
+    const html = `
+      <div class="analytics-grid">
+        <div class="stat-box">
+          <h3>${data.totalViews || 0}</h3>
+          <p>Total Page Views</p>
+        </div>
+        <div class="stat-box">
+          <h3>${data.uniqueUsers || 0}</h3>
+          <p>Unique Visitors</p>
+        </div>
+        <div class="stat-box">
+          <h3>${data.todayViews || 0}</h3>
+          <p>Views Today</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:30px;">Top Pages</h3>
+      <table class="analytics-table">
+        <thead>
+          <tr><th>Page</th><th>Views</th></tr>
+        </thead>
+        <tbody>
+          ${(data.topPages || []).map(p => `
+            <tr><td>${p.page}</td><td>${p.count}</td></tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `;
+
+    const container = document.querySelector('[data-analytics]');
+    if (container) container.innerHTML = html;
+  } catch (e) {
+    console.error('[analytics] load error:', e);
+  }
+}
+
+/** Media upload handler */
+async function handleMediaUpload(files) {
+  if (!files || files.length === 0) return;
+
+  for (const file of files) {
+    const formData = new FormData();
+    formData.append('file', file);
+
     try {
-      const { countries } = await api('GET', '/countries');
-      host.innerHTML = `<table class="dash-tbl"><thead><tr><th>ID</th><th>Name</th><th>Rep (user id)</th><th>Published</th><th></th></tr></thead><tbody>${countries.map((c) => `
-        <tr><td>${esc(c.id)}</td><td>${esc(c.name)}</td><td>${esc(c.rep_user_id || '—')}</td><td>${c.published ? 'Yes' : 'No'}</td>
-        <td class="row-actions"><button class="dbtn dbtn-ghost dbtn-sm" data-edit-country="${esc(c.id)}"><i class="fas fa-pen"></i></button></td></tr>`).join('')}</tbody></table>`;
-    } catch (e) { host.innerHTML = `<p class="empty">Error: ${esc(e.message)}</p>`; }
+      const r = await fetch(`${API}/upload`, { method: 'POST', body: formData });
+      if (r.ok) {
+        const result = await r.json();
+        showMessage(`Uploaded: ${result.filename}`);
+        // Reload galleries or relevant list
+        loadContentList('galleries');
+      } else {
+        showMessage('Upload failed', true);
+      }
+    } catch (e) {
+      showMessage('Upload error', true);
+    }
   }
+}
 
-  function countryForm(c) {
-    return `<h3>${c ? 'Edit' : 'Add'} country</h3>
-      <form class="dash-form" data-country-form ${c ? `data-id="${esc(c.id)}"` : ''}>
-        <div class="grid2"><div><label>ID (slug)</label><input name="id" value="${esc(c ? c.id : '')}" ${c ? 'readonly' : ''} placeholder="ethiopia"></div><div><label>Name</label><input name="name" value="${esc(c ? c.name : '')}" required></div></div>
-        <div class="grid2"><div><label>ISO</label><input name="iso" value="${esc(c ? c.iso : '')}"></div><div><label>City</label><input name="city" value="${esc(c ? c.city : '')}"></div></div>
-        <label>Blurb</label><input name="blurb" value="${esc(c ? c.blurb : '')}">
-        <label>Intro</label><textarea name="intro" rows="2">${esc(c ? c.intro : '')}</textarea>
-        <div class="grid2"><div><label>Phone</label><input name="phone" value="${esc(c ? c.phone : '')}"></div><div><label>Email</label><input name="email" value="${esc(c ? c.email : '')}"></div></div>
-        <label>Representative (user id)</label><input name="rep_user_id" value="${esc(c ? (c.rep_user_id || '') : '')}" placeholder="numeric user id">
-        <div style="display:flex;gap:8px;margin-top:14px;"><button class="dbtn dbtn-green" type="submit">Save</button><button class="dbtn dbtn-ghost" type="button" data-close>Cancel</button></div>
-      </form>`;
+/** Export dashboard report (CSV) */
+async function exportDashboardReport() {
+  try {
+    const data = await apiCall('GET', '/dashboard/export');
+    const csv = convertToCSV(data);
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `wgih-report-${new Date().toISOString().split('T')[0]}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  } catch (e) {
+    showMessage('Export error', true);
   }
+}
 
-  // ---------- Approvals ----------
-  async function renderApprovals() {
-    const host = document.querySelector('[data-approvals]');
-    host.innerHTML = '<p class="empty">Loading…</p>';
-    const rows = [];
-    for (const type of CONTENT_APPROVABLE) {
-      try {
-        const { items } = await api('GET', `/content/${type}?status=pending`);
-        for (const it of items) rows.push({ type, it });
-      } catch (_) {}
+function convertToCSV(data) {
+  // Simple CSV conversion — can be enhanced
+  const rows = [];
+  if (data.items) {
+    const keys = Object.keys(data.items[0] || {});
+    rows.push(keys.join(','));
+    for (const item of data.items) {
+      rows.push(keys.map(k => `"${item[k] || ''}"`).join(','));
     }
-    if (!rows.length) { host.innerHTML = '<p class="empty">Nothing awaiting review. 🎉</p>'; return; }
-    host.innerHTML = `<table class="dash-tbl"><thead><tr><th>Type</th><th>Title</th><th>Country</th><th>Status</th><th></th></tr></thead><tbody>${rows.map(({ type, it }) => `
-      <tr><td>${esc(type)}</td><td>${esc(it.name || it.title || '(untitled)')}</td><td>${esc(it.country_id || '—')}</td><td>${statusBadge(it.approval_status)}</td>
-      <td class="row-actions">
-        <button class="dbtn dbtn-green dbtn-sm" data-approve="${esc(type)}" data-id="${esc(it.id)}">Approve</button>
-        <button class="dbtn dbtn-red dbtn-sm" data-reject="${esc(type)}" data-id="${esc(it.id)}">Reject</button>
-      </td></tr>`).join('')}</tbody></table>`;
   }
+  return rows.join('\n');
+}
 
-  // ---------- Homepage sections ----------
-  async function renderHomepage() {
-    const host = document.querySelector('[data-homepage]');
-    host.innerHTML = '<p class="empty">Loading…</p>';
-    try {
-      const { sections } = await api('GET', '/dashboard/homepage-sections');
-      host.innerHTML = `<table class="dash-tbl"><thead><tr><th>Section</th><th>Order</th><th>Visible</th><th></th></tr></thead><tbody>${sections.map((s) => `
-        <tr><td>${esc(s.title || s.section_key)}</td><td>${s.display_order}</td><td>${s.visible ? 'Yes' : 'No'}</td>
-        <td class="row-actions"><button class="dbtn ${s.visible ? 'dbtn-amber' : 'dbtn-green'} dbtn-sm" data-section="${esc(s.section_key)}" data-val="${s.visible ? 0 : 1}">${s.visible ? 'Hide' : 'Show'}</button></td></tr>`).join('')}</tbody></table>`;
-    } catch (e) { host.innerHTML = `<p class="empty">Error: ${esc(e.message)}</p>`; }
-  }
-
-  // ---------- Delegated events for extras ----------
-  document.addEventListener('click', async (e) => {
-    if (e.target.closest('[data-new-user]')) { openModal(newUserForm()); return; }
-    if (e.target.closest('[data-new-country]')) { openModal(countryForm(null)); return; }
-    const ec = e.target.closest('[data-edit-country]');
-    if (ec) { const { countries } = await api('GET', '/countries'); openModal(countryForm(countries.find((c) => c.id === ec.dataset.editCountry))); return; }
-    const us = e.target.closest('[data-user-status]');
-    if (us) { try { await api('PATCH', `/users/${us.dataset.userStatus}/status`, { status: us.dataset.val }); toast(msg, 'Updated.'); renderUsers(); } catch (err) { toast(msg, err.message, 'err'); } return; }
-    const eu = e.target.closest('[data-edit-user]');
-    if (eu) { try { await refreshCountries(); const { user } = await api('GET', `/users/${eu.dataset.editUser}`); openModal(editUserForm(user)); } catch (err) { toast(msg, err.message, 'err'); } return; }
-    const du = e.target.closest('[data-del-user]');
-    if (du) {
-      if (!confirm(`Delete account "${du.dataset.username}"? The account is removed, but their country office and any content are preserved.`)) return;
-      try { await api('DELETE', `/users/${du.dataset.delUser}`); toast(msg, 'Account deleted. Country data and content preserved.'); renderUsers(); } catch (err) { toast(msg, err.message, 'err'); }
-      return;
-    }
-    const ap = e.target.closest('[data-approve]');
-    if (ap) { try { await api('PATCH', `/content/${ap.dataset.approve}/${ap.dataset.id}/status`, { approvalStatus: 'approved', published: 1 }); toast(msg, 'Approved.'); renderApprovals(); } catch (err) { toast(msg, err.message, 'err'); } return; }
-    const rj = e.target.closest('[data-reject]');
-    if (rj) { try { await api('PATCH', `/content/${rj.dataset.reject}/${rj.dataset.id}/status`, { approvalStatus: 'rejected', published: 0 }); toast(msg, 'Rejected.'); renderApprovals(); } catch (err) { toast(msg, err.message, 'err'); } return; }
-    const sec = e.target.closest('[data-section]');
-    if (sec) { try { await api('PUT', `/dashboard/homepage-sections/${sec.dataset.section}`, { visible: Number(sec.dataset.val) }); toast(msg, 'Updated.'); renderHomepage(); } catch (err) { toast(msg, err.message, 'err'); } return; }
-  });
-
-  document.addEventListener('submit', async (e) => {
-    const nu = e.target.closest('[data-new-user-form]');
-    if (nu) {
-      e.preventDefault();
-      const p = Object.fromEntries(new FormData(nu).entries());
-      try { await api('POST', '/users', p); closeModal(); toast(msg, 'Account created — the user can log in now.'); renderUsers(); } catch (err) { toast(msg, err.message, 'err'); }
-      return;
-    }
-    const euf = e.target.closest('[data-edit-user-form]');
-    if (euf) {
-      e.preventDefault();
-      const p = Object.fromEntries(new FormData(euf).entries());
-      try { await api('PUT', `/users/${euf.dataset.id}`, p); closeModal(); toast(msg, 'Account updated.'); renderUsers(); } catch (err) { toast(msg, err.message, 'err'); }
-      return;
-    }
-    const cf = e.target.closest('[data-country-form]');
-    if (cf) {
-      e.preventDefault();
-      const p = Object.fromEntries(new FormData(cf).entries());
-      if (p.rep_user_id === '') delete p.rep_user_id;
-      try {
-        if (cf.dataset.id) await api('PUT', `/countries/${cf.dataset.id}`, p);
-        else await api('POST', '/countries', p);
-        closeModal(); toast(msg, 'Saved.'); renderCountries();
-      } catch (err) { toast(msg, err.message, 'err'); }
-      return;
-    }
-  });
-
-  // Register view handlers consumed by admin.js onDashView.
-  window.__adminViewHandlers = {
-    users: renderUsers,
-    countries: renderCountries,
-    approvals: renderApprovals,
-    homepage: renderHomepage,
-  };
-})();
+// Initialize extras when needed
+document.addEventListener('DOMContentLoaded', () => {
+  // Will be called when approval/homepage/analytics tabs are clicked
+  window.loadApprovals = loadApprovals;
+  window.approveContent = approveContent;
+  window.rejectContent = rejectContent;
+  window.viewApprovalDetail = viewApprovalDetail;
+  window.renderHomepageManager = renderHomepageManager;
+  window.updateSectionVisibility = updateSectionVisibility;
+  window.updateSectionOrder = updateSectionOrder;
+  window.loadAnalyticsDashboard = loadAnalyticsDashboard;
+  window.handleMediaUpload = handleMediaUpload;
+  window.exportDashboardReport = exportDashboardReport;
+});

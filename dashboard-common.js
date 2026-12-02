@@ -1,129 +1,201 @@
-/* Shared helpers for the WGIH dashboards (admin.html, rep.html, account.html).
-   Exposes window.Dash with API access, an auth guard, and a forced
-   password-change flow. No framework. */
+/**
+ * Dashboard Common Utilities — shared by admin.js and admin-extras.js
+ */
 
-(function () {
-  'use strict';
+'use strict';
 
-  const API = '/api';
-  let csrfToken = null;
+const API = '/api';
 
-  async function getCsrf() {
-    if (csrfToken) return csrfToken;
-    const res = await fetch(`${API}/csrf-token`, { credentials: 'include' });
-    csrfToken = (await res.json()).csrfToken;
-    return csrfToken;
+/** Format date to YYYY-MM-DD for input fields */
+function formatDate(date) {
+  if (!date) return '';
+  if (typeof date === 'string') date = new Date(date);
+  return date.toISOString().split('T')[0];
+}
+
+/** Fetch with error handling */
+async function apiCall(method, endpoint, body = null) {
+  const opts = { method, headers: { 'Content-Type': 'application/json' } };
+  if (body) opts.body = JSON.stringify(body);
+  const r = await fetch(`${API}${endpoint}`, opts);
+  if (!r.ok) {
+    const err = await r.json().catch(() => ({ message: r.statusText }));
+    throw new Error(err.message || `API error: ${r.status}`);
+  }
+  return r.json().catch(() => ({}));
+}
+
+/** Show modal with HTML content */
+function showModal(html) {
+  const modal = document.querySelector('[data-modal]');
+  if (!modal) {
+    console.error('Modal element not found');
+    return null;
   }
 
-  async function api(method, path, body) {
-    const headers = { 'Content-Type': 'application/json' };
-    if (method !== 'GET') headers['x-csrf-token'] = await getCsrf();
-    const res = await fetch(`${API}${path}`, {
-      method, headers, credentials: 'include',
-      body: body ? JSON.stringify(body) : undefined,
-    });
-    let data = {};
-    try { data = await res.json(); } catch (_) {}
-    if (!res.ok) throw Object.assign(new Error(data.message || 'Request failed'), { data, status: res.status });
-    return data;
-  }
+  const body = modal.querySelector('[data-modal-body]');
+  body.innerHTML = html;
+  modal.classList.add('open');
 
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  }
-
-  function statusBadge(s) {
-    const v = s || 'approved';
-    return `<span class="badge-status ${esc(v)}">${esc(v)}</span>`;
-  }
-
-  function toast(el, text, kind) {
-    if (!el) return;
-    el.textContent = text;
-    el.className = `dash-msg show ${kind === 'err' ? 'err' : 'ok'}`;
-    setTimeout(() => { el.className = 'dash-msg'; }, 4000);
-  }
-
-  /**
-   * Guard a dashboard page. Verifies the session and role, else redirects to the
-   * homepage. If the user still owes a password change, forces it inline before
-   * the dashboard is shown. Returns the user object.
-   */
-  async function guard(allowedRoles) {
-    let user;
-    try {
-      const me = await fetch(`${API}/auth/me`, { credentials: 'include' });
-      if (!me.ok) throw new Error('unauth');
-      user = (await me.json()).user;
-    } catch (_) {
-      location.href = 'index.html';
-      return null;
+  // Close on background click or close button
+  const closeHandler = (e) => {
+    if (e.target === modal || e.target.closest('[data-close]')) {
+      modal.classList.remove('open');
+      modal.removeEventListener('click', closeHandler);
     }
-    if (!allowedRoles.includes(user.role)) {
-      document.body.innerHTML = '<div class="gate"><h1>Access denied</h1><p>Your account role does not have access to this dashboard.</p><a class="dbtn dbtn-green" href="index.html">Return to site</a></div>';
-      throw new Error('forbidden-role');
+  };
+  modal.addEventListener('click', closeHandler);
+
+  return body;
+}
+
+/** Show notification message */
+function showMessage(msg, isError = false) {
+  const el = document.querySelector('[data-msg]');
+  if (el) {
+    el.textContent = msg;
+    el.className = isError ? 'dash-msg error' : 'dash-msg success';
+    setTimeout(() => el.textContent = '', 4000);
+  }
+}
+
+/** Build a form for a content item */
+function buildFormHTML(type, item = {}) {
+  const fields = getFieldsForType(type);
+  let html = '<form class="dash-form">';
+
+  for (const field of fields) {
+    const value = item[field.name] || '';
+    html += `<div class="form-group">`;
+    html += `<label>${field.label}`;
+
+    if (field.type === 'textarea') {
+      html += `<textarea name="${field.name}" ${field.required ? 'required' : ''}>${value}</textarea>`;
+    } else if (field.type === 'checkbox') {
+      html += `<input type="checkbox" name="${field.name}" ${value ? 'checked' : ''}>`;
+    } else if (field.type === 'select') {
+      html += `<select name="${field.name}">`;
+      for (const opt of field.options) {
+        html += `<option value="${opt.value}" ${value === opt.value ? 'selected' : ''}>${opt.label}</option>`;
+      }
+      html += `</select>`;
+    } else {
+      html += `<input type="${field.type || 'text'}" name="${field.name}" value="${value}" ${field.required ? 'required' : ''}>`;
     }
-    if (user.mustChangePassword) {
-      await forcePasswordChange(user);
-    }
-    return user;
+
+    html += `</label></div>`;
   }
 
-  /** Blocking inline password-change gate for temp-password accounts. */
-  function forcePasswordChange(user) {
-    return new Promise((resolve) => {
-      const overlay = document.createElement('div');
-      overlay.className = 'dash-modal open';
-      overlay.innerHTML = `
-        <div class="sheet">
-          <h3><i class="fas fa-key"></i> Set a new password</h3>
-          <p style="color:#5a726c;font-size:13px;">For security, you must change your temporary password before using the dashboard.</p>
-          <div class="dash-msg" data-msg></div>
-          <form class="dash-form" data-pwform>
-            <label>Current (temporary) password</label>
-            <input type="password" name="currentPassword" required autocomplete="current-password">
-            <label>New password (min 8 characters)</label>
-            <input type="password" name="newPassword" required minlength="8" autocomplete="new-password">
-            <button class="dbtn dbtn-green" type="submit" style="margin-top:14px;width:100%;">Update password</button>
-          </form>
-        </div>`;
-      document.body.appendChild(overlay);
-      const form = overlay.querySelector('[data-pwform]');
-      const msg = overlay.querySelector('[data-msg]');
-      form.onsubmit = async (e) => {
-        e.preventDefault();
-        const fd = Object.fromEntries(new FormData(form).entries());
-        try {
-          await api('POST', '/auth/change-password', fd);
-          user.mustChangePassword = false;
-          overlay.remove();
-          resolve();
-        } catch (err) {
-          toast(msg, err.message || 'Could not update password.', 'err');
-        }
-      };
-    });
+  html += `<div class="form-actions">`;
+  html += `<button class="dbtn dbtn-green" type="submit">Save</button>`;
+  html += `<button class="dbtn dbtn-ghost" type="button" data-close>Cancel</button>`;
+  html += `</div></form>`;
+
+  return html;
+}
+
+/** Get form fields definition for each content type */
+function getFieldsForType(type) {
+  const common = [
+    { name: 'title', label: 'Title', required: true }
+  ];
+
+  const fields = {
+    companies: [
+      { name: 'name', label: 'Company Name', required: true },
+      { name: 'description', label: 'Description', type: 'textarea' },
+      { name: 'country_id', label: 'Country' },
+      { name: 'image', label: 'Image URL' },
+      { name: 'published', label: 'Published', type: 'checkbox' }
+    ],
+    investors: [
+      { name: 'name', label: 'Investor Name', required: true },
+      { name: 'focus', label: 'Focus / Sectors', type: 'textarea' },
+      { name: 'country_id', label: 'Country' },
+      { name: 'image', label: 'Image URL' },
+      { name: 'published', label: 'Published', type: 'checkbox' }
+    ],
+    programs: [
+      { name: 'title', label: 'Program Title', required: true },
+      { name: 'level', label: 'Level' },
+      { name: 'mode', label: 'Mode (Online/In-person)' },
+      { name: 'start_date', label: 'Start Date', type: 'date' },
+      { name: 'description', label: 'Description', type: 'textarea' },
+      { name: 'published', label: 'Published', type: 'checkbox' }
+    ],
+    events: [
+      { name: 'title', label: 'Event Title', required: true },
+      { name: 'date', label: 'Date', type: 'date' },
+      { name: 'location', label: 'Location' },
+      { name: 'description', label: 'Description', type: 'textarea' },
+      { name: 'image', label: 'Image URL' },
+      { name: 'published', label: 'Published', type: 'checkbox' }
+    ],
+    articles: [
+      { name: 'title', label: 'Title', required: true },
+      { name: 'body', label: 'Content', type: 'textarea' },
+      { name: 'category', label: 'Category' },
+      { name: 'image', label: 'Featured Image URL' },
+      { name: 'published', label: 'Published', type: 'checkbox' }
+    ],
+    announcements: [
+      { name: 'title', label: 'Title', required: true },
+      { name: 'message', label: 'Message', type: 'textarea' },
+      { name: 'published', label: 'Published', type: 'checkbox' }
+    ],
+    solutions: [
+      { name: 'id', label: 'ID', required: true },
+      { name: 'title', label: 'Title', required: true },
+      { name: 'sector', label: 'Sector' },
+      { name: 'image', label: 'Image URL' },
+      { name: 'published', label: 'Published', type: 'checkbox' }
+    ],
+    universities: [
+      { name: 'id', label: 'ID', required: true },
+      { name: 'name', label: 'Name', required: true },
+      { name: 'level', label: 'Level' },
+      { name: 'image', label: 'Image URL' },
+      { name: 'published', label: 'Published', type: 'checkbox' }
+    ],
+    ventures: [
+      { name: 'id', label: 'ID', required: true },
+      { name: 'title', label: 'Title', required: true },
+      { name: 'category', label: 'Category' },
+      { name: 'image', label: 'Image URL' },
+      { name: 'published', label: 'Published', type: 'checkbox' }
+    ],
+    hero_slides: [
+      { name: 'image', label: 'Image URL', required: true },
+      { name: 'heading', label: 'Heading' },
+      { name: 'subheading', label: 'Subheading' },
+      { name: 'primary_label', label: 'Button Label' },
+      { name: 'primary_href', label: 'Button URL' },
+      { name: 'published', label: 'Published', type: 'checkbox' }
+    ]
+  };
+
+  return fields[type] || common;
+}
+
+/** Render a list of items */
+function renderItemList(items, type, onEdit, onDelete) {
+  if (!items || items.length === 0) {
+    return '<p class="empty">No items</p>';
   }
 
-  async function logout() {
-    try {
-      const t = await getCsrf();
-      await fetch(`${API}/auth/logout`, { method: 'POST', credentials: 'include', headers: { 'x-csrf-token': t } });
-    } finally {
-      location.href = 'index.html';
-    }
-  }
-
-  // Simple sidebar/view switching: buttons[data-view] toggle .view sections.
-  function initNav() {
-    document.querySelectorAll('.dash-side [data-view]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.dash-side [data-view]').forEach((b) => b.classList.toggle('active', b === btn));
-        document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.dataset.viewPanel === btn.dataset.view));
-        if (typeof window.onDashView === 'function') window.onDashView(btn.dataset.view);
-      });
-    });
-  }
-
-  window.Dash = { api, esc, statusBadge, toast, guard, logout, initNav };
-})();
+  return items.map((item, idx) => `
+    <div class="item-row">
+      <div class="item-info">
+        ${item.image ? `<img src="${item.image}" class="item-thumb" alt="">` : ''}
+        <div>
+          <h4>${item.title || item.name || item.id || `Item ${idx + 1}`}</h4>
+          ${item.approval_status ? `<small>Status: ${item.approval_status}</small>` : ''}
+        </div>
+      </div>
+      <div class="item-actions">
+        <button class="dbtn dbtn-sm" onclick="${onEdit}(${item.id})">Edit</button>
+        <button class="dbtn dbtn-sm dbtn-red" onclick="${onDelete}(${item.id})">Delete</button>
+      </div>
+    </div>
+  `).join('');
+}

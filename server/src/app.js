@@ -21,6 +21,7 @@ const contentRoutes = require('./routes/content.routes');
 const countriesRoutes = require('./routes/countries.routes');
 const dashboardRoutes = require('./routes/dashboard.routes');
 const publicRoutes = require('./routes/public.routes');
+const mediaRoutes = require('./routes/media.routes');
 
 const app = express();
 const PORT = Number(process.env.PORT || 3001);
@@ -86,6 +87,7 @@ app.use('/api/users', doubleCsrfProtection, usersRoutes);
 app.use('/api/content', doubleCsrfProtection, guardWrites, contentRoutes);
 app.use('/api/countries', doubleCsrfProtection, guardWrites, countriesRoutes);
 app.use('/api/dashboard', doubleCsrfProtection, dashboardRoutes);
+app.use('/api', mediaRoutes);  // Media upload & analytics
 
 app.use(notFound);
 app.use(errorHandler);

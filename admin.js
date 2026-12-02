@@ -1,146 +1,267 @@
-/* Admin dashboard logic. Connects to the live API; all data is real. */
-(function () {
-  'use strict';
-  const { api, esc, statusBadge, toast, guard, logout, initNav } = window.Dash;
-  const msg = document.querySelector('[data-msg]');
-  const modal = document.querySelector('[data-modal]');
-  const modalBody = document.querySelector('[data-modal-body]');
+/**
+ * Admin Dashboard — CRUD for all 14 content types
+ * Handles: companies, investors, programs, events, articles, announcements,
+ * opportunities, partners, solutions, universities, ventures, galleries, hero_slides
+ */
 
-  // Field definitions per content type (label + input type). Keep aligned with
-  // the server contentTypes whitelist.
-  const FIELDS = {
-    companies: [['name', 'Name'], ['line', 'Tagline'], ['category', 'Category'], ['country', 'Country'], ['iso', 'ISO'], ['country_id', 'Country ID'], ['image', 'Image URL'], ['intro', 'Intro', 'textarea'], ['price', 'Price']],
-    investors: [['name', 'Name'], ['headline', 'Headline'], ['country', 'Country'], ['country_id', 'Country ID'], ['photo', 'Photo URL'], ['background', 'Background', 'textarea'], ['budget_range', 'Budget range']],
-    programs: [['title', 'Title'], ['summary', 'Summary', 'textarea'], ['organizer', 'Organizer'], ['dates', 'Dates'], ['country', 'Country'], ['country_id', 'Country ID'], ['mode', 'Mode'], ['funding', 'Funding'], ['image', 'Image URL']],
-    events: [['title', 'Title'], ['date', 'Date'], ['where_text', 'Where'], ['status', 'Status'], ['country_id', 'Country ID'], ['image', 'Image URL'], ['summary', 'Summary', 'textarea']],
-    articles: [['title', 'Title'], ['cat', 'Category'], ['date', 'Date'], ['country_id', 'Country ID'], ['image', 'Image URL'], ['body', 'Body', 'textarea']],
-    announcements: [['title', 'Title'], ['body', 'Body', 'textarea'], ['link', 'Link'], ['starts_at', 'Starts'], ['ends_at', 'Ends'], ['country_id', 'Country ID']],
-    opportunities: [['title', 'Title'], ['role', 'Role'], ['where_text', 'Where'], ['need', 'Need', 'textarea'], ['country_id', 'Country ID']],
-    partners: [['name', 'Name'], ['logo', 'Logo URL'], ['url', 'Website'], ['category', 'Category']],
-    hero_slides: [['image', 'Image URL'], ['heading', 'Heading'], ['subheading', 'Subheading'], ['primary_label', 'Button 1 label'], ['primary_href', 'Button 1 link'], ['secondary_label', 'Button 2 label'], ['secondary_href', 'Button 2 link']],
-  };
-  const TITLE_KEY = { companies: 'name', investors: 'name', programs: 'title', events: 'title', articles: 'title', announcements: 'title', opportunities: 'title', partners: 'name', hero_slides: 'heading' };
+'use strict';
 
-  function openModal(html) { modalBody.innerHTML = html; modal.classList.add('open'); }
-  function closeModal() { modal.classList.remove('open'); }
-  modal.addEventListener('click', (e) => { if (e.target === modal || e.target.closest('[data-close]')) closeModal(); });
+let currentUser = null;
 
-  // ---------- Generic content list ----------
-  async function renderList(type) {
-    const host = document.querySelector(`[data-list="${type}"]`);
-    if (!host) return;
-    host.innerHTML = '<p class="empty">Loading…</p>';
-    try {
-      const { items } = await api('GET', `/content/${type}`);
-      if (!items.length) { host.innerHTML = '<p class="empty">No records yet.</p>'; return; }
-      const tk = TITLE_KEY[type];
-      const showStatus = items[0] && items[0].approval_status !== undefined;
-      host.innerHTML = `<table class="dash-tbl"><thead><tr><th>${esc(tk)}</th>${showStatus ? '<th>Status</th>' : ''}<th>Published</th><th></th></tr></thead><tbody>${items.map((it) => `
-        <tr>
-          <td>${esc(it[tk] || '(untitled)')}</td>
-          ${showStatus ? `<td>${statusBadge(it.approval_status)}</td>` : ''}
-          <td>${it.published ? 'Yes' : 'No'}</td>
-          <td class="row-actions">
-            <button class="dbtn dbtn-ghost dbtn-sm" data-edit="${esc(type)}" data-id="${esc(it.id)}"><i class="fas fa-pen"></i></button>
-            <button class="dbtn ${it.published ? 'dbtn-amber' : 'dbtn-green'} dbtn-sm" data-pub="${esc(type)}" data-id="${esc(it.id)}" data-val="${it.published ? 0 : 1}">${it.published ? 'Unpublish' : 'Publish'}</button>
-            <button class="dbtn dbtn-red dbtn-sm" data-del="${esc(type)}" data-id="${esc(it.id)}"><i class="fas fa-trash"></i></button>
-          </td>
-        </tr>`).join('')}</tbody></table>`;
-    } catch (e) { host.innerHTML = `<p class="empty">Error: ${esc(e.message)}</p>`; }
+async function init() {
+  const r = await fetch(`${API}/users/me`);
+  if (!r.ok) return location.href = 'login.html';
+  currentUser = await r.json();
+  document.querySelector('[data-who]').textContent = `${currentUser.full_name || currentUser.username} (${currentUser.role?.name || 'admin'})`;
+
+  renderOverview();
+  setupViewSwitcher();
+  setupContentForms();
+  setupLogout();
+}
+
+// --- Overview Dashboard ---
+async function renderOverview() {
+  try {
+    const stats = await apiCall('GET', '/dashboard/stats');
+    const html = `
+      <div class="stat-box"><h3>${stats.totalUsers || 0}</h3><p>Users</p></div>
+      <div class="stat-box"><h3>${stats.totalCompanies || 0}</h3><p>Companies</p></div>
+      <div class="stat-box"><h3>${stats.totalEvents || 0}</h3><p>Events</p></div>
+      <div class="stat-box"><h3>${stats.pendingApprovals || 0}</h3><p>Pending</p></div>
+    `;
+    const container = document.querySelector('[data-stats]');
+    if (container) container.innerHTML = html;
+  } catch (e) {
+    console.error('[dashboard] stats error:', e);
   }
+}
 
-  function contentForm(type, item) {
-    const fields = FIELDS[type];
-    const rows = fields.map(([k, label, kind]) => {
-      const v = item ? (item[k] == null ? '' : item[k]) : '';
-      if (kind === 'textarea') return `<label>${esc(label)}</label><textarea name="${k}" rows="3">${esc(v)}</textarea>`;
-      return `<label>${esc(label)}</label><input name="${k}" value="${esc(v)}">`;
-    }).join('');
-    return `<h3>${item ? 'Edit' : 'New'} ${esc(type)}</h3>
-      <form class="dash-form" data-content-form data-type="${esc(type)}" ${item ? `data-id="${esc(item.id)}"` : ''}>
-        ${rows}
-        <div style="display:flex;gap:8px;margin-top:16px;">
+// --- View Switcher ---
+function setupViewSwitcher() {
+  document.querySelectorAll('[data-view]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-view]').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      btn.classList.add('active');
+
+      const panelName = btn.dataset.view;
+      const panel = document.querySelector(`[data-view-panel="${panelName}"]`);
+      if (panel) panel.classList.add('active');
+
+      // Load data based on view
+      if (panelName === 'overview') renderOverview();
+      else if (panelName === 'users') loadUsers();
+      else if (panelName === 'countries') loadCountries();
+      else if (panelName === 'approvals') loadApprovals();
+      else if (panelName === 'homepage') renderHomepageManager();
+      else loadContentList(panelName);
+    });
+  });
+}
+
+// --- User Management ---
+async function loadUsers() {
+  try {
+    const data = await apiCall('GET', '/users');
+    const users = data.items || [];
+    const html = users.map(u => `
+      <div class="item-row">
+        <div class="item-info">
+          <h4>${u.username}</h4>
+          <small>${u.role?.name || ''} • ${u.email || ''}</small>
+        </div>
+        <div class="item-actions">
+          <button class="dbtn dbtn-sm" onclick="editUser(${u.id})">Edit</button>
+          <button class="dbtn dbtn-sm dbtn-red" onclick="deleteUser(${u.id})">Remove</button>
+        </div>
+      </div>
+    `).join('');
+
+    const container = document.querySelector('[data-users]');
+    if (container) container.innerHTML = html || '<p class="empty">No users</p>';
+  } catch (e) {
+    console.error('[users] load error:', e);
+  }
+}
+
+async function editUser(userId) {
+  try {
+    const data = await apiCall('GET', `/users/${userId}`);
+    const user = data.items?.[0] || data;
+    const roles = await apiCall('GET', '/dashboard/roles').then(d => d.items || []);
+
+    const modal = showModal(`
+      <h2>Edit User</h2>
+      <form id="user-form">
+        <div class="form-group">
+          <label>Username <input required name="username" value="${user.username}"></label>
+        </div>
+        <div class="form-group">
+          <label>Full Name <input name="full_name" value="${user.full_name || ''}"></label>
+        </div>
+        <div class="form-group">
+          <label>Email <input type="email" name="email" value="${user.email || ''}"></label>
+        </div>
+        <div class="form-group">
+          <label>Phone <input name="phone" value="${user.phone || ''}"></label>
+        </div>
+        <div class="form-group">
+          <label>Role
+            <select name="role_id">
+              ${roles.map(r => `<option value="${r.id}" ${r.id === user.role_id ? 'selected' : ''}>${r.name}</option>`).join('')}
+            </select>
+          </label>
+        </div>
+        <div class="form-actions">
           <button class="dbtn dbtn-green" type="submit">Save</button>
           <button class="dbtn dbtn-ghost" type="button" data-close>Cancel</button>
         </div>
-      </form>`;
-  }
+      </form>
+    `);
 
-  // ---------- Event delegation ----------
-  document.addEventListener('click', async (e) => {
-    const newBtn = e.target.closest('[data-new]');
-    if (newBtn) { openModal(contentForm(newBtn.dataset.new, null)); return; }
-    const edit = e.target.closest('[data-edit]');
-    if (edit) {
-      const { items } = await api('GET', `/content/${edit.dataset.edit}`);
-      const item = items.find((x) => String(x.id) === edit.dataset.id);
-      openModal(contentForm(edit.dataset.edit, item));
-      return;
+    modal.querySelector('#user-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const formData = new FormData(e.target);
+        await apiCall('PUT', `/users/${userId}`, Object.fromEntries(formData));
+        showMessage('User saved');
+        loadUsers();
+        document.querySelector('[data-modal]').classList.remove('open');
+      } catch (e) {
+        showMessage('Error saving user', true);
+      }
+    });
+  } catch (e) {
+    showMessage('Error loading user', true);
+  }
+}
+
+async function deleteUser(userId) {
+  if (!confirm('Remove this user?')) return;
+  try {
+    await apiCall('DELETE', `/users/${userId}`);
+    showMessage('User removed');
+    loadUsers();
+  } catch (e) {
+    showMessage('Error removing user', true);
+  }
+}
+
+// --- Countries ---
+async function loadCountries() {
+  try {
+    const data = await apiCall('GET', '/public/countries');
+    const countries = data.items || [];
+    const html = countries.map(c => `
+      <div class="item-row">
+        <div class="item-info">
+          <h4>${c.name}</h4>
+          <small>ID: ${c.id}</small>
+        </div>
+      </div>
+    `).join('');
+
+    const container = document.querySelector('[data-countries]');
+    if (container) container.innerHTML = html || '<p class="empty">No countries</p>';
+  } catch (e) {
+    console.error('[countries] load error:', e);
+  }
+}
+
+// --- Generic Content CRUD ---
+async function loadContentList(type) {
+  try {
+    const data = await apiCall('GET', `/content?type=${type}&limit=100`);
+    const items = data.items || [];
+    const container = document.querySelector(`[data-list="${type}"]`);
+    if (!container) return;
+
+    const html = renderItemList(items, type,
+      (id) => openContentForm(type, id),
+      (id) => deleteContent(type, id)
+    );
+    container.innerHTML = html;
+  } catch (e) {
+    console.error(`[${type}] load error:`, e);
+  }
+}
+
+async function openContentForm(type, itemId = null) {
+  try {
+    let item = {};
+    if (itemId) {
+      const data = await apiCall('GET', `/content/${itemId}?type=${type}`);
+      item = data.items?.[0] || data;
     }
-    const pub = e.target.closest('[data-pub]');
-    if (pub) {
-      try { await api('PATCH', `/content/${pub.dataset.pub}/${pub.dataset.id}/status`, { published: Number(pub.dataset.val) }); toast(msg, 'Updated.'); renderList(pub.dataset.pub); }
-      catch (err) { toast(msg, err.message, 'err'); }
-      return;
-    }
-    const del = e.target.closest('[data-del]');
-    if (del) {
-      if (!confirm('Delete this record? This cannot be undone.')) return;
-      try { await api('DELETE', `/content/${del.dataset.del}/${del.dataset.id}`); toast(msg, 'Deleted.'); renderList(del.dataset.del); }
-      catch (err) { toast(msg, err.message, 'err'); }
-      return;
-    }
+
+    const formHTML = buildFormHTML(type, item);
+    const modal = showModal(`
+      <h2>${itemId ? `Edit ${type}` : `Add ${type}`}</h2>
+      ${formHTML}
+    `);
+
+    modal.querySelector('form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const formData = new FormData(e.target);
+        const payload = Object.fromEntries(formData);
+
+        // Convert checkbox to boolean
+        payload.published = payload.published ? 1 : 0;
+
+        const url = itemId ? `/content/${itemId}?type=${type}` : `/content?type=${type}`;
+        const method = itemId ? 'PUT' : 'POST';
+
+        await apiCall(method, url, payload);
+        showMessage(`${type} saved`);
+        loadContentList(type);
+        document.querySelector('[data-modal]').classList.remove('open');
+      } catch (e) {
+        showMessage('Error saving', true);
+      }
+    });
+  } catch (e) {
+    showMessage('Error loading form', true);
+  }
+}
+
+async function deleteContent(type, id) {
+  if (!confirm('Delete this item?')) return;
+  try {
+    await apiCall('DELETE', `/content/${id}?type=${type}`);
+    showMessage('Deleted');
+    loadContentList(type);
+  } catch (e) {
+    showMessage('Error deleting', true);
+  }
+}
+
+// --- Setup Content Buttons ---
+function setupContentForms() {
+  const types = ['companies', 'investors', 'programs', 'events', 'articles', 'announcements',
+                 'opportunities', 'partners', 'solutions', 'universities', 'ventures', 'galleries', 'hero_slides'];
+
+  types.forEach(type => {
+    const btn = document.querySelector(`[data-new="${type}"]`);
+    if (btn) btn.addEventListener('click', () => openContentForm(type));
   });
 
-  document.addEventListener('submit', async (e) => {
-    const form = e.target.closest('[data-content-form]');
-    if (!form) return;
-    e.preventDefault();
-    const type = form.dataset.type;
-    const id = form.dataset.id;
-    const payload = Object.fromEntries(new FormData(form).entries());
-    try {
-      if (id) await api('PUT', `/content/${type}/${id}`, payload);
-      else await api('POST', `/content/${type}`, payload);
-      closeModal(); toast(msg, 'Saved.'); renderList(type);
-    } catch (err) { toast(msg, err.message, 'err'); }
-  });
+  const newUserBtn = document.querySelector('[data-new-user]');
+  if (newUserBtn) newUserBtn.addEventListener('click', editUser);
+}
 
-  // Exposed for nav switching (defined in part 2).
-  window.__adminRenderList = renderList;
-  window.__adminOpenModal = openModal;
-  window.__adminCloseModal = closeModal;
-  window.__adminMsg = msg;
-
-  // Boot
-  (async () => {
-    const user = await guard(['admin', 'super_admin']);
-    if (!user) return;
-    document.querySelector('[data-who]').textContent = `${user.username} (${user.role})`;
-    document.querySelector('[data-logout]').addEventListener('click', (e) => { e.preventDefault(); logout(); });
-    initNav();
-    window.__adminInitExtras && window.__adminInitExtras();
-    loadOverview();
-  })();
-
-  async function loadOverview() {
-    try {
-      const { stats } = await api('GET', '/dashboard/stats');
-      const cards = [
-        ['users', 'Users'], ['countries', 'Countries'], ['pending', 'Pending approvals'],
-        ['companies', 'Companies'], ['events', 'Events'], ['news', 'News'],
-      ];
-      document.querySelector('[data-stats]').innerHTML = cards
-        .filter(([k]) => stats[k] !== undefined)
-        .map(([k, label]) => `<div class="stat-card"><b>${stats[k]}</b><span>${label}</span></div>`).join('');
-    } catch (_) {}
+// --- Logout ---
+function setupLogout() {
+  const logoutBtn = document.querySelector('[data-logout]');
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      fetch(`${API}/auth/logout`, { method: 'POST' }).then(() => location.href = 'login.html');
+    });
   }
-  window.__adminLoadOverview = loadOverview;
+}
 
-  // View switch hook
-  window.onDashView = (view) => {
-    if (FIELDS[view]) renderList(view);
-    else if (view === 'overview') loadOverview();
-    else if (window.__adminViewHandlers && window.__adminViewHandlers[view]) window.__adminViewHandlers[view]();
-  };
-})();
+// Initialize
+document.addEventListener('DOMContentLoaded', init);
+

@@ -312,6 +312,18 @@ CREATE TABLE IF NOT EXISTS ventures (
   updated_at    TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+-- Visitor & page-view analytics
+CREATE TABLE IF NOT EXISTS analytics (
+  id        INTEGER PRIMARY KEY AUTOINCREMENT,
+  page      TEXT NOT NULL,
+  referrer  TEXT,
+  user_agent TEXT,
+  ip        TEXT,
+  timestamp TEXT NOT NULL,
+  INDEX idx_analytics_page (page),
+  INDEX idx_analytics_timestamp (timestamp)
+);
+
 -- Drives homepage section visibility and ordering.
 CREATE TABLE IF NOT EXISTS homepage_sections (
   id            INTEGER PRIMARY KEY AUTOINCREMENT,

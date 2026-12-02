@@ -124,6 +124,10 @@ function migrate() {
   const migrateContent = require('./migrate-content');
   migrateContent();
 
+  // Phase 4: Migrate remaining hardcoded content (companies, investors, opportunities, etc.).
+  const migratePhase4 = require('./migrate-phase4');
+  migratePhase4(db);
+
   const seed = db.transaction(() => {
     const insertRole = db.prepare('INSERT OR IGNORE INTO roles (name) VALUES (?)');
     for (const name of ROLES) insertRole.run(name);
