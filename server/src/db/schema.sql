@@ -319,10 +319,10 @@ CREATE TABLE IF NOT EXISTS analytics (
   referrer  TEXT,
   user_agent TEXT,
   ip        TEXT,
-  timestamp TEXT NOT NULL,
-  INDEX idx_analytics_page (page),
-  INDEX idx_analytics_timestamp (timestamp)
+  timestamp TEXT NOT NULL
 );
+CREATE INDEX IF NOT EXISTS idx_analytics_page ON analytics(page);
+CREATE INDEX IF NOT EXISTS idx_analytics_timestamp ON analytics(timestamp);
 
 -- Drives homepage section visibility and ordering.
 CREATE TABLE IF NOT EXISTS homepage_sections (
