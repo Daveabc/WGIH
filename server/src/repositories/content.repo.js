@@ -40,7 +40,11 @@ function list(type, { where = {}, includeUnpublished = true, limit = 500, offset
     params[k] = v;
   }
   if (!includeUnpublished) {
-    clauses.push("published = 1 AND approval_status = 'approved'");
+    clauses.push('published = 1');
+    // Only filter by approval_status if the column exists on this table.
+    if (Object.prototype.hasOwnProperty.call(columnsOf(type), 'approval_status')) {
+      clauses.push("approval_status = 'approved'");
+    }
   }
   const whereSql = clauses.length ? `WHERE ${clauses.join(' AND ')}` : '';
   params.limit = limit;
