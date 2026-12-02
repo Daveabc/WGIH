@@ -231,6 +231,87 @@ CREATE TABLE IF NOT EXISTS opportunities (
   FOREIGN KEY (submitted_by) REFERENCES users(id) ON DELETE SET NULL
 );
 
+-- Solutions: space & geospatial solutions like Satellite, Surveying, Disaster, etc.
+CREATE TABLE IF NOT EXISTS solutions (
+  id            TEXT PRIMARY KEY,                -- e.g. "satellite", "surveying"
+  title         TEXT NOT NULL,
+  group_key     TEXT,                            -- e.g. "service", "solution"
+  sector        TEXT,                            -- e.g. "Earth observation"
+  image         TEXT,                            -- hero/detail image
+  icon          TEXT,                            -- Font Awesome icon class
+  tagline       TEXT,
+  banner        TEXT,
+  problem       TEXT,
+  workflow      TEXT,                            -- JSON array of workflow steps
+  data          TEXT,                            -- JSON array of data types
+  software      TEXT,                            -- JSON array of software items
+  hardware      TEXT,                            -- JSON array of hardware items
+  outputs       TEXT,                            -- JSON array of output types
+  benefits      TEXT,                            -- JSON array of benefits
+  scenarios     TEXT,                            -- JSON array of scenario objects
+  gallery       TEXT,                            -- JSON array of image URLs
+  cases         TEXT,                            -- JSON array of case study objects
+  stats         TEXT,                            -- JSON array of stat objects
+  implementation TEXT,                           -- Implementation notes
+  approval_status TEXT NOT NULL DEFAULT 'approved',
+  published     INTEGER NOT NULL DEFAULT 1,
+  display_order INTEGER NOT NULL DEFAULT 0,
+  created_at    TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at    TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- Universities: training programs and academy offerings
+CREATE TABLE IF NOT EXISTS universities (
+  id            TEXT PRIMARY KEY,                -- e.g. "bootcamp-geo"
+  name          TEXT NOT NULL,                   -- e.g. "GEOSPATIAL BOOTCAMP"
+  country       TEXT,
+  level         TEXT,                            -- e.g. "postgraduate", "professional"
+  mode          TEXT,                            -- e.g. "online", "hybrid", "in-person"
+  start_date    TEXT,
+  end_date      TEXT,
+  duration      TEXT,                            -- e.g. "12 weeks"
+  capacity      TEXT,
+  image         TEXT,
+  intro         TEXT,
+  content       TEXT,                            -- JSON array of course/module objects
+  admission     TEXT,                            -- Admission requirements
+  outcomes      TEXT,                            -- JSON array of learning outcomes
+  cost          TEXT,                            -- Cost/scholarship info
+  contact_name  TEXT,
+  contact_email TEXT,
+  contact_phone TEXT,
+  approval_status TEXT NOT NULL DEFAULT 'approved',
+  published     INTEGER NOT NULL DEFAULT 1,
+  display_order INTEGER NOT NULL DEFAULT 0,
+  created_at    TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at    TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- Ventures: projects, partnerships, and collaborative initiatives
+CREATE TABLE IF NOT EXISTS ventures (
+  id            TEXT PRIMARY KEY,                -- e.g. "venture-001"
+  title         TEXT NOT NULL,
+  description   TEXT,
+  category      TEXT,                            -- e.g. "infrastructure", "data"
+  status        TEXT,                            -- e.g. "planning", "active", "completed"
+  start_date    TEXT,
+  end_date      TEXT,
+  partners      TEXT,                            -- JSON array of partner orgs
+  regions       TEXT,                            -- JSON array of regions/countries
+  budget        TEXT,
+  funding_sources TEXT,                          -- JSON array of funding sources
+  image         TEXT,
+  logo          TEXT,
+  website       TEXT,
+  contact_name  TEXT,
+  contact_email TEXT,
+  approval_status TEXT NOT NULL DEFAULT 'approved',
+  published     INTEGER NOT NULL DEFAULT 1,
+  display_order INTEGER NOT NULL DEFAULT 0,
+  created_at    TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at    TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
 -- Drives homepage section visibility and ordering.
 CREATE TABLE IF NOT EXISTS homepage_sections (
   id            INTEGER PRIMARY KEY AUTOINCREMENT,

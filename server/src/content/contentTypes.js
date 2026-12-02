@@ -98,6 +98,33 @@ const TYPES = {
     required: ['image'],
     adminOnly: true,
   },
+  solutions: {
+    table: 'solutions',
+    idType: 'slug',
+    countryScoped: false,
+    userOwned: false,
+    fields: ['id', 'title', 'group_key', 'sector', 'image', 'icon', 'tagline', 'banner', 'problem', 'workflow', 'data', 'software', 'hardware', 'outputs', 'benefits', 'scenarios', 'gallery', 'cases', 'stats', 'implementation'],
+    required: ['title'],
+    adminOnly: true,
+  },
+  universities: {
+    table: 'universities',
+    idType: 'slug',
+    countryScoped: false,
+    userOwned: false,
+    fields: ['id', 'name', 'country', 'level', 'mode', 'start_date', 'end_date', 'duration', 'capacity', 'image', 'intro', 'content', 'admission', 'outcomes', 'cost', 'contact_name', 'contact_email', 'contact_phone'],
+    required: ['name'],
+    adminOnly: true,
+  },
+  ventures: {
+    table: 'ventures',
+    idType: 'slug',
+    countryScoped: false,
+    userOwned: false,
+    fields: ['id', 'title', 'description', 'category', 'status', 'start_date', 'end_date', 'partners', 'regions', 'budget', 'funding_sources', 'image', 'logo', 'website', 'contact_name', 'contact_email'],
+    required: ['title'],
+    adminOnly: true,
+  },
 };
 
 function get(typeName) {

@@ -106,7 +106,7 @@ function migrate() {
   // Additive migrations for pre-existing content tables (approval workflow).
   const CONTENT_TABLES = [
     'companies', 'investors', 'programs', 'events', 'articles',
-    'announcements', 'galleries', 'opportunities',
+    'announcements', 'galleries', 'opportunities', 'solutions', 'universities', 'ventures',
   ];
   for (const t of CONTENT_TABLES) {
     ensureColumn(t, 'approval_status', "approval_status TEXT NOT NULL DEFAULT 'approved'");
@@ -119,6 +119,10 @@ function migrate() {
   ensureColumn('events', 'submitted_by', 'submitted_by INTEGER');
   ensureColumn('announcements', 'submitted_by', 'submitted_by INTEGER');
   ensureColumn('announcements', 'country_id', 'country_id TEXT');
+
+  // Migrate hardcoded content into database (solutions, universities, ventures, etc.).
+  const migrateContent = require('./migrate-content');
+  migrateContent();
 
   const seed = db.transaction(() => {
     const insertRole = db.prepare('INSERT OR IGNORE INTO roles (name) VALUES (?)');
