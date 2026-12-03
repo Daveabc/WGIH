@@ -122,7 +122,7 @@ function migrate() {
 
   // Migrate hardcoded content into database (solutions, universities, ventures, etc.).
   const migrateContent = require('./migrate-content');
-  migrateContent();
+  migrateContent(db);
 
   // Phase 4: Migrate remaining hardcoded content (companies, investors, opportunities, etc.).
   const migratePhase4 = require('./migrate-phase4');

@@ -65,20 +65,40 @@ function buildFormHTML(type, item = {}) {
   let html = '<form class="dash-form">';
 
   for (const field of fields) {
-    const value = item[field.name] || '';
+    // Handle special JSON fields
+    let value = item[field.name];
+    if (typeof value === 'object' && value !== null) {
+      value = JSON.stringify(value);
+    } else if (value === undefined || value === null) {
+      value = field.value || '';
+    }
+
     html += `<div class="form-group">`;
     html += `<label>${field.label}`;
 
+    if (field.help) {
+      html += `<small class="help-text" style="display:block;font-size:0.85em;color:#666;margin-top:2px;">${field.help}</small>`;
+    }
+
     if (field.type === 'textarea') {
-      html += `<textarea name="${field.name}" ${field.required ? 'required' : ''}>${value}</textarea>`;
+      html += `<textarea name="${field.name}" ${field.required ? 'required' : ''} style="min-height:120px;">${value}</textarea>`;
     } else if (field.type === 'checkbox') {
-      html += `<input type="checkbox" name="${field.name}" ${value ? 'checked' : ''}>`;
+      html += `<input type="checkbox" name="${field.name}" value="1" ${value ? 'checked' : ''}>`;
     } else if (field.type === 'select') {
-      html += `<select name="${field.name}">`;
-      for (const opt of field.options) {
-        html += `<option value="${opt.value}" ${value === opt.value ? 'selected' : ''}>${opt.label}</option>`;
+      html += `<select name="${field.name}" ${field.required ? 'required' : ''}>`;
+      html += `<option value="">-- Select --</option>`;
+      if (field.options) {
+        for (const opt of field.options) {
+          html += `<option value="${opt.value}" ${value === opt.value ? 'selected' : ''}>${opt.label}</option>`;
+        }
       }
       html += `</select>`;
+    } else if (field.type === 'number') {
+      html += `<input type="number" name="${field.name}" value="${value}" ${field.required ? 'required' : ''}>`;
+    } else if (field.type === 'email') {
+      html += `<input type="email" name="${field.name}" value="${value}" ${field.required ? 'required' : ''}>`;
+    } else if (field.type === 'tel') {
+      html += `<input type="tel" name="${field.name}" value="${value}" ${field.required ? 'required' : ''}>`;
     } else {
       html += `<input type="${field.type || 'text'}" name="${field.name}" value="${value}" ${field.required ? 'required' : ''}>`;
     }
@@ -96,85 +116,222 @@ function buildFormHTML(type, item = {}) {
 
 /** Get form fields definition for each content type */
 function getFieldsForType(type) {
-  const common = [
-    { name: 'title', label: 'Title', required: true }
-  ];
-
   const fields = {
-    companies: [
-      { name: 'name', label: 'Company Name', required: true },
-      { name: 'description', label: 'Description', type: 'textarea' },
-      { name: 'country_id', label: 'Country' },
-      { name: 'image', label: 'Image URL' },
-      { name: 'published', label: 'Published', type: 'checkbox' }
-    ],
-    investors: [
-      { name: 'name', label: 'Investor Name', required: true },
-      { name: 'focus', label: 'Focus / Sectors', type: 'textarea' },
-      { name: 'country_id', label: 'Country' },
-      { name: 'image', label: 'Image URL' },
-      { name: 'published', label: 'Published', type: 'checkbox' }
-    ],
-    programs: [
-      { name: 'title', label: 'Program Title', required: true },
-      { name: 'level', label: 'Level' },
-      { name: 'mode', label: 'Mode (Online/In-person)' },
-      { name: 'start_date', label: 'Start Date', type: 'date' },
-      { name: 'description', label: 'Description', type: 'textarea' },
-      { name: 'published', label: 'Published', type: 'checkbox' }
-    ],
-    events: [
-      { name: 'title', label: 'Event Title', required: true },
-      { name: 'date', label: 'Date', type: 'date' },
-      { name: 'location', label: 'Location' },
-      { name: 'description', label: 'Description', type: 'textarea' },
-      { name: 'image', label: 'Image URL' },
-      { name: 'published', label: 'Published', type: 'checkbox' }
-    ],
-    articles: [
-      { name: 'title', label: 'Title', required: true },
-      { name: 'body', label: 'Content', type: 'textarea' },
-      { name: 'category', label: 'Category' },
-      { name: 'image', label: 'Featured Image URL' },
-      { name: 'published', label: 'Published', type: 'checkbox' }
-    ],
-    announcements: [
-      { name: 'title', label: 'Title', required: true },
-      { name: 'message', label: 'Message', type: 'textarea' },
+    hero_slides: [
+      { name: 'image', label: 'Image URL', type: 'text', required: true, help: 'URL to hero slide image' },
+      { name: 'heading', label: 'Main Heading', type: 'text', help: 'Large text at top of slide' },
+      { name: 'subheading', label: 'Subheading', type: 'text', help: 'Secondary text under heading' },
+      { name: 'primary_label', label: 'Primary Button Label', type: 'text', help: 'Text on main CTA button' },
+      { name: 'primary_href', label: 'Primary Button URL', type: 'text', help: 'Link for main CTA button' },
+      { name: 'secondary_label', label: 'Secondary Button Label', type: 'text', help: 'Text on secondary button (optional)' },
+      { name: 'secondary_href', label: 'Secondary Button URL', type: 'text', help: 'Link for secondary button (optional)' },
+      { name: 'display_order', label: 'Display Order', type: 'number', value: 1 },
       { name: 'published', label: 'Published', type: 'checkbox' }
     ],
     solutions: [
-      { name: 'id', label: 'ID', required: true },
-      { name: 'title', label: 'Title', required: true },
-      { name: 'sector', label: 'Sector' },
-      { name: 'image', label: 'Image URL' },
+      { name: 'id', label: 'ID', type: 'text', required: true, help: 'Unique identifier (e.g., satellite, surveying)' },
+      { name: 'title', label: 'Title', type: 'text', required: true, help: 'Solution name' },
+      { name: 'group_key', label: 'Group', type: 'select', options: [
+        { value: 'service', label: 'Service' },
+        { value: 'solution', label: 'Solution' }
+      ], help: 'Category grouping' },
+      { name: 'sector', label: 'Sector', type: 'text', help: 'Industry/sector (e.g., Earth observation)' },
+      { name: 'image', label: 'Image URL', type: 'text', help: 'Solution banner image' },
+      { name: 'icon', label: 'Icon Class', type: 'text', help: 'Font Awesome icon (e.g., fa-satellite)' },
+      { name: 'tagline', label: 'Tagline', type: 'text', help: 'Short catchphrase' },
+      { name: 'problem', label: 'Problem Statement', type: 'textarea', help: 'What problem does this solve?' },
+      { name: 'workflow', label: 'Workflow Steps (JSON array)', type: 'textarea', help: 'JSON array of workflow steps' },
+      { name: 'data', label: 'Data Types (JSON array)', type: 'textarea', help: 'JSON array of data types used' },
+      { name: 'software', label: 'Software (JSON array)', type: 'textarea', help: 'JSON array of software tools' },
+      { name: 'hardware', label: 'Hardware (JSON array)', type: 'textarea', help: 'JSON array of hardware components' },
+      { name: 'outputs', label: 'Outputs (JSON array)', type: 'textarea', help: 'JSON array of output types' },
+      { name: 'benefits', label: 'Benefits (JSON array)', type: 'textarea', help: 'JSON array of key benefits' },
+      { name: 'implementation', label: 'Implementation', type: 'textarea', help: 'Implementation notes or guidance' },
+      { name: 'display_order', label: 'Display Order', type: 'number', value: 1 },
+      { name: 'published', label: 'Published', type: 'checkbox' },
+      { name: 'approval_status', label: 'Approval Status', type: 'select', options: [
+        { value: 'approved', label: 'Approved' },
+        { value: 'pending', label: 'Pending' },
+        { value: 'rejected', label: 'Rejected' }
+      ]}
+    ],
+    companies: [
+      { name: 'id', label: 'ID', type: 'text', required: true, help: 'Unique identifier' },
+      { name: 'name', label: 'Company Name', type: 'text', required: true },
+      { name: 'line', label: 'Product Line', type: 'text', help: 'Main products/services' },
+      { name: 'category', label: 'Category', type: 'text', help: 'Industry category' },
+      { name: 'category_id', label: 'Category ID', type: 'text' },
+      { name: 'country', label: 'Country', type: 'text' },
+      { name: 'iso', label: 'ISO Code', type: 'text', help: '2-letter country code' },
+      { name: 'flag', label: 'Flag Emoji', type: 'text', help: 'Country flag emoji' },
+      { name: 'image', label: 'Company Image URL', type: 'text' },
+      { name: 'intro', label: 'Introduction', type: 'textarea' },
+      { name: 'capacity', label: 'Production Capacity', type: 'textarea' },
+      { name: 'contact_person', label: 'Contact Person', type: 'text' },
+      { name: 'contact_phone', label: 'Phone', type: 'tel' },
+      { name: 'contact_email', label: 'Email', type: 'email' },
+      { name: 'contact_wechat', label: 'WeChat ID', type: 'text' },
+      { name: 'contact_address', label: 'Address', type: 'textarea' },
+      { name: 'price', label: 'Price/Reference', type: 'text' },
+      { name: 'display_order', label: 'Display Order', type: 'number', value: 1 },
+      { name: 'published', label: 'Published', type: 'checkbox' },
+      { name: 'approval_status', label: 'Approval Status', type: 'select', options: [
+        { value: 'approved', label: 'Approved' },
+        { value: 'pending', label: 'Pending' },
+        { value: 'rejected', label: 'Rejected' }
+      ]}
+    ],
+    investors: [
+      { name: 'id', label: 'ID', type: 'text', required: true },
+      { name: 'name', label: 'Investor Name', type: 'text', required: true },
+      { name: 'headline', label: 'Headline', type: 'text', help: 'Investment focus summary' },
+      { name: 'country', label: 'Country', type: 'text' },
+      { name: 'photo', label: 'Photo URL', type: 'text' },
+      { name: 'background', label: 'Background', type: 'textarea' },
+      { name: 'budget_range', label: 'Budget Range', type: 'text', help: 'e.g., US$5M–20M' },
+      { name: 'display_order', label: 'Display Order', type: 'number', value: 1 },
+      { name: 'published', label: 'Published', type: 'checkbox' },
+      { name: 'approval_status', label: 'Approval Status', type: 'select', options: [
+        { value: 'approved', label: 'Approved' },
+        { value: 'pending', label: 'Pending' },
+        { value: 'rejected', label: 'Rejected' }
+      ]}
+    ],
+    events: [
+      { name: 'id', label: 'ID', type: 'text', required: true },
+      { name: 'title', label: 'Event Title', type: 'text', required: true },
+      { name: 'date', label: 'Date/Dates', type: 'text', help: 'e.g., Dec 15–18, 2025' },
+      { name: 'where_text', label: 'Location', type: 'text' },
+      { name: 'status', label: 'Status', type: 'select', options: [
+        { value: 'Upcoming', label: 'Upcoming' },
+        { value: 'Past', label: 'Past' },
+        { value: 'Live', label: 'Live' }
+      ]},
+      { name: 'image', label: 'Event Image URL', type: 'text' },
+      { name: 'summary', label: 'Summary', type: 'textarea' },
+      { name: 'display_order', label: 'Display Order', type: 'number', value: 1 },
+      { name: 'published', label: 'Published', type: 'checkbox' },
+      { name: 'approval_status', label: 'Approval Status', type: 'select', options: [
+        { value: 'approved', label: 'Approved' },
+        { value: 'pending', label: 'Pending' },
+        { value: 'rejected', label: 'Rejected' }
+      ]}
+    ],
+    articles: [
+      { name: 'id', label: 'ID', type: 'text', required: true },
+      { name: 'title', label: 'Article Title', type: 'text', required: true },
+      { name: 'cat', label: 'Category', type: 'text', help: 'e.g., International Cooperation' },
+      { name: 'date', label: 'Publication Date', type: 'text', help: 'e.g., Nov 12, 2025' },
+      { name: 'image', label: 'Featured Image URL', type: 'text' },
+      { name: 'body', label: 'Article Content (JSON array)', type: 'textarea', help: 'JSON array of paragraph strings' },
+      { name: 'display_order', label: 'Display Order', type: 'number', value: 1 },
       { name: 'published', label: 'Published', type: 'checkbox' }
     ],
+    announcements: [
+      { name: 'title', label: 'Title', type: 'text', required: true },
+      { name: 'message', label: 'Message', type: 'textarea' },
+      { name: 'display_order', label: 'Display Order', type: 'number', value: 1 },
+      { name: 'published', label: 'Published', type: 'checkbox' },
+      { name: 'approval_status', label: 'Approval Status', type: 'select', options: [
+        { value: 'approved', label: 'Approved' },
+        { value: 'pending', label: 'Pending' },
+        { value: 'rejected', label: 'Rejected' }
+      ]}
+    ],
+    countries: [
+      { name: 'id', label: 'ID', type: 'text', required: true },
+      { name: 'name', label: 'Country Name', type: 'text', required: true },
+      { name: 'iso', label: 'ISO Code', type: 'text', help: '2-letter code' },
+      { name: 'flag', label: 'Flag Emoji', type: 'text' },
+      { name: 'city', label: 'City/Office Location', type: 'text' },
+      { name: 'hero', label: 'Hero Image URL', type: 'text' },
+      { name: 'intro', label: 'Introduction', type: 'textarea' },
+      { name: 'blurb', label: 'Short Blurb', type: 'text' },
+      { name: 'phone', label: 'Phone', type: 'tel' },
+      { name: 'email', label: 'Email', type: 'email' },
+      { name: 'display_order', label: 'Display Order', type: 'number', value: 1 },
+      { name: 'published', label: 'Published', type: 'checkbox' },
+      { name: 'status', label: 'Status', type: 'select', options: [
+        { value: 'active', label: 'Active' },
+        { value: 'inactive', label: 'Inactive' }
+      ]}
+    ],
+    programs: [
+      { name: 'id', label: 'ID', type: 'text', required: true },
+      { name: 'title', label: 'Program Title', type: 'text', required: true },
+      { name: 'summary', label: 'Summary', type: 'textarea' },
+      { name: 'organizer', label: 'Organizer', type: 'text', help: 'Institution/organization name' },
+      { name: 'dates', label: 'Dates', type: 'text', help: 'e.g., Sep 2026 – Aug 2027' },
+      { name: 'country', label: 'Country', type: 'text' },
+      { name: 'mode', label: 'Mode', type: 'select', options: [
+        { value: 'On campus', label: 'On campus' },
+        { value: 'Online', label: 'Online' },
+        { value: 'Hybrid', label: 'Hybrid' }
+      ]},
+      { name: 'funding', label: 'Funding', type: 'select', options: [
+        { value: 'Fully Funded', label: 'Fully Funded' },
+        { value: 'Partially Funded', label: 'Partially Funded' },
+        { value: 'Unfunded', label: 'Unfunded' }
+      ]},
+      { name: 'image', label: 'Program Image URL', type: 'text' },
+      { name: 'display_order', label: 'Display Order', type: 'number', value: 1 },
+      { name: 'published', label: 'Published', type: 'checkbox' },
+      { name: 'approval_status', label: 'Approval Status', type: 'select', options: [
+        { value: 'approved', label: 'Approved' },
+        { value: 'pending', label: 'Pending' },
+        { value: 'rejected', label: 'Rejected' }
+      ]}
+    ],
     universities: [
-      { name: 'id', label: 'ID', required: true },
-      { name: 'name', label: 'Name', required: true },
-      { name: 'level', label: 'Level' },
-      { name: 'image', label: 'Image URL' },
+      { name: 'id', label: 'ID', type: 'text', required: true },
+      { name: 'name', label: 'University Name', type: 'text', required: true },
+      { name: 'country', label: 'Country', type: 'text' },
+      { name: 'level', label: 'Level', type: 'text', help: "e.g., Bachelor's and Master's" },
+      { name: 'image', label: 'Logo/Image URL', type: 'text' },
+      { name: 'intro', label: 'Introduction', type: 'textarea' },
+      { name: 'display_order', label: 'Display Order', type: 'number', value: 1 },
+      { name: 'published', label: 'Published', type: 'checkbox' }
+    ],
+    opportunities: [
+      { name: 'title', label: 'Opportunity Title', type: 'text', required: true },
+      { name: 'role', label: 'Role', type: 'text', help: 'e.g., Country distributor' },
+      { name: 'where_text', label: 'Location', type: 'text' },
+      { name: 'need', label: 'Requirements', type: 'textarea' },
+      { name: 'display_order', label: 'Display Order', type: 'number', value: 1 },
       { name: 'published', label: 'Published', type: 'checkbox' }
     ],
     ventures: [
-      { name: 'id', label: 'ID', required: true },
-      { name: 'title', label: 'Title', required: true },
-      { name: 'category', label: 'Category' },
-      { name: 'image', label: 'Image URL' },
+      { name: 'id', label: 'ID', type: 'text', required: true },
+      { name: 'title', label: 'Venture Title', type: 'text', required: true },
+      { name: 'description', label: 'Description', type: 'textarea' },
+      { name: 'category', label: 'Category', type: 'text', help: 'e.g., Renewable energy' },
+      { name: 'status', label: 'Status', type: 'text', help: 'e.g., Concept, Early discussion' },
+      { name: 'image', label: 'Image URL', type: 'text' },
+      { name: 'display_order', label: 'Display Order', type: 'number', value: 1 },
+      { name: 'published', label: 'Published', type: 'checkbox' },
+      { name: 'approval_status', label: 'Approval Status', type: 'select', options: [
+        { value: 'approved', label: 'Approved' },
+        { value: 'pending', label: 'Pending' },
+        { value: 'rejected', label: 'Rejected' }
+      ]}
+    ],
+    partners: [
+      { name: 'name', label: 'Partner Name', type: 'text', required: true },
+      { name: 'logo', label: 'Logo URL', type: 'text' },
+      { name: 'category', label: 'Category', type: 'text', help: 'e.g., Space Agency, Technology' },
+      { name: 'display_order', label: 'Display Order', type: 'number', value: 1 },
       { name: 'published', label: 'Published', type: 'checkbox' }
     ],
-    hero_slides: [
-      { name: 'image', label: 'Image URL', required: true },
-      { name: 'heading', label: 'Heading' },
-      { name: 'subheading', label: 'Subheading' },
-      { name: 'primary_label', label: 'Button Label' },
-      { name: 'primary_href', label: 'Button URL' },
+    galleries: [
+      { name: 'title', label: 'Title', type: 'text' },
+      { name: 'image', label: 'Image URL', type: 'text', required: true },
+      { name: 'caption', label: 'Caption', type: 'text' },
+      { name: 'display_order', label: 'Display Order', type: 'number', value: 1 },
       { name: 'published', label: 'Published', type: 'checkbox' }
     ]
   };
 
-  return fields[type] || common;
+  return fields[type] || [];
 }
 
 /** Render a list of items */
