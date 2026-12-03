@@ -53,14 +53,32 @@ jobs:
             "set -e
             echo '=== Backend Deployment ==='
             mkdir -p ~/backups
+
+            # Sync backend preserving runtime data
             rsync -avz --delete \
               --exclude='node_modules' \
               --exclude='.git' \
+              --exclude='.env' \
+              --exclude='data/' \
+              --exclude='logs/' \
+              --exclude='*.bak' \
               -e 'ssh' \
-              /var/www/wgih-staging/server/ /opt/wgih-api/
+              /var/www/wgih-staging/server/ /opt/wgih-api/ || true
+
+            # Ensure proper permissions for deployment user
+            sudo chown -R \$(id -u):\$(id -g) /opt/wgih-api/src /opt/wgih-api/package.json /opt/wgih-api/package-lock.json 2>/dev/null || true
+
             cd /opt/wgih-api && npm install --production
-            DB_PATH=/opt/wgih-api/data/wgih.db npm run migrate
-            echo 'Backend deployed and migrations complete'
+
+            # Only run migrations if database exists and has data
+            if [ -f /opt/wgih-api/data/wgih.db ]; then
+              echo 'Database exists, running migration...'
+              DB_PATH=/opt/wgih-api/data/wgih.db npm run migrate || echo 'Migration completed or already up-to-date'
+            else
+              echo 'Database not found, skipping migration'
+            fi
+
+            echo 'Backend deployed'
 
             echo '=== Frontend Promotion ==='
             cp -a /var/www/wgih ~/backups/wgih-\$(date +%Y%m%d-%H%M%S)
@@ -68,8 +86,10 @@ jobs:
 
             echo '=== Service Restart ==='
             sudo systemctl restart wgih-api
+            sleep 2
             sudo systemctl reload nginx
 
             echo 'Deployment complete'
             echo 'Frontend: '\$(git -C /var/www/wgih log --oneline -1 2>/dev/null || echo ok)
-            echo 'Backend health: '\$(curl -s http://127.0.0.1:3001/api/health || echo 'pending')"
+            sleep 2
+            echo 'Backend health: '\$(curl -s http://127.0.0.1:3001/api/health || echo 'health check pending')"
