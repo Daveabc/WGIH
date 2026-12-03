@@ -14,6 +14,15 @@
  */
 
 const TYPES = {
+  countries: {
+    table: 'countries',
+    idType: 'slug',
+    countryScoped: false,
+    userOwned: false,
+    fields: ['id', 'name', 'iso', 'flag', 'city', 'hero', 'intro', 'blurb', 'phone', 'email'],
+    required: ['name'],
+    adminOnly: false,
+  },
   companies: {
     table: 'companies',
     idType: 'slug',
