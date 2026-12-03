@@ -23,7 +23,7 @@ jobs:
           printf '%s\n' '43.103.42.85 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBGx15E9hXMeljxo3tkPaX2eia3zym5EF5Nb9rV73Lph' >> ~/.ssh/known_hosts
           chmod 600 ~/.ssh/known_hosts
 
-      - name: Sync files to staging via rsync
+      - name: Sync frontend files to staging
         run: |
           rsync -avz --delete \
             --exclude='.git' \
@@ -35,6 +35,14 @@ jobs:
             --exclude='server' \
             -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes" \
             ./ ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:/var/www/wgih-staging/
+
+      - name: Sync backend files to staging
+        run: |
+          rsync -avz --delete \
+            --exclude='node_modules' \
+            --exclude='.git' \
+            -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes" \
+            ./server/ ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:/var/www/wgih-staging/server/
 
       - name: Deploy backend and promote frontend
         run: |
