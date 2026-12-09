@@ -382,8 +382,47 @@ CREATE TABLE IF NOT EXISTS partners (
   logo          TEXT,
   url           TEXT,
   category      TEXT,
+  description   TEXT,
   published     INTEGER NOT NULL DEFAULT 1,
   display_order INTEGER NOT NULL DEFAULT 0,
   created_at    TEXT NOT NULL DEFAULT (datetime('now')),
   updated_at    TEXT NOT NULL DEFAULT (datetime('now'))
 );
+
+-- Media library. File bytes live on disk (MEDIA_DIR or the existing site tree
+-- for imported assets), never inside SQLite. source_path is set for imported
+-- static files and is unique so repeated imports do not duplicate rows.
+CREATE TABLE IF NOT EXISTS media (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  original_name TEXT NOT NULL,
+  stored_name   TEXT NOT NULL,
+  storage       TEXT NOT NULL DEFAULT 'upload',  -- upload | static
+  mime          TEXT NOT NULL,
+  ext           TEXT NOT NULL,
+  size          INTEGER NOT NULL DEFAULT 0,
+  category      TEXT NOT NULL DEFAULT 'general',
+  alt_text      TEXT,
+  visibility    TEXT NOT NULL DEFAULT 'public',  -- public | private
+  source_path   TEXT UNIQUE,
+  public_url    TEXT NOT NULL,
+  uploaded_by   INTEGER,
+  created_at    TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at    TEXT NOT NULL DEFAULT (datetime('now')),
+  FOREIGN KEY (uploaded_by) REFERENCES users(id) ON DELETE SET NULL
+);
+CREATE INDEX IF NOT EXISTS idx_media_category ON media(category);
+CREATE INDEX IF NOT EXISTS idx_media_url ON media(public_url);
+
+CREATE TABLE IF NOT EXISTS content_attachments (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  content_type  TEXT NOT NULL,
+  content_id    TEXT NOT NULL,
+  media_id      INTEGER NOT NULL,
+  title         TEXT,
+  description   TEXT,
+  downloadable  INTEGER NOT NULL DEFAULT 1,
+  display_order INTEGER NOT NULL DEFAULT 0,
+  created_at    TEXT NOT NULL DEFAULT (datetime('now')),
+  FOREIGN KEY (media_id) REFERENCES media(id) ON DELETE RESTRICT
+);
+CREATE INDEX IF NOT EXISTS idx_attach_content ON content_attachments(content_type, content_id);

@@ -22,6 +22,7 @@ const countriesRoutes = require('./routes/countries.routes');
 const dashboardRoutes = require('./routes/dashboard.routes');
 const publicRoutes = require('./routes/public.routes');
 const mediaRoutes = require('./routes/media.routes');
+const library = require('./routes/library.routes');
 
 const app = express();
 const PORT = Number(process.env.PORT || 3001);
@@ -87,7 +88,11 @@ app.use('/api/users', doubleCsrfProtection, usersRoutes);
 app.use('/api/content', doubleCsrfProtection, guardWrites, contentRoutes);
 app.use('/api/countries', doubleCsrfProtection, guardWrites, countriesRoutes);
 app.use('/api/dashboard', doubleCsrfProtection, dashboardRoutes);
-app.use('/api', mediaRoutes);  // Media upload & analytics
+app.use('/api', mediaRoutes);  // Analytics only (legacy unauthenticated /upload removed)
+// Media Library (uploads stored outside the web root in MEDIA_DIR) + attachments.
+app.use('/api/media', doubleCsrfProtection, guardWrites, library.media);
+app.use('/api/attachments', doubleCsrfProtection, guardWrites, library.attachments);
+app.use('/api/files', library.files);  // controlled delivery; private files need a session
 
 app.use(notFound);
 app.use(errorHandler);

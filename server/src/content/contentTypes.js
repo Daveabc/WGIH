@@ -30,7 +30,7 @@ const TYPES = {
     userOwned: true,
     fields: ['id', 'name', 'line', 'category', 'category_id', 'country', 'iso', 'flag',
       'image', 'intro', 'capacity', 'contact_person', 'contact_phone', 'contact_email',
-      'contact_wechat', 'contact_address', 'price', 'country_id'],
+      'contact_wechat', 'contact_address', 'price', 'website', 'featured', 'country_id'],
     required: ['name'],
   },
   investors: {
@@ -46,7 +46,7 @@ const TYPES = {
     idType: 'slug',
     countryScoped: true,
     userOwned: true,
-    fields: ['id', 'title', 'summary', 'organizer', 'dates', 'country', 'mode', 'funding', 'image', 'country_id'],
+    fields: ['id', 'title', 'summary', 'description', 'organizer', 'dates', 'country', 'mode', 'funding', 'image', 'link', 'featured', 'country_id'],
     required: ['title'],
   },
   events: {
@@ -54,7 +54,7 @@ const TYPES = {
     idType: 'slug',
     countryScoped: true,
     userOwned: true,
-    fields: ['id', 'title', 'date', 'where_text', 'status', 'image', 'summary', 'country_id'],
+    fields: ['id', 'title', 'date', 'where_text', 'status', 'image', 'summary', 'description', 'link', 'featured', 'country_id'],
     required: ['title'],
   },
   articles: {
@@ -62,7 +62,7 @@ const TYPES = {
     idType: 'slug',
     countryScoped: true,
     userOwned: true,
-    fields: ['id', 'title', 'cat', 'date', 'image', 'body', 'country_id'],
+    fields: ['id', 'title', 'headline', 'cat', 'date', 'image', 'body', 'link', 'featured', 'country_id'],
     required: ['title'],
   },
   announcements: {
@@ -78,7 +78,7 @@ const TYPES = {
     idType: 'auto',
     countryScoped: true,
     userOwned: true,
-    fields: ['title', 'image', 'caption', 'country_id'],
+    fields: ['title', 'image', 'caption', 'kind', 'source_type', 'source_id', 'country_id'],
     required: ['image'],
   },
   opportunities: {
@@ -94,7 +94,7 @@ const TYPES = {
     idType: 'auto',
     countryScoped: false,
     userOwned: false,
-    fields: ['name', 'logo', 'url', 'category'],
+    fields: ['name', 'logo', 'url', 'category', 'description'],
     required: ['name'],
     adminOnly: true, // partners are a global/admin-managed list
   },
@@ -103,7 +103,7 @@ const TYPES = {
     idType: 'auto',
     countryScoped: false,
     userOwned: false,
-    fields: ['image', 'heading', 'subheading', 'primary_label', 'primary_href', 'secondary_label', 'secondary_href'],
+    fields: ['image', 'heading', 'subheading', 'description', 'primary_label', 'primary_href', 'secondary_label', 'secondary_href'],
     required: ['image'],
     adminOnly: true,
   },
@@ -121,7 +121,7 @@ const TYPES = {
     idType: 'slug',
     countryScoped: false,
     userOwned: false,
-    fields: ['id', 'name', 'country', 'level', 'mode', 'start_date', 'end_date', 'duration', 'capacity', 'image', 'intro', 'content', 'admission', 'outcomes', 'cost', 'contact_name', 'contact_email', 'contact_phone'],
+    fields: ['id', 'name', 'country', 'level', 'mode', 'start_date', 'end_date', 'duration', 'capacity', 'image', 'intro', 'content', 'admission', 'outcomes', 'cost', 'contact_name', 'contact_email', 'contact_phone', 'link', 'registration_link', 'featured'],
     required: ['name'],
     adminOnly: true,
   },

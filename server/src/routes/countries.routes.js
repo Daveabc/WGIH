@@ -9,6 +9,7 @@
 
 const express = require('express');
 const countries = require('../repositories/countries.repo');
+const db = require('../db');
 const audit = require('../repositories/audit.repo');
 const { requireAuth, requireAdmin } = require('../middleware/auth.mw');
 
@@ -46,15 +47,41 @@ router.put('/:id', requireAuth, (req, res) => {
     if (user.role !== 'country_rep' || user.countryId !== c.id) {
       return res.status(403).json({ error: 'forbidden', message: 'You can only manage your assigned country.' });
     }
-    // Reps cannot reassign the representative, publish state, or status.
-    delete req.body.rep_user_id;
-    delete req.body.published;
-    delete req.body.status;
-    delete req.body.display_order;
+    // Reps may only edit office/profile/contact fields — never assignment, visibility, status or order.
+    const safe = {};
+    for (const k of countries.REP_EDITABLE) if (req.body && req.body[k] !== undefined) safe[k] = req.body[k];
+    req.body = safe;
   }
+  if (isAdmin(user) && req.body && req.body.rep_user_id !== undefined) {
+    const out = countries.assignRep(c.id, req.body.rep_user_id || null);
+    if (!out.ok) return res.status(400).json({ error: 'assign_failed', message: out.error });
+    delete req.body.rep_user_id;
+  }
+  if (req.body && req.body.details && typeof req.body.details !== 'string') req.body.details = JSON.stringify(req.body.details);
   const updated = countries.update(req.params.id, req.body || {});
   audit.log({ actorUserId: user.id, action: 'country.update', targetType: 'country', targetId: req.params.id, ip: clientIp(req) });
   res.json({ ok: true, country: updated });
+});
+
+// PUT /api/countries/:id/representative — assign/reassign/unassign (admin). body: { userId | null }
+router.put('/:id/representative', requireAdmin, (req, res) => {
+  const out = countries.assignRep(req.params.id, (req.body || {}).userId || null);
+  if (!out.ok) return res.status(400).json({ error: 'assign_failed', message: out.error });
+  audit.log({ actorUserId: req.session.user.id, action: 'country.assign_rep', targetType: 'country', targetId: req.params.id, detail: { userId: (req.body || {}).userId || null }, ip: clientIp(req) });
+  res.json({ ok: true, country: countries.getById(req.params.id) });
+});
+
+// DELETE /api/countries/:id — admin. Blocked while content still belongs to the country unless ?force=1.
+router.delete('/:id', requireAdmin, (req, res) => {
+  const id = req.params.id;
+  if (!countries.getById(id)) return res.status(404).json({ error: 'not_found', message: 'Country not found.' });
+  const tables = ['companies', 'investors', 'programs', 'events', 'articles', 'announcements', 'galleries', 'opportunities'];
+  let used = 0;
+  for (const t of tables) { try { used += db.prepare(`SELECT COUNT(*) n FROM ${t} WHERE country_id = ?`).get(id).n; } catch (_) { /* table lacks column */ } }
+  if (used && req.query.force !== '1') return res.status(409).json({ error: 'in_use', message: `${used} content item(s) belong to this country. Reassign them or confirm forced deletion.` });
+  countries.remove(id);
+  audit.log({ actorUserId: req.session.user.id, action: 'country.delete', targetType: 'country', targetId: id, ip: clientIp(req) });
+  res.json({ ok: true });
 });
 
 module.exports = router;

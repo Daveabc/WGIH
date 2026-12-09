@@ -67,6 +67,13 @@
         <label>Blurb</label><input name="blurb" value="${esc(country.blurb || '')}">
         <label>Intro</label><textarea name="intro" rows="3">${esc(country.intro || '')}</textarea>
         <div class="grid2"><div><label>Phone</label><input name="phone" value="${esc(country.phone || '')}"></div><div><label>Email</label><input name="email" value="${esc(country.email || '')}"></div></div>
+        <label>Banner image</label><input name="hero" value="${esc(country.hero || '')}">
+        <h4 style="margin:16px 0 4px">Representative profile</h4>
+        <div class="grid2"><div><label>Full name</label><input name="rep_name" value="${esc(country.rep_name || '')}"></div><div><label>Title</label><input name="rep_title" value="${esc(country.rep_title || '')}"></div></div>
+        <label>Biography</label><textarea name="rep_bio" rows="3">${esc(country.rep_bio || '')}</textarea>
+        <label>Photograph</label><input name="rep_photo" value="${esc(country.rep_photo || '')}">
+        <div class="grid2"><div><label>Public email</label><input name="rep_email" value="${esc(country.rep_email || '')}"></div><div><label>Public phone</label><input name="rep_phone" value="${esc(country.rep_phone || '')}"></div></div>
+        <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" name="public_contact" value="1" ${country.public_contact ? 'checked' : ''}> Show my email/phone publicly</label>
         <button class="dbtn dbtn-green" type="submit" style="margin-top:14px;">Save profile</button>
       </form>`;
     } catch (e) { host.innerHTML = `<p class="empty">Error: ${esc(e.message)}</p>`; }
@@ -100,7 +107,7 @@
     if (cf) { e.preventDefault(); const p = Object.fromEntries(new FormData(cf).entries());
       try { if (cf.dataset.id) await api('PUT', `/content/${cf.dataset.type}/${cf.dataset.id}`, p); else await api('POST', `/content/${cf.dataset.type}`, p); closeModal(); toast(msg, 'Saved — pending admin approval.'); renderList(cf.dataset.type); } catch (err) { toast(msg, err.message, 'err'); } return; }
     const cp = e.target.closest('[data-country-profile]');
-    if (cp) { e.preventDefault(); try { await api('PUT', `/countries/${ME.countryId}`, Object.fromEntries(new FormData(cp).entries())); toast(msg, 'Country profile saved.'); } catch (err) { toast(msg, err.message, 'err'); } return; }
+    if (cp) { e.preventDefault(); try { const body = Object.fromEntries(new FormData(cp).entries()); body.public_contact = body.public_contact ? 1 : 0; await api('PUT', `/countries/${ME.countryId}`, body); toast(msg, 'Country profile saved.'); } catch (err) { toast(msg, err.message, 'err'); } return; }
     const pf = e.target.closest('[data-profile-form]');
     if (pf) { e.preventDefault(); try { const r = await api('PATCH', '/auth/profile', Object.fromEntries(new FormData(pf).entries())); ME.username = r.user.username; ME.email = r.user.email; toast(msg, 'Profile updated.'); } catch (err) { toast(msg, err.message, 'err'); } return; }
     const pw = e.target.closest('[data-pw-form]');

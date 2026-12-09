@@ -1,0 +1,435 @@
+[
+ {
+  "id": "ethiopia",
+  "name": "Ethiopia",
+  "flag": "🇪🇹",
+  "iso": "et",
+  "city": "Addis Ababa",
+  "intro": "Sample country gateway showing how a WGIH office connects local institutions with the wider network.",
+  "blurb": "Connecting Ethiopia to the Global Geospatial Community.",
+  "phone": "+251 11 123 4567",
+  "email": "ethiopia@wgih.org",
+  "hero": "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1200&q=80",
+  "rep_name": "Dawit Kassaw",
+  "rep_title": "Country Representative, Ethiopia",
+  "rep_photo": "images/reps/dawit-kassaw.jpg",
+  "map_x": "58%",
+  "map_y": "46%",
+  "display_order": 1,
+  "details": {
+   "activities": [
+    "Training programs",
+    "Business and trade opportunities",
+    "Project cooperation",
+    "Cultural events"
+   ],
+   "projects": [
+    "Sample national base-map support",
+    "Sample basin flood pilot",
+    "Sample academy short course"
+   ],
+   "achievements": [
+    "Sample pilot basin flood-warning desk stood up with a local agency",
+    "Sample cohort of 40 ministry staff completed the short GIS course",
+    "Sample national base-map refresh scoped for one region"
+   ],
+   "space": "Sample activities: satellite data awareness for agriculture and disaster teams.",
+   "cooperation": "Illustrative links with universities and public mapping teams.",
+   "institutions": [
+    "Sample Ministry of Agriculture (illustrative)",
+    "Sample national mapping agency (illustrative)",
+    "Sample university geography department (illustrative)"
+   ],
+   "business": "Machinery, vehicles and energy listings can be explored with Ethiopian distributors in the business section.",
+   "tradeFocus": [
+    "Agricultural machinery",
+    "Electric vehicles",
+    "Construction equipment"
+   ],
+   "investment": "Sample interest in assembly, training labs and service workshops.",
+   "training": "Short GIS courses and scholarship pathways are listed under Academy.",
+   "culture": [
+    "Sample cultural briefings for visiting delegations",
+    "Sample participation in a regional geospatial week",
+    "Sample university exchange welcome event"
+   ],
+   "news": "See the newsroom for country-tagged sample stories.",
+   "newsCat": "Country Office Activities",
+   "reports": [
+    "Sample Annual Activity Brief 2025 (illustrative — placeholder)",
+    "Sample Basin Pilot Summary (illustrative — placeholder)"
+   ],
+   "facts": [
+    [
+     "Capital",
+     "Addis Ababa"
+    ],
+    [
+     "Role",
+     "Sample East Africa gateway"
+    ],
+    [
+     "Languages",
+     "Amharic and English in this sample"
+    ],
+    [
+     "Focus",
+     "Agriculture, disasters, training"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ghana",
+  "name": "Ghana",
+  "flag": "🇬🇭",
+  "iso": "gh",
+  "city": "Accra",
+  "intro": "Sample West Africa gateway connecting Ghanaian institutions, businesses and professionals with the wider WGIH network.",
+  "blurb": "Connecting Ghana to the Global Geospatial Community.",
+  "phone": "+233 30 000 0000",
+  "email": "ghana@wgih.org",
+  "hero": "https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80",
+  "rep_name": "Teddy Guh",
+  "rep_title": "Country Representative, Ghana",
+  "rep_photo": "images/reps/teddy-guh.jpg",
+  "map_x": "44%",
+  "map_y": "49%",
+  "display_order": 2,
+  "details": {
+   "activities": [
+    "Training programs",
+    "Business and trade opportunities",
+    "Project cooperation",
+    "Cultural events"
+   ],
+   "projects": [
+    "Sample coastal-mapping pilot",
+    "Sample mineral-resource mapping brief",
+    "Sample academy short course"
+   ],
+   "achievements": [
+    "Sample coastal-change mapping pilot scoped with a local agency",
+    "Sample professional-training cohort completed in Accra"
+   ],
+   "space": "Sample activities: satellite data awareness for coastal, mining and urban teams.",
+   "cooperation": "Illustrative links with universities and public mapping teams.",
+   "institutions": [
+    "Sample lands commission (illustrative)",
+    "Sample national mapping agency (illustrative)",
+    "Sample technical university (illustrative)"
+   ],
+   "business": "Machinery, vehicles and energy listings can be explored with Ghanaian distributors in the business section.",
+   "tradeFocus": [
+    "Mining equipment",
+    "Agricultural machinery",
+    "Solar & renewable energy"
+   ],
+   "investment": "Sample interest in assembly, service workshops and resource-sector technology.",
+   "training": "Short courses and scholarship pathways are listed under Academy.",
+   "culture": [
+    "Sample cultural briefings for visiting delegations",
+    "Sample participation in a regional geospatial week"
+   ],
+   "news": "See the newsroom for country-tagged sample stories.",
+   "newsCat": "Country Office Activities",
+   "reports": [
+    "Sample Coastal Mapping Brief (illustrative — placeholder)",
+    "Sample Annual Activity Brief 2025 (illustrative — placeholder)"
+   ],
+   "facts": [
+    [
+     "Capital",
+     "Accra"
+    ],
+    [
+     "Role",
+     "Sample West Africa gateway"
+    ],
+    [
+     "Languages",
+     "English in this sample"
+    ],
+    [
+     "Focus",
+     "Coastal, mining, training"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "kenya",
+  "name": "Kenya",
+  "flag": "🇰🇪",
+  "iso": "ke",
+  "city": "Nairobi",
+  "intro": "Sample East Africa office focused on cities, energy and regional training.",
+  "blurb": "A sample hub for regional programs and business talks.",
+  "phone": "+254 20 000 0000",
+  "email": "kenya@wgih.org",
+  "hero": "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1200&q=80",
+  "rep_name": "Ruth",
+  "rep_title": "Country Representative, Kenya",
+  "rep_photo": "images/reps/ruth.jpg",
+  "map_x": "59%",
+  "map_y": "50%",
+  "display_order": 3,
+  "details": {
+   "activities": [
+    "Urban pilots",
+    "Energy partnerships",
+    "Regional seminars"
+   ],
+   "projects": [
+    "Sample city mapping sketch",
+    "Sample solar-assembly concept"
+   ],
+   "achievements": [
+    "Sample district base-map pilot completed in Nairobi",
+    "Sample regional seminar series launched"
+   ],
+   "space": "Sample use of imagery for urban growth.",
+   "cooperation": "Illustrative only.",
+   "institutions": [
+    "Sample county planning office (illustrative)",
+    "Sample regional university (illustrative)"
+   ],
+   "business": "Distributor searches can include Kenya.",
+   "tradeFocus": [
+    "Solar & renewable energy",
+    "Construction machinery"
+   ],
+   "investment": "The solar assembly concept is a sample, not a live offer.",
+   "training": "Regional seminars are sample listings.",
+   "culture": [
+    "Sample public exhibitions",
+    "Sample regional cultural week"
+   ],
+   "news": "Tagged in the newsroom when stories are added.",
+   "newsCat": "Country Office Activities",
+   "reports": [
+    "Sample Regional Seminar Digest (illustrative — placeholder)"
+   ],
+   "facts": [
+    [
+     "Office city",
+     "Nairobi"
+    ],
+    [
+     "Role",
+     "Sample regional office"
+    ],
+    [
+     "Focus",
+     "Cities and energy"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "rwanda",
+  "name": "Rwanda",
+  "flag": "🇷🇼",
+  "iso": "rw",
+  "city": "Kigali",
+  "intro": "Sample East Africa office connecting Rwanda to the WGIH global network.",
+  "blurb": "Connecting Rwanda to the Global Geospatial Community.",
+  "phone": "+250 2 000 0000",
+  "email": "rwanda@wgih.org",
+  "hero": "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1200&q=80",
+  "rep_name": "Yvonne",
+  "rep_title": "Country Representative, Rwanda",
+  "rep_photo": "images/reps/Yvonne.jpg",
+  "map_x": "57%",
+  "map_y": "52%",
+  "display_order": 4,
+  "details": {
+   "activities": [
+    "Regional cooperation",
+    "Training programs",
+    "Development initiatives"
+   ],
+   "projects": [
+    "Sample mapping project",
+    "Sample capacity building program"
+   ],
+   "achievements": [
+    "Sample district mapping pilot initiated",
+    "Sample professional training cohort launched"
+   ],
+   "space": "Sample use of imagery for regional development.",
+   "cooperation": "Illustrative links with universities and development agencies.",
+   "institutions": [
+    "Sample national mapping authority (illustrative)",
+    "Sample regional university (illustrative)"
+   ],
+   "business": "Distributor searches can include Rwanda.",
+   "tradeFocus": [
+    "Information Technology",
+    "Agricultural technology"
+   ],
+   "investment": "Development-focused partnerships available.",
+   "training": "Professional training programs and scholarships listed under Academy.",
+   "culture": [
+    "Sample regional cultural exchange",
+    "Sample development forum participation"
+   ],
+   "news": "Tagged in the newsroom when stories are added.",
+   "newsCat": "Country Office Activities",
+   "reports": [
+    "Sample Regional Development Brief (illustrative — placeholder)"
+   ],
+   "facts": [
+    [
+     "Office city",
+     "Kigali"
+    ],
+    [
+     "Role",
+     "Sample East Africa office"
+    ],
+    [
+     "Focus",
+     "Development and training"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "nigeria",
+  "name": "Nigeria",
+  "flag": "🇳🇬",
+  "iso": "ng",
+  "city": "Abuja",
+  "intro": "Sample West Africa gateway for infrastructure, mapping and trade.",
+  "blurb": "Connecting Nigerian institutions to sample WGIH services.",
+  "phone": "+234 9 000 0000",
+  "email": "nigeria@wgih.org",
+  "hero": "https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80",
+  "rep_name": "Glory",
+  "rep_title": "Country Representative, Nigeria",
+  "rep_photo": "images/reps/glory.jpg",
+  "map_x": "48%",
+  "map_y": "46%",
+  "display_order": 5,
+  "details": {
+   "activities": [
+    "Infrastructure mapping",
+    "Trade introductions",
+    "Training"
+   ],
+   "projects": [
+    "Sample corridor map",
+    "Sample land-administration briefing"
+   ],
+   "achievements": [
+    "Sample transport-corridor mapping brief delivered",
+    "Sample land-administration workshop held in Abuja"
+   ],
+   "space": "Sample disaster and urban imagery briefs.",
+   "cooperation": "Illustrative.",
+   "institutions": [
+    "Sample federal mapping agency (illustrative)",
+    "Sample state ministry (illustrative)"
+   ],
+   "business": "Dealer opportunities can list Nigeria as a target market.",
+   "tradeFocus": [
+    "Construction machinery",
+    "Telecommunications"
+   ],
+   "investment": "No confirmed project is offered.",
+   "training": "Professional courses can be hosted as samples.",
+   "culture": [
+    "Sample business forums",
+    "Sample trade-fair participation"
+   ],
+   "news": "See newsroom.",
+   "newsCat": "Business and Industry News",
+   "reports": [
+    "Sample Corridor Mapping Brief (illustrative — placeholder)"
+   ],
+   "facts": [
+    [
+     "Office city",
+     "Abuja"
+    ],
+    [
+     "Role",
+     "Sample West Africa office"
+    ],
+    [
+     "Focus",
+     "Infrastructure and trade"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "south-africa",
+  "name": "South Africa",
+  "flag": "🇿🇦",
+  "iso": "za",
+  "city": "Pretoria",
+  "intro": "Sample southern office for industry, energy storage and research links.",
+  "blurb": "A sample gateway for manufacturing partnerships.",
+  "phone": "+27 12 000 0000",
+  "email": "southafrica@wgih.org",
+  "hero": "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=1200&q=80",
+  "rep_name": "Maryline",
+  "rep_title": "Country Representative, South Africa",
+  "rep_photo": "images/reps/maryline.jpg",
+  "map_x": "55%",
+  "map_y": "68%",
+  "display_order": 6,
+  "details": {
+   "activities": [
+    "Industry dialogue",
+    "Energy concepts",
+    "Research visits"
+   ],
+   "projects": [
+    "Sample battery-assembly concept"
+   ],
+   "achievements": [
+    "Sample research-visit exchange with a regional university",
+    "Sample industry-dialogue roundtable convened"
+   ],
+   "space": "Sample mining and environment applications.",
+   "cooperation": "Illustrative research links.",
+   "institutions": [
+    "Sample research university (illustrative)",
+    "Sample industry association (illustrative)"
+   ],
+   "business": "Manufacturing partnership layout only.",
+   "tradeFocus": [
+    "Batteries & energy storage",
+    "Mining equipment"
+   ],
+   "investment": "Battery concept is illustrative.",
+   "training": "Study visits can be listed as samples.",
+   "culture": [
+    "Sample exhibitions",
+    "Sample research-exchange welcome"
+   ],
+   "news": "See newsroom.",
+   "newsCat": "Business and Industry News",
+   "reports": [
+    "Sample Battery Concept Note (illustrative — placeholder)"
+   ],
+   "facts": [
+    [
+     "Office city",
+     "Pretoria"
+    ],
+    [
+     "Role",
+     "Sample southern office"
+    ],
+    [
+     "Focus",
+     "Industry and energy"
+    ]
+   ]
+  }
+ }
+]

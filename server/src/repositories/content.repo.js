@@ -83,9 +83,9 @@ function update(type, id, input) {
   if (!cols.length) return getById(type, id);
   const setSql = cols.map((c) => `${c} = @${c}`).join(', ');
   data.__id = id;
-  db.prepare(
-    `UPDATE ${type.table} SET ${setSql}, updated_at = datetime('now') WHERE id = @__id`
-  ).run(data);
+  const hasUpdated = Object.prototype.hasOwnProperty.call(columnsOf(type), 'updated_at');
+  const tail = hasUpdated ? ", updated_at = datetime('now')" : '';
+  db.prepare(`UPDATE ${type.table} SET ${setSql}${tail} WHERE id = @__id`).run(data);
   return getById(type, id);
 }
 

@@ -32,6 +32,11 @@ function migrateContent(db) {
   console.log('🚀 Starting content migration...');
 
   try {
+  const heroExisting = db.prepare('SELECT COUNT(*) AS n FROM hero_slides').get().n;
+  if (heroExisting > 0 && process.env.WGIH_FORCE_CONTENT_RESEED !== '1') {
+    console.log('[migrate-content] existing content found; skipping destructive reseed');
+    return;
+  }
 
   // ============================================================================
   // HERO SLIDES (Homepage carousel)

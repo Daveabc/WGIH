@@ -759,4 +759,5 @@ WGIH.events = [
     register: "See the academy listing." }
 ];
 
-window.WGIH = WGIH;
+if (typeof window !== 'undefined') window.WGIH = WGIH;
+if (typeof module !== 'undefined' && module.exports) module.exports = { WGIH };

@@ -11,7 +11,9 @@
     "migrate-content": "node src/db/migrate-content.js",
     "seed:superadmin": "node src/db/seed-superadmin.js",
     "seed:samples": "node src/db/seed-samples.js",
-    "dev": "node src/app.js"
+    "dev": "node src/app.js",
+    "migrate-cms": "node src/db/migrate-cms.js",
+    "test": "node test/cms.smoke.js"
   },
   "engines": {
     "node": ">=18"

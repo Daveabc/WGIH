@@ -102,9 +102,13 @@ router.post('/', requireAdmin, (req, res) => {
   const hash = bcrypt.hashSync(tempPassword, 12);
   const info = usersRepo.create({
     username, email, password_hash: hash, role_id: roleRow.id,
-    country_id: countryId || null, full_name: fullName || null,
+    country_id: null, full_name: fullName || null,
     status: 'active', must_change_password: 1, email_verified: 1, created_by: actor.id,
   });
+  if (targetRoleName === 'country_rep' && countryId) {
+    const out = require('../repositories/countries.repo').assignRep(countryId, Number(info.lastInsertRowid));
+    if (!out.ok) return res.status(400).json({ error: 'assign_failed', message: out.error + ' The account was created without a country.' });
+  }
   audit.log({ actorUserId: actor.id, action: 'user.create', targetType: 'user', targetId: info.lastInsertRowid, detail: { role: targetRoleName }, ip: clientIp(req) });
   res.status(201).json({ ok: true, user: usersRepo.toPublic(usersRepo.getById(info.lastInsertRowid)) });
 });
@@ -126,7 +130,14 @@ router.patch('/:id/role', requireSuperAdmin, (req, res) => {
   const roleRow = rolesRepo.getByName(role);
   if (!roleRow) return res.status(400).json({ error: 'invalid_role', message: 'Unknown role.' });
 
-  usersRepo.setRole(id, roleRow.id, role === 'country_rep' ? (countryId || target.country_id) : null);
+  usersRepo.setRole(id, roleRow.id, null);
+  const countriesRepo = require('../repositories/countries.repo');
+  if (role === 'country_rep' && (countryId || target.country_id)) {
+    const out = countriesRepo.assignRep(countryId || target.country_id, id);
+    if (!out.ok) return res.status(400).json({ error: 'assign_failed', message: out.error });
+  } else {
+    require('../db').prepare('UPDATE countries SET rep_user_id = NULL WHERE rep_user_id = ?').run(id);
+  }
   audit.log({ actorUserId: actor.id, action: 'user.role_change', targetType: 'user', targetId: id, detail: { from: target.role, to: role }, ip: clientIp(req) });
   res.json({ ok: true, user: usersRepo.toPublic(usersRepo.getById(id)) });
 });
@@ -163,7 +174,14 @@ router.put('/:id', requireAdmin, (req, res) => {
   // Country (re)assignment applies to representatives. Setting it for a
   // representative moves which country's data they manage — nothing is deleted.
   if (countryId !== undefined && target.role === 'country_rep') {
-    usersRepo.setCountry(id, countryId || null);
+    const countriesRepo = require('../repositories/countries.repo');
+    if (countryId) {
+      const out = countriesRepo.assignRep(countryId, id);
+      if (!out.ok) return res.status(400).json({ error: 'assign_failed', message: out.error });
+    } else {
+      require('../db').prepare('UPDATE countries SET rep_user_id = NULL WHERE rep_user_id = ?').run(id);
+      usersRepo.setCountry(id, null);
+    }
   }
   audit.log({ actorUserId: actor.id, action: 'user.update', targetType: 'user', targetId: id, detail: { countryId }, ip: clientIp(req) });
   res.json({ ok: true, user: usersRepo.toPublic(usersRepo.getById(id)) });
