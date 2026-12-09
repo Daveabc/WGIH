@@ -169,7 +169,7 @@ router.put('/:id', requireAdmin, (req, res) => {
   const eClash = usersRepo.getByEmail(nextEmail);
   if (eClash && eClash.id !== id) return res.status(409).json({ error: 'email_taken', message: 'Email already exists.' });
 
-  usersRepo.updateProfile({ id, username: nextUsername, email: nextEmail, full_name: fullName ?? target.full_name });
+  usersRepo.updateProfile({ id, username: nextUsername, email: nextEmail, phone: target.phone || null, full_name: fullName ?? target.full_name });
 
   // Country (re)assignment applies to representatives. Setting it for a
   // representative moves which country's data they manage — nothing is deleted.

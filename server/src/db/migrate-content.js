@@ -20,6 +20,11 @@
 const Database = require('better-sqlite3');
 const path = require('path');
 
+// Every table this script wipes before re-inserting.
+const SEEDED_TABLES = ['hero_slides', 'solutions', 'companies', 'investors', 'events', 'articles', 'countries',
+  'opportunities', 'programs', 'universities', 'ventures', 'partners'];
+const FORCE_TOKEN = 'I_UNDERSTAND_THIS_DELETES_CONTENT';
+
 function migrateContent(db) {
   // If db not provided, create a new connection (for standalone runs)
   const inStandalone = !db;
@@ -32,10 +37,18 @@ function migrateContent(db) {
   console.log('🚀 Starting content migration...');
 
   try {
-  const heroExisting = db.prepare('SELECT COUNT(*) AS n FROM hero_slides').get().n;
-  if (heroExisting > 0 && process.env.WGIH_FORCE_CONTENT_RESEED !== '1') {
-    console.log('[migrate-content] existing content found; skipping destructive reseed');
-    return;
+  // SAFETY: this script starts with DELETE FROM on ~12 content tables. It may only run
+  // against a database that has NO content at all (fresh install). A single empty table
+  // (e.g. an admin deleted every hero slide) must never trigger a wipe.
+  const populated = SEEDED_TABLES.filter((t) => {
+    try { return db.prepare(`SELECT COUNT(*) AS n FROM ${t}`).get().n > 0; } catch (_) { return false; }
+  });
+  if (populated.length) {
+    if (process.env.WGIH_FORCE_CONTENT_RESEED !== FORCE_TOKEN) {
+      console.log(`[migrate-content] database already has content (${populated.join(', ')}); NOT reseeding.`);
+      return;
+    }
+    console.warn('[migrate-content] FORCED RESEED — deleting existing content tables as requested.');
   }
 
   // ============================================================================
@@ -733,6 +746,7 @@ function migrateContent(db) {
 
 // Export for use in migrate.js or run standalone
 module.exports = migrateContent;
+module.exports.SEEDED_TABLES = SEEDED_TABLES;
 
 // If run directly, execute migration
 if (require.main === module) {

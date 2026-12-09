@@ -13,6 +13,9 @@ const db = require('../db');
 
 const router = express.Router();
 
+// Admin edits must show up on the next page view: browsers revalidate (ETag) instead of reusing a stale copy.
+router.use((req, res, next) => { res.set('Cache-Control', 'no-cache'); next(); });
+
 // Media-aware, ordered, published-only public endpoints (registered BEFORE the generic /:type).
 const REP_PUBLIC = ['id', 'name', 'iso', 'flag', 'city', 'intro', 'blurb', 'phone', 'email', 'hero', 'display_order',
   'rep_name', 'rep_title', 'rep_bio', 'rep_photo', 'map_x', 'map_y', 'details'];

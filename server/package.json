@@ -13,7 +13,8 @@
     "seed:samples": "node src/db/seed-samples.js",
     "dev": "node src/app.js",
     "migrate-cms": "node src/db/migrate-cms.js",
-    "test": "node test/cms.smoke.js"
+    "test": "node test/cms.smoke.js && node test/migration.safety.js",
+    "test:migrations": "node test/migration.safety.js"
   },
   "engines": {
     "node": ">=18"

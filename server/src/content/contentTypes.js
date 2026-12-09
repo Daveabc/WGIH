@@ -30,7 +30,7 @@ const TYPES = {
     userOwned: true,
     fields: ['id', 'name', 'line', 'category', 'category_id', 'country', 'iso', 'flag',
       'image', 'intro', 'capacity', 'contact_person', 'contact_phone', 'contact_email',
-      'contact_wechat', 'contact_address', 'price', 'website', 'featured', 'country_id'],
+      'contact_wechat', 'contact_address', 'price', 'logo', 'website', 'featured', 'country_id'],
     required: ['name'],
   },
   investors: {
@@ -75,6 +75,7 @@ const TYPES = {
   },
   galleries: {
     table: 'galleries',
+    appendOrder: true,
     idType: 'auto',
     countryScoped: true,
     userOwned: true,
@@ -91,6 +92,7 @@ const TYPES = {
   },
   partners: {
     table: 'partners',
+    appendOrder: true,
     idType: 'auto',
     countryScoped: false,
     userOwned: false,
@@ -100,6 +102,7 @@ const TYPES = {
   },
   hero_slides: {
     table: 'hero_slides',
+    appendOrder: true,
     idType: 'auto',
     countryScoped: false,
     userOwned: false,

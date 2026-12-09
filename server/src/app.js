@@ -11,7 +11,7 @@ const SqliteStore = require('better-sqlite3-session-store')(session);
 const { doubleCsrf } = require('csrf-csrf');
 
 const db = require('./db');
-const { apiLimiter } = require('./middleware/rateLimit.mw');
+const { apiLimiter, publicLimiter } = require('./middleware/rateLimit.mw');
 const { notFound, errorHandler } = require('./middleware/error.mw');
 
 const authRoutes = require('./routes/auth.routes');
@@ -23,6 +23,7 @@ const dashboardRoutes = require('./routes/dashboard.routes');
 const publicRoutes = require('./routes/public.routes');
 const mediaRoutes = require('./routes/media.routes');
 const library = require('./routes/library.routes');
+const homepage = require('./routes/homepage.routes');
 
 const app = express();
 const PORT = Number(process.env.PORT || 3001);
@@ -69,9 +70,11 @@ app.get('/api/csrf-token', (req, res) => {
 });
 
 app.use('/api', apiLimiter);
+app.use('/api', publicLimiter);
 app.use('/api', healthRoutes);
 
 // Public, read-only content for the live website (no CSRF — safe GETs only).
+app.use('/api/public/homepage', homepage.pub);  // single payload for the public homepage (must precede /:type)
 app.use('/api/public', publicRoutes);
 
 // Block content/country mutations (not GETs) while a forced password change is
@@ -87,6 +90,7 @@ app.use('/api/auth', doubleCsrfProtection, authRoutes);
 app.use('/api/users', doubleCsrfProtection, usersRoutes);
 app.use('/api/content', doubleCsrfProtection, guardWrites, contentRoutes);
 app.use('/api/countries', doubleCsrfProtection, guardWrites, countriesRoutes);
+app.use('/api/dashboard/gallery-auto', doubleCsrfProtection, guardWrites, homepage.admin);
 app.use('/api/dashboard', doubleCsrfProtection, dashboardRoutes);
 app.use('/api', mediaRoutes);  // Analytics only (legacy unauthenticated /upload removed)
 // Media Library (uploads stored outside the web root in MEDIA_DIR) + attachments.

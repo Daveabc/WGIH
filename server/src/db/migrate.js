@@ -120,13 +120,25 @@ function migrate() {
   ensureColumn('announcements', 'submitted_by', 'submitted_by INTEGER');
   ensureColumn('announcements', 'country_id', 'country_id TEXT');
 
-  // Migrate hardcoded content into database (solutions, universities, ventures, etc.).
-  const migrateContent = require('./migrate-content');
-  migrateContent(db);
-
-  // Phase 4: Migrate remaining hardcoded content (companies, investors, opportunities, etc.).
-  const migratePhase4 = require('./migrate-phase4');
-  migratePhase4(db);
+  // Legacy hard-coded content seeds (migrate-content + phase4). They run AT MOST ONCE per
+  // database, and only when the database holds no content yet (fresh install). A marker row
+  // in schema_migrations records the decision, so deleting content in the Admin Dashboard
+  // (e.g. removing every slide or partner) can never cause content to be wiped or re-seeded.
+  db.exec("CREATE TABLE IF NOT EXISTS schema_migrations (name TEXT PRIMARY KEY, applied_at TEXT NOT NULL DEFAULT (datetime('now')))");
+  const SEED_MARK = 'legacy-content-seed-v1';
+  if (!db.prepare('SELECT 1 FROM schema_migrations WHERE name = ?').get(SEED_MARK)) {
+    const migrateContent = require('./migrate-content');
+    const hasContent = migrateContent.SEEDED_TABLES.concat(['announcements', 'galleries']).some((t) => {
+      try { return db.prepare(`SELECT COUNT(*) n FROM ${t}`).get().n > 0; } catch (_) { return false; }
+    });
+    if (hasContent) {
+      console.log('[migrate] existing content detected — legacy seeds skipped permanently (nothing deleted or re-inserted).');
+    } else {
+      migrateContent(db);
+      require('./migrate-phase4')(db);
+    }
+    db.prepare('INSERT OR IGNORE INTO schema_migrations (name) VALUES (?)').run(SEED_MARK);
+  }
 
   // CMS: backup, media columns, asset import, country/rep profiles, assignment sync.
   require('./migrate-cms')(db);
@@ -141,6 +153,9 @@ function migrate() {
     for (const [key, title, order] of HOMEPAGE_SECTIONS) insertSection.run(key, title, order);
   });
   seed();
+
+  // Homepage CMS: import the current static homepage content (once), new section keys, layout order.
+  require('./migrate-homepage')(db);
 
   const roleCount = db.prepare('SELECT COUNT(*) AS n FROM roles').get().n;
   const sectionCount = db.prepare('SELECT COUNT(*) AS n FROM homepage_sections').get().n;

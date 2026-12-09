@@ -67,6 +67,11 @@ function create(type, input, { submittedBy = null, approvalStatus = 'approved' }
   if (Object.prototype.hasOwnProperty.call(columnsOf(type), 'approval_status')) {
     data.approval_status = approvalStatus;
   }
+  // Manually ordered lists (slides, partners, gallery) append to the end unless an order is given;
+  // otherwise a new row (default 0) would jump ahead of everything the admin already arranged.
+  if (type.appendOrder && input.display_order === undefined && Object.prototype.hasOwnProperty.call(columnsOf(type), 'display_order')) {
+    data.display_order = db.prepare(`SELECT COALESCE(MAX(display_order), 0) + 1 AS n FROM ${type.table}`).get().n;
+  }
   const cols = Object.keys(data);
   const placeholders = cols.map((c) => `@${c}`).join(', ');
   const info = db.prepare(

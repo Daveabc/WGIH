@@ -9,10 +9,10 @@
 let currentUser = null;
 
 async function init() {
-  const r = await fetch(`${API}/users/me`);
-  if (!r.ok) return location.href = 'login.html';
-  currentUser = await r.json();
-  document.querySelector('[data-who]').textContent = `${currentUser.full_name || currentUser.username} (${currentUser.role?.name || 'admin'})`;
+  // Session + role guard (also forces a pending temporary-password change).
+  currentUser = await window.Dash.guard(['admin', 'super_admin']);
+  if (!currentUser) return;
+  document.querySelector('[data-who]').textContent = `${currentUser.fullName || currentUser.username} (${currentUser.role})`;
 
   renderOverview();
   setupViewSwitcher();
@@ -257,7 +257,7 @@ function setupLogout() {
   if (logoutBtn) {
     logoutBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      fetch(`${API}/auth/logout`, { method: 'POST' }).then(() => location.href = 'login.html');
+      window.Dash.logout();
     });
   }
 }

@@ -47,7 +47,14 @@
           '<i class="fas ' + (ICON[a.ext] || 'fa-file') + '" style="font-size:26px;color:#0b6b5a"></i><span style="flex:1"><b>' + esc(a.title) + '</b>' + (a.description ? '<br><small>' + esc(a.description) + '</small>' : '') + '</span>' +
           '<small style="color:#5a726c">' + esc(a.ext.toUpperCase()) + ' · ' + kb + '</small><i class="fas fa-download"></i></a>';
       }).join('');
-      (document.querySelector('main') || document.body).appendChild(box);
+      // Detail pages re-render <main> asynchronously, which would wipe a block placed inside it. Place the
+      // block after <main> and re-attach it if anything removes it.
+      var place = function () {
+        var m = document.querySelector('main');
+        if (m && m.parentNode) m.parentNode.insertBefore(box, m.nextSibling); else document.body.appendChild(box);
+      };
+      place();
+      new MutationObserver(function () { if (!document.body.contains(box)) place(); }).observe(document.body, { childList: true, subtree: true });
     }).catch(function () {});
   });
 })();

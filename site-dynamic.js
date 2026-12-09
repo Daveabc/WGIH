@@ -22,7 +22,7 @@
   // Enhance the "Pulse News Today" sidebar with published articles.
   async function enhanceNews() {
     const list = document.querySelector('.news-sidebar .news-list');
-    if (!list) return;
+    if (!list || window.WGIH_HOME_CMS) return;
     const data = await getJSON('/api/public/articles');
     if (!data || !data.ok || !data.items || !data.items.length) return; // keep static
 
@@ -45,7 +45,7 @@
   // recent as a slim banner above the main content (only if a mount exists).
   async function enhanceAnnouncements() {
     const main = document.querySelector('.main-content');
-    if (!main) return;
+    if (!main || window.WGIH_HOME_CMS) return;
     const data = await getJSON('/api/public/announcements');
     if (!data || !data.ok || !data.items || !data.items.length) return;
     const a = data.items[0];

@@ -25,7 +25,7 @@ const COLS = {
   articles: ['headline TEXT', 'link TEXT', 'featured INTEGER NOT NULL DEFAULT 0'],
   programs: ['description TEXT', 'link TEXT', 'featured INTEGER NOT NULL DEFAULT 0'],
   events: ['description TEXT', 'link TEXT', 'featured INTEGER NOT NULL DEFAULT 0'],
-  companies: ['website TEXT', 'featured INTEGER NOT NULL DEFAULT 0'],
+  companies: ['logo TEXT', 'website TEXT', 'featured INTEGER NOT NULL DEFAULT 0'],
   universities: ['link TEXT', 'registration_link TEXT', 'featured INTEGER NOT NULL DEFAULT 0'],
 };
 const SCAN_EXT = new Set(Object.keys(svc.TYPES));
