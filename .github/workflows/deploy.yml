@@ -83,6 +83,9 @@ jobs:
             if [ -f /opt/wgih-api/data/wgih.db ]; then
               echo 'Database exists, running migration...'
               export DB_PATH=/opt/wgih-api/data/wgih.db
+              echo "DB_PATH is: $DB_PATH"
+              echo "Current directory: $(pwd)"
+              ls -la /opt/wgih-api/data/
               cd /opt/wgih-api && npm run migrate || echo 'Migration completed or already up-to-date'
             else
               echo 'Database not found, skipping migration'
