@@ -70,6 +70,14 @@ function sanitize(row) {
   return out;
 }
 
+// GET /api/public/homepage/sections — visible homepage sections in order.
+router.get('/homepage/sections', (req, res) => {
+  const rows = db.prepare(
+    'SELECT section_key, title, visible, display_order FROM homepage_sections WHERE visible = 1 ORDER BY display_order ASC'
+  ).all();
+  res.json({ ok: true, sections: rows });
+});
+
 // GET /api/public/:type — published + approved rows only.
 router.get('/:type', (req, res) => {
   const type = contentTypes.get(req.params.type);
@@ -78,14 +86,6 @@ router.get('/:type', (req, res) => {
   if (req.query.country) where.country_id = req.query.country;
   const items = repo.list(type, { where, includeUnpublished: false }).map(sanitize);
   res.json({ ok: true, items });
-});
-
-// GET /api/public/homepage/sections — visible homepage sections in order.
-router.get('/homepage/sections', (req, res) => {
-  const rows = db.prepare(
-    'SELECT section_key, title, visible, display_order FROM homepage_sections WHERE visible = 1 ORDER BY display_order ASC'
-  ).all();
-  res.json({ ok: true, sections: rows });
 });
 
 module.exports = router;
