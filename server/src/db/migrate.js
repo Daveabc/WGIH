@@ -154,6 +154,9 @@ function migrate() {
   // CMS: backup, media columns, asset import, country/rep profiles, assignment sync.
   require('./migrate-cms')(db);
 
+  // Full content import: idempotent, adds missing content without overwriting.
+  require('./migrate-full-content')(db);
+
   const seed = db.transaction(() => {
     const insertRole = db.prepare('INSERT OR IGNORE INTO roles (name) VALUES (?)');
     for (const name of ROLES) insertRole.run(name);
