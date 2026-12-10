@@ -119,6 +119,31 @@ function importPartners(db, mediaPaths) {
   return n;
 }
 
+// The news/events cards currently hard-coded on the live homepage (text copied verbatim from index.html), so the
+// homepage looks identical once it is database-driven and the administrator can edit/delete/reorder them.
+const NEWS = [
+  { id: 'home-news-1', title: 'International Geospatial Conference Opens in Beijing', date: 'Dec 10 2025', image: 'images/news-1.jpg' },
+  { id: 'home-news-2', title: 'New Satellite Ground Station Commissioned', date: 'Nov 10 2025', image: 'images/news-2.jpg' },
+  { id: 'home-news-3', title: 'Global Partners Explore New Opportunities', date: 'Nov 08 2025', image: 'images/news-3.jpg' },
+];
+const EVENTS = [
+  { id: 'home-event-1', title: 'WGIH 2026 International Summit', date: 'NOW\nDEC 22 - 25\n2025', where_text: 'Beijing, China', image: 'images/event-1.jpg' },
+  { id: 'home-event-2', title: 'Regional Geospatial Forum', date: 'JAN\n15 - 17\n2026', where_text: 'Singapore', image: 'images/event-2.jpg' },
+  { id: 'home-event-3', title: 'Tech Innovation Conference', date: 'FEB\n10 - 12\n2026', where_text: 'Dubai, UAE', image: 'images/event-3.jpg' },
+];
+function importNewsEvents(db, mediaPaths) {
+  let n = 0;
+  if (has(db, 'articles') && db.prepare('SELECT COUNT(*) n FROM articles').get().n === 0) {
+    NEWS.forEach((a, i) => { if (!mediaPaths.has(a.image)) return;
+      db.prepare("INSERT OR IGNORE INTO articles (id, title, date, image, link, published, approval_status, display_order) VALUES (?,?,?,?,?,1,'approved',?)").run(a.id, a.title, a.date, a.image, 'news.html', i + 1); n++; });
+  }
+  if (has(db, 'events') && db.prepare('SELECT COUNT(*) n FROM events').get().n === 0) {
+    EVENTS.forEach((e, i) => { if (!mediaPaths.has(e.image)) return;
+      db.prepare("INSERT OR IGNORE INTO events (id, title, date, where_text, image, link, published, approval_status, display_order) VALUES (?,?,?,?,?,?,1,'approved',?)").run(e.id, e.title, e.date, e.where_text, e.image, 'news.html#events', i + 1); n++; });
+  }
+  return n;
+}
+
 function migrateHomepage(db) {
   db.exec("CREATE TABLE IF NOT EXISTS schema_migrations (name TEXT PRIMARY KEY, applied_at TEXT NOT NULL DEFAULT (datetime('now')))");
   if (db.prepare('SELECT 1 FROM schema_migrations WHERE name=?').get(NAME)) return;
@@ -126,7 +151,7 @@ function migrateHomepage(db) {
   if (!mediaPaths.size) { console.warn('[migrate-homepage] media library is empty (static site not found) — import deferred to next run.'); return; }
   const out = db.transaction(() => ({
     sections: importSections(db), slides: importSlides(db), companies: importCompanies(db, mediaPaths),
-    gallery: importGallery(db), partners: importPartners(db, mediaPaths),
+    gallery: importGallery(db), partners: importPartners(db, mediaPaths), newsEvents: importNewsEvents(db, mediaPaths),
   }))();
   db.prepare('INSERT OR IGNORE INTO schema_migrations (name) VALUES (?)').run(NAME);
   console.log('[migrate-homepage]', JSON.stringify(out));

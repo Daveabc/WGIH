@@ -81,7 +81,7 @@
     grid.innerHTML = items.map(function (e) {
       var href = safeUrl(e.link) || 'event.html?id=' + encodeURIComponent(e.id);
       return '<a class="event-card" href="' + esc(href) + '" style="text-decoration:none;color:inherit;display:block;">' + (safeUrl(e.image) ? '<img src="' + esc(safeUrl(e.image)) + '" alt="' + esc(e.title) + '" loading="lazy">' : '') +
-        '<div class="event-info">' + (e.date ? '<span class="event-date">' + esc(e.date) + '</span>' : '') + '<h4>' + esc(e.title) + '</h4>' + (e.where_text ? '<p>' + esc(e.where_text) + '</p>' : '') + '</div></a>';
+        '<div class="event-info">' + (e.date ? '<span class="event-date">' + esc(e.date).replace(/\n/g, '<br>') + '</span>' : '') + '<h4>' + esc(e.title) + '</h4>' + (e.where_text ? '<p>' + esc(e.where_text) + '</p>' : '') + '</div></a>';
     }).join('');
   }
 
