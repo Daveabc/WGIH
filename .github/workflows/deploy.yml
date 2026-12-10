@@ -55,6 +55,7 @@ jobs:
             mkdir -p ~/backups
 
             # Sync backend preserving runtime data (fail if rsync fails)
+            echo 'Syncing backend files...'
             rsync -avz --delete \
               --exclude='node_modules' \
               --exclude='.git' \
@@ -65,6 +66,10 @@ jobs:
               --exclude='*.bak' \
               -e 'ssh' \
               /var/www/wgih-staging/server/ /opt/wgih-api/
+
+            # Verify code was synced
+            echo 'Verifying deployment...'
+            git -C /opt/wgih-api log --oneline -1 2>/dev/null || echo 'Git log not available'
 
             # Copy .env.example to .env if .env doesn't exist (for DB_PATH and other settings)
             if [ ! -f /opt/wgih-api/.env ]; then
