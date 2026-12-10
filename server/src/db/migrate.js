@@ -120,6 +120,17 @@ function migrate() {
   ensureColumn('announcements', 'submitted_by', 'submitted_by INTEGER');
   ensureColumn('announcements', 'country_id', 'country_id TEXT');
 
+  // Homepage CMS additions (additive only, safe to re-run).
+  ensureColumn('hero_slides', 'description', 'description TEXT');
+  ensureColumn('articles', 'headline', 'headline TEXT');
+  ensureColumn('articles', 'link', 'link TEXT');
+  ensureColumn('articles', 'featured', "featured INTEGER NOT NULL DEFAULT 0");
+  ensureColumn('programs', 'featured', "featured INTEGER NOT NULL DEFAULT 0");
+  ensureColumn('galleries', 'kind', "kind TEXT NOT NULL DEFAULT 'image'");
+  ensureColumn('events', 'description', 'description TEXT');
+  ensureColumn('events', 'link', 'link TEXT');
+  ensureColumn('events', 'featured', "featured INTEGER NOT NULL DEFAULT 0");
+
   // Legacy hard-coded content seeds (migrate-content + phase4). They run AT MOST ONCE per
   // database, and only when the database holds no content yet (fresh install). A marker row
   // in schema_migrations records the decision, so deleting content in the Admin Dashboard
