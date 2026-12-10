@@ -54,7 +54,7 @@ jobs:
             echo '=== Backend Deployment ==='
             mkdir -p ~/backups
 
-            # Sync backend preserving runtime data
+            # Sync backend preserving runtime data (fail if rsync fails)
             rsync -avz --delete \
               --exclude='node_modules' \
               --exclude='.git' \
@@ -64,7 +64,7 @@ jobs:
               --exclude='logs/' \
               --exclude='*.bak' \
               -e 'ssh' \
-              /var/www/wgih-staging/server/ /opt/wgih-api/ || true
+              /var/www/wgih-staging/server/ /opt/wgih-api/
 
             # Copy .env.example to .env if .env doesn't exist (for DB_PATH and other settings)
             if [ ! -f /opt/wgih-api/.env ]; then
@@ -82,11 +82,7 @@ jobs:
             # Only run migrations if database exists and has data
             if [ -f /opt/wgih-api/data/wgih.db ]; then
               echo 'Database exists, running migration...'
-              export DB_PATH=/opt/wgih-api/data/wgih.db
-              echo "DB_PATH is: $DB_PATH"
-              echo "Current directory: $(pwd)"
-              ls -la /opt/wgih-api/data/
-              cd /opt/wgih-api && npm run migrate || echo 'Migration completed or already up-to-date'
+              DB_PATH=/opt/wgih-api/data/wgih.db npm run migrate || echo 'Migration completed or already up-to-date'
             else
               echo 'Database not found, skipping migration'
             fi
