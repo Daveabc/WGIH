@@ -59,11 +59,20 @@ jobs:
               --exclude='node_modules' \
               --exclude='.git' \
               --exclude='.env' \
+              --exclude='.env.example' \
               --exclude='data/' \
               --exclude='logs/' \
               --exclude='*.bak' \
               -e 'ssh' \
               /var/www/wgih-staging/server/ /opt/wgih-api/ || true
+
+            # Copy .env.example to .env if .env doesn't exist (for DB_PATH and other settings)
+            if [ ! -f /opt/wgih-api/.env ]; then
+              echo 'Creating .env from .env.example...'
+              cp /opt/wgih-api/.env.example /opt/wgih-api/.env
+              # Set the correct DB_PATH for production
+              sed -i "s|^DB_PATH=.*|DB_PATH=/opt/wgih-api/data/wgih.db|" /opt/wgih-api/.env
+            fi
 
             # Ensure proper permissions for deployment user
             sudo chown -R \$(id -u):\$(id -g) /opt/wgih-api/src /opt/wgih-api/package.json /opt/wgih-api/package-lock.json 2>/dev/null || true
