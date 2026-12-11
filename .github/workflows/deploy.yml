@@ -164,6 +164,7 @@ jobs:
 
           rsync -av \
             --delete \
+            --no-perms \
             --omit-dir-times \
             --exclude='db-backup.js' \
             --exclude='node_modules/' \
