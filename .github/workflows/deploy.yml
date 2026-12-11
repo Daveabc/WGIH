@@ -224,6 +224,10 @@ jobs:
             --exclude='.git/' \
             --exclude='.github/' \
             --exclude='server/' \
+            --exclude='data/' \
+            --exclude='*.db' \
+            --exclude='*.db-wal' \
+            --exclude='*.db-shm' \
             --exclude='uploads/' \
             --exclude='backups/' \
             /var/www/wgih-staging/ /var/www/wgih/
