@@ -1,3 +1,4 @@
+
 name: Deploy to wgih.net
 
 on:
@@ -9,22 +10,50 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # --------------------------------------------------
+      # 1. CHECKOUT REPOSITORY
+      # --------------------------------------------------
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # --------------------------------------------------
+      # 2. SET UP SSH
+      # --------------------------------------------------
       - name: Setup SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
         run: |
+          set -e
+
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
-          echo "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/deploy_key
+
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          # Write pinned host keys without indentation (SSH is whitespace-sensitive)
-          printf '%s\n' '43.103.42.85 ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBM1rPFLKP+MXWRVxf37ShfnSeKPtFw+vJWuiBBYxOe5zjgVK0jx5xQk5jawSRoncgQsoApvTDs9V3y2s/VFFmBw=' >> ~/.ssh/known_hosts
-          printf '%s\n' '43.103.42.85 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBGx15E9hXMeljxo3tkPaX2eia3zym5EF5Nb9rV73Lph' >> ~/.ssh/known_hosts
+
+          touch ~/.ssh/known_hosts
+
+          # Pinned production server host keys
+          printf '%s\n' \
+            '43.103.42.85 ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBM1rPFLKP+MXWRVxf37ShfnSeKPtFw+vJWuiBBYxOe5zjgVK0jx5xQk5jawSRoncgQsoApvTDs9V3y2s/VFFmBw=' \
+            >> ~/.ssh/known_hosts
+
+          printf '%s\n' \
+            '43.103.42.85 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBGx15E9hXMeljxo3tkPaX2eia3zym5EF5Nb9rV73Lph' \
+            >> ~/.ssh/known_hosts
+
           chmod 600 ~/.ssh/known_hosts
 
+      # --------------------------------------------------
+      # 3. SYNC FRONTEND TO STAGING
+      # --------------------------------------------------
       - name: Sync frontend files to staging
+        env:
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
         run: |
+          set -e
+
           rsync -avz --delete \
             --exclude='.git' \
             --exclude='.github' \
@@ -33,79 +62,291 @@ jobs:
             --exclude='node_modules' \
             --exclude='vercel.json' \
             --exclude='server' \
-            -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes" \
-            ./ ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:/var/www/wgih-staging/
+            --exclude='uploads/' \
+            --exclude='backups/' \
+            -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            ./ "${DEPLOY_USER}@${DEPLOY_HOST}:/var/www/wgih-staging/"
 
+      # --------------------------------------------------
+      # 4. SYNC BACKEND TO STAGING
+      # --------------------------------------------------
       - name: Sync backend files to staging
+        env:
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
         run: |
-          rsync -avz --delete \
-            --exclude='node_modules' \
-            --exclude='.git' \
-            -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes" \
-            ./server/ ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:/var/www/wgih-staging/server/
+          set -e
 
-      - name: Deploy backend and promote frontend
+          rsync -avz --delete \
+            --exclude='node_modules/' \
+            --exclude='.git/' \
+            --exclude='.env' \
+            --exclude='.env.*' \
+            --exclude='data/' \
+            --exclude='uploads/' \
+            --exclude='backups/' \
+            --exclude='logs/' \
+            --exclude='*.db' \
+            --exclude='*.db-wal' \
+            --exclude='*.db-shm' \
+            --exclude='*.bak' \
+            -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            ./server/ "${DEPLOY_USER}@${DEPLOY_HOST}:/var/www/wgih-staging/server/"
+
+      # --------------------------------------------------
+      # 5. PREPARE AND VALIDATE REMOTE DEPLOYMENT SCRIPT
+      # --------------------------------------------------
+      - name: Prepare and validate deployment script
         run: |
-          ssh -i ~/.ssh/deploy_key \
+          set -e
+
+          cat > /tmp/wgih-remote-deploy.sh <<'REMOTE'
+          set -Eeuo pipefail
+
+          echo "=========================================="
+          echo "WGIH PRODUCTION DEPLOYMENT"
+          echo "=========================================="
+
+          STAMP=$(date +%Y%m%d-%H%M%S)
+          BACKUP_DIR="$HOME/backups"
+
+          mkdir -p "$BACKUP_DIR"
+
+          # ------------------------------------------
+          # CHECK REQUIRED DIRECTORIES
+          # ------------------------------------------
+          echo "Checking deployment directories..."
+
+          test -d /var/www/wgih-staging
+          test -d /var/www/wgih-staging/server
+          test -d /var/www/wgih
+          test -d /opt/wgih-api
+          test -f /opt/wgih-api/data/wgih.db
+          test -f /opt/wgih-api/.env
+
+          echo "Required directories and production files exist."
+
+          # ------------------------------------------
+          # BACK UP CURRENT BACKEND CODE
+          # ------------------------------------------
+          echo "Backing up current backend code..."
+
+          mkdir -p "$BACKUP_DIR/backend-$STAMP"
+
+          rsync -a \
+            --exclude='node_modules/' \
+            --exclude='.git/' \
+            --exclude='.env' \
+            --exclude='data/' \
+            --exclude='uploads/' \
+            --exclude='backups/' \
+            --exclude='logs/' \
+            --exclude='*.db' \
+            --exclude='*.db-wal' \
+            --exclude='*.db-shm' \
+            /opt/wgih-api/ "$BACKUP_DIR/backend-$STAMP/"
+
+          echo "Backend code backup completed."
+
+          # ------------------------------------------
+          # BACK UP CURRENT PUBLIC WEBSITE
+          # ------------------------------------------
+          echo "Backing up current public website..."
+
+          cp -a /var/www/wgih "$BACKUP_DIR/wgih-$STAMP"
+
+          echo "Frontend backup completed."
+
+          # ------------------------------------------
+          # DEPLOY BACKEND CODE
+          # ------------------------------------------
+          echo "Deploying backend code..."
+
+          rsync -av \
+            --delete \
+            --exclude='node_modules/' \
+            --exclude='.git/' \
+            --exclude='.env' \
+            --exclude='.env.*' \
+            --exclude='data/' \
+            --exclude='uploads/' \
+            --exclude='backups/' \
+            --exclude='logs/' \
+            --exclude='*.db' \
+            --exclude='*.db-wal' \
+            --exclude='*.db-shm' \
+            --exclude='*.bak' \
+            /var/www/wgih-staging/server/ /opt/wgih-api/
+
+          echo "Backend source synchronization completed."
+
+          # ------------------------------------------
+          # VERIFY PRODUCTION CONFIGURATION PRESERVED
+          # ------------------------------------------
+          echo "Verifying production configuration..."
+
+          test -f /opt/wgih-api/.env
+          test -f /opt/wgih-api/data/wgih.db
+
+          echo "Production .env and database are preserved."
+
+          # ------------------------------------------
+          # INSTALL PRODUCTION DEPENDENCIES
+          # ------------------------------------------
+          echo "Installing backend dependencies..."
+
+          cd /opt/wgih-api
+
+          npm install --omit=dev
+
+          echo "Backend dependencies installed."
+
+          # ------------------------------------------
+          # DATABASE SAFETY
+          # ------------------------------------------
+          echo "Production database migration is intentionally skipped."
+
+          # Do not automatically run migrations here.
+          # The existing production database must remain untouched.
+          # Apply migrations separately after reviewing and verifying
+          # the exact migration scripts and a valid database backup.
+
+          # ------------------------------------------
+          # PROMOTE FRONTEND
+          # ------------------------------------------
+          echo "Promoting frontend to production..."
+
+          rsync -av \
+            --delete \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='server/' \
+            --exclude='uploads/' \
+            --exclude='backups/' \
+            /var/www/wgih-staging/ /var/www/wgih/
+
+          echo "Frontend promotion completed."
+
+          # ------------------------------------------
+          # RESTART BACKEND
+          # ------------------------------------------
+          echo "Restarting backend service..."
+
+          sudo systemctl restart wgih-api.service
+
+          sleep 3
+
+          if ! sudo systemctl is-active --quiet wgih-api.service; then
+            echo "ERROR: Backend service is not active."
+            sudo systemctl status wgih-api.service --no-pager || true
+            exit 1
+          fi
+
+          echo "Backend service is active."
+
+          # ------------------------------------------
+          # RELOAD NGINX
+          # ------------------------------------------
+          echo "Reloading Nginx..."
+
+          sudo nginx -t
+          sudo systemctl reload nginx
+
+          echo "Nginx reload completed."
+
+          # ------------------------------------------
+          # VERIFY BACKEND HEALTH
+          # ------------------------------------------
+          echo "Checking backend health..."
+
+          HEALTH_OK=0
+
+          for attempt in $(seq 1 10); do
+            if curl --fail --silent --show-error \
+              --max-time 10 \
+              http://127.0.0.1:3001/api/health; then
+
+              echo ""
+              echo "Backend health check passed."
+              HEALTH_OK=1
+              break
+            fi
+
+            echo "Health check attempt $attempt failed. Retrying..."
+            sleep 2
+          done
+
+          if [ "$HEALTH_OK" -ne 1 ]; then
+            echo "ERROR: Backend health check failed."
+            sudo systemctl status wgih-api.service --no-pager || true
+            sudo journalctl -u wgih-api.service -n 40 --no-pager || true
+            exit 1
+          fi
+
+          # ------------------------------------------
+          # VERIFY PUBLIC WEBSITE
+          # ------------------------------------------
+          echo "Checking public website..."
+
+          curl --fail --silent --show-error \
+            --max-time 20 \
+            https://wgih.net/ > /dev/null
+
+          echo "Public website is responding."
+
+          # ------------------------------------------
+          # FINAL DEPLOYMENT REPORT
+          # ------------------------------------------
+          echo "=========================================="
+          echo "WGIH DEPLOYMENT COMPLETED"
+          echo "=========================================="
+
+          echo "Deployment time: $STAMP"
+          echo "Backend service: ACTIVE"
+          echo "Frontend: PROMOTED"
+          echo "Nginx: RELOADED"
+          echo "Backend health: PASSED"
+          echo "Production database: PRESERVED"
+          echo "Production .env: PRESERVED"
+          echo "=========================================="
+
+          REMOTE
+
+          echo "Checking remote deployment script syntax..."
+          bash -n /tmp/wgih-remote-deploy.sh
+
+          echo "Remote deployment script syntax is valid."
+
+      # --------------------------------------------------
+      # 6. EXECUTE PRODUCTION DEPLOYMENT
+      # --------------------------------------------------
+      - name: Deploy backend and promote frontend
+        env:
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          set -e
+
+          echo "Connecting to production server..."
+
+          ssh \
+            -i ~/.ssh/deploy_key \
             -o IdentitiesOnly=yes \
             -o StrictHostKeyChecking=yes \
-            ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }} \
-            "set -e
-            echo '=== Backend Deployment ==='
-            mkdir -p ~/backups
+            "${DEPLOY_USER}@${DEPLOY_HOST}" \
+            'bash -se' \
+            < /tmp/wgih-remote-deploy.sh
 
-            # Sync backend preserving runtime data (fail if rsync fails)
-            echo 'Syncing backend files...'
-            rsync -avz --delete \
-              --exclude='node_modules' \
-              --exclude='.git' \
-              --exclude='.env' \
-              --exclude='.env.example' \
-              --exclude='data/' \
-              --exclude='logs/' \
-              --exclude='*.bak' \
-              -e 'ssh' \
-              /var/www/wgih-staging/server/ /opt/wgih-api/
+          echo "Production deployment script finished successfully."
 
-            # Verify code was synced
-            echo 'Verifying deployment...'
-            git -C /opt/wgih-api log --oneline -1 2>/dev/null || echo 'Git log not available'
-
-            # Copy .env.example to .env if .env doesn't exist (for DB_PATH and other settings)
-            if [ ! -f /opt/wgih-api/.env ]; then
-              echo 'Creating .env from .env.example...'
-              cp /opt/wgih-api/.env.example /opt/wgih-api/.env
-              # Set the correct DB_PATH for production
-              sed -i "s|^DB_PATH=.*|DB_PATH=/opt/wgih-api/data/wgih.db|" /opt/wgih-api/.env
-            fi
-
-            # Ensure proper permissions for deployment user
-            sudo chown -R \$(id -u):\$(id -g) /opt/wgih-api/src /opt/wgih-api/package.json /opt/wgih-api/package-lock.json 2>/dev/null || true
-
-            cd /opt/wgih-api && npm install --production
-
-            # Only run migrations if database exists and has data
-            if [ -f /opt/wgih-api/data/wgih.db ]; then
-              echo 'Database exists, running migration...'
-              export DB_PATH=/opt/wgih-api/data/wgih.db
-              echo "DB_PATH=$DB_PATH"
-              npm run migrate 2>&1 || { echo 'MIGRATION FAILED'; exit 1; }
-            else
-              echo 'Database not found, skipping migration'
-            fi
-
-            echo 'Backend deployed'
-
-            echo '=== Frontend Promotion ==='
-            cp -a /var/www/wgih ~/backups/wgih-\$(date +%Y%m%d-%H%M%S)
-            rsync -a --delete --exclude='.git' --exclude='.github' --exclude='server' /var/www/wgih-staging/ /var/www/wgih/
-
-            echo '=== Service Restart ==='
-            sudo systemctl restart wgih-api
-            sleep 2
-            sudo systemctl reload nginx
-
-            echo 'Deployment complete'
-            echo 'Frontend: '\$(git -C /var/www/wgih log --oneline -1 2>/dev/null || echo ok)
-            sleep 2
-            echo 'Backend health: '\$(curl -s http://127.0.0.1:3001/api/health || echo 'health check pending')"
+      # --------------------------------------------------
+      # 7. FINAL DEPLOYMENT STATUS
+      # --------------------------------------------------
+      - name: Deployment result
+        if: success()
+        run: |
+          echo "=========================================="
+          echo "WGIH DEPLOYMENT SUCCESSFUL"
+          echo "=========================================="
+          echo "Frontend and backend deployment steps completed."
+          echo "Production service and health checks passed."
