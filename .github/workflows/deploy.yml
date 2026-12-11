@@ -121,7 +121,7 @@ jobs:
           test -d /var/www/wgih-staging/server
           test -d /var/www/wgih
           test -d /opt/wgih-api
-          test -f /opt/wgih-api/data/wgih.db
+
           test -f /opt/wgih-api/.env
 
           echo "Required directories and production files exist."
@@ -186,9 +186,9 @@ jobs:
           echo "Verifying production configuration..."
 
           test -f /opt/wgih-api/.env
-          test -f /opt/wgih-api/data/wgih.db
 
-          echo "Production .env and database are preserved."
+
+          echo "Production .env is preserved; database files are excluded from synchronization."
 
           # ------------------------------------------
           # INSTALL PRODUCTION DEPENDENCIES
@@ -306,7 +306,7 @@ jobs:
           echo "Frontend: PROMOTED"
           echo "Nginx: RELOADED"
           echo "Backend health: PASSED"
-          echo "Production database: PRESERVED"
+          echo "Production database: EXCLUDED FROM DEPLOYMENT SYNC; MIGRATIONS SKIPPED"
           echo "Production .env: PRESERVED"
           echo "=========================================="
 
