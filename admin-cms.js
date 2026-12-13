@@ -176,7 +176,7 @@
     draw().catch((e) => { host.innerHTML = `<p class="empty">${esc(e.message)}</p>`; });
   }
 
-  const T = (name, label, kind) => ({ name, label, kind: kind || 'text' });
+  const T = (name, label, kind, options) => ({ name, label, kind: kind || 'text', options: options || [] });
   const TYPES = {
     hero_slides: { title: 'Homepage Slider', one: 'slide', key: 'heading', img: 'image', slider: true, fields: [T('image', 'Banner image'), T('heading', 'Heading'), T('subheading', 'Subtitle'), T('description', 'Description', 'area'), T('primary_label', 'Primary button text'), T('primary_href', 'Primary button link'), T('secondary_label', 'Secondary button text'), T('secondary_href', 'Secondary button link')] },
     articles: { title: 'News', one: 'news item', key: 'title', img: 'image', att: true, feat: true, fields: [T('title', 'Title'), T('headline', 'Headline'), T('cat', 'Category'), T('date', 'Date', 'date'), T('image', 'Photograph'), T('body', 'Description / body', 'area'), T('link', 'Link')] },
@@ -186,12 +186,17 @@
     universities: { title: 'Training', one: 'training', key: 'name', img: 'image', att: true, feat: true, fields: [T('name', 'Title'), T('country', 'Country'), T('level', 'Level'), T('start_date', 'Start date', 'date'), T('end_date', 'End date', 'date'), T('image', 'Banner / photograph'), T('intro', 'Description', 'area'), T('registration_link', 'Registration link'), T('link', 'Link')] },
     galleries: { title: 'Gallery', one: 'gallery item', key: 'title', img: 'image', fields: [T('title', 'Title'), T('image', 'Photograph / video'), T('caption', 'Caption'), T('kind', 'Kind (image or video)')] },
     partners: { title: 'Partners', one: 'partner', key: 'name', img: 'logo', fields: [T('name', 'Partner name'), T('logo', 'Logo'), T('url', 'Website link'), T('category', 'Category'), T('description', 'Description', 'area')] },
+    solutions: { title: 'Geospatial Solutions Catalogue', one: 'solution', key: 'title', img: 'image', fields: [T('title', 'Solution title'), T('group_key', 'Category', 'select', [['satellite-earth-observation','Satellite and Earth Observation'],['gis-geospatial-information','GIS and Geospatial Information'],['gnss-positioning-navigation','GNSS, Positioning and Navigation'],['agriculture-food-security','Agriculture and Food Security'],['climate-environment','Climate, Environment and Natural Resources'],['urban-infrastructure','Urban Development and Infrastructure'],['geoai-analytics','Artificial Intelligence and Geospatial Analytics'],['surveying-mapping-geodesy','Surveying, Mapping and Geodesy'],['space-technology-ground-stations','Satellite Ground Stations and Space Technology'],['water-mining-energy-industry','Water, Mining, Energy and Industry'],['government-social-development','Government and Social Development'],['geospatial-platforms-data-services','Geospatial Platforms and Data Services']]), T('sector', 'Category display name'), T('tagline', 'Short description', 'area'), T('problem', 'Challenge addressed', 'area'), T('image', 'Main image'), T('banner', 'Banner image'), T('icon', 'Font Awesome icon class'), T('workflow', 'Workflow steps (JSON array)', 'json'), T('data', 'Data requirements (JSON array)', 'json'), T('software', 'Software (JSON array)', 'json'), T('hardware', 'Hardware (JSON array)', 'json'), T('outputs', 'Outputs (JSON array)', 'json'), T('benefits', 'Benefits (JSON array)', 'json'), T('scenarios', 'Application scenarios (JSON array)', 'json'), T('gallery', 'Gallery image URLs (JSON array)', 'json'), T('cases', 'Case studies (JSON array)', 'json'), T('stats', 'Key statistics (JSON array)', 'json'), T('implementation', 'Implementation notes', 'area')] },
+    countries: { title: 'Country Offices', one: 'country', key: 'name', img: 'hero', noadd: true, fields: [T('name', 'Country name'), T('iso', 'ISO code (2-letter)'), T('flag', 'Flag emoji'), T('city', 'Capital / city'), T('hero', 'Hero image'), T('intro', 'Introduction', 'area'), T('blurb', 'Short tagline', 'area'), T('phone', 'Office phone'), T('email', 'Office email'), T('rep_name', 'Representative name'), T('rep_title', 'Representative title'), T('rep_photo', 'Representative photo (image path)'), T('rep_bio', 'Representative bio', 'area'), T('rep_email', 'Representative email'), T('rep_phone', 'Representative phone'), T('map_x', 'Map pin X (e.g. 58%)'), T('map_y', 'Map pin Y (e.g. 46%)')] },
+    ventures: { title: 'Ventures & Initiatives', one: 'venture', key: 'title', img: 'image', fields: [T('title', 'Title'), T('description', 'Description', 'area'), T('category', 'Category'), T('status', 'Status'), T('start_date', 'Start date', 'date'), T('end_date', 'End date', 'date'), T('image', 'Banner image'), T('website', 'Website'), T('contact_name', 'Contact name'), T('contact_email', 'Contact email'), T('partners', 'Partners (JSON array)', 'json'), T('regions', 'Regions (JSON array)', 'json'), T('funding_sources', 'Funding sources (JSON array)', 'json')] },
     announcements: { title: 'Announcements', one: 'announcement', key: 'title', att: true, fields: [T('title', 'Title'), T('body', 'Text', 'area'), T('link', 'Link')] },
   };
 
   function fieldHtml(f, v) {
     const lab = `<label>${esc(f.label)}</label>`;
     if (f.kind === 'area') return lab + `<textarea name="${f.name}" rows="3">${esc(v)}</textarea>`;
+    if (f.kind === 'json') return lab + `<textarea name="${f.name}" rows="5" spellcheck="false">${esc(v || '[]')}</textarea><small style="display:block;color:#60756f;margin:-4px 0 8px">Enter valid JSON. For example: [\"Step one\", \"Step two\"]</small>`;
+    if (f.kind === 'select') return lab + `<select name="${f.name}">${f.options.map(([value, label]) => `<option value="${esc(value)}" ${String(v) === value ? 'selected' : ''}>${esc(label)}</option>`).join('')}</select>`;
     if (f.kind === 'date') return lab + `<input type="date" name="${f.name}" value="${esc(String(v).slice(0, 10))}">`;
     return lab + `<input name="${f.name}" value="${esc(v)}">`;
   }
@@ -255,9 +260,9 @@
       $('[data-x]', o).onclick = () => o.close();
       $('[data-f]', o).addEventListener('submit', async (e) => {
         e.preventDefault(); const fd = new FormData(e.target); const body = {};
-        cfg.fields.forEach((f) => { body[f.name] = fd.get(f.name); });
-        if (cfg.feat) body.featured = fd.get('featured') ? 1 : 0;
         try {
+          cfg.fields.forEach((f) => { const value = fd.get(f.name); if (f.kind === 'json') { try { body[f.name] = value.trim() ? JSON.stringify(JSON.parse(value)) : '[]'; } catch (_) { throw new Error('Invalid JSON in ' + f.label + '. Please correct it before saving.'); } } else body[f.name] = value; });
+          if (cfg.feat) body.featured = fd.get('featured') ? 1 : 0;
           const saved = item ? (await api('PUT', `/content/${type}/${encodeURIComponent(item.id)}`, body)).item : (await api('POST', `/content/${type}`, body)).item;
           await api('PATCH', `/content/${type}/${encodeURIComponent(saved.id)}/status`, { published: !!fd.get('published'), displayOrder: Number(fd.get('display_order')) || 0 });
           toast('Saved.'); o.close(); load();

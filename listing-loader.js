@@ -12,6 +12,10 @@ async function renderListingPage() {
 
   try {
     const items = await loadListingItems(pageType);
+    // Only replace static content when the API has actual data to show.
+    // An empty response means the DB is not yet seeded or the server is
+    // unavailable — in both cases the static markup is left untouched.
+    if (!items.length) return;
     const html = renderListing(pageType, items);
     const container = document.getElementById('mount') || document.querySelector('main');
     if (container) container.innerHTML = html;

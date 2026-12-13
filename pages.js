@@ -153,7 +153,15 @@ function renderDetail(page) {
     if (!mount) return;
     const id = new URLSearchParams(location.search).get('id');
     const data = window.WGIH;
-    if (page === 'solution') return renderSolution(mount, find(data.solutions, id) || data.solutions[1]);
+    if (page === 'solution') {
+        mount.innerHTML = '<div class="wrap section"><p>Loading solution…</p></div>';
+        fetch('/api/public/solutions?id=' + encodeURIComponent(id || '')).then(r => { if (!r.ok) throw new Error('Unable to load this solution.'); return r.json(); }).then(payload => {
+            const raw = payload.items && payload.items[0];
+            if (!raw) { mount.innerHTML = '<div class="wrap section"><h1>Solution not found</h1><p>This solution may not be published yet or the link may be incorrect.</p><a class="btn btn-green" href="solutions.html">Browse all solutions</a></div>'; return; }
+            const item = normalizePublicSolution(raw); renderSolution(mount, item);
+        }).catch(() => { mount.innerHTML = '<div class="wrap section"><h1>Solution unavailable</h1><p>Please return to the solutions catalogue and try again.</p><a class="btn btn-green" href="solutions.html">Browse all solutions</a></div>'; });
+        return;
+    }
     if (page === 'company') return renderCompany(mount, find(data.companies, id) || data.companies[0]);
     if (page === 'investor') return renderInvestor(mount, find(data.investors, id) || data.investors[0]);
     if (page === 'program') return renderProgram(mount, find(data.programs, id) || data.programs[0]);
@@ -161,6 +169,12 @@ function renderDetail(page) {
     if (page === 'article') return renderArticle(mount, find(data.articles, id) || data.articles[0]);
     if (page === 'event') return renderEvent(mount, find(data.events, id) || data.events[0]);
     if (page === 'search') return renderSearch(mount);
+}
+
+
+function normalizePublicSolution(row) {
+    const arr = (value) => { if (Array.isArray(value)) return value; if (!value) return []; try { const parsed = JSON.parse(value); return Array.isArray(parsed) ? parsed : []; } catch (_) { return []; } };
+    return { ...row, workflow: arr(row.workflow), data: arr(row.data), software: arr(row.software), hardware: arr(row.hardware), outputs: arr(row.outputs), benefits: arr(row.benefits), scenarios: arr(row.scenarios), gallery: arr(row.gallery), cases: arr(row.cases), stats: arr(row.stats) };
 }
 
 function find(list, id) { return list.find(item => item.id === id); }
@@ -234,6 +248,15 @@ function renderSolution(mount, item) {
         `<li><i class="fas fa-circle-check"></i><span>${esc(b)}</span></li>`
     ).join('');
 
+    const techGroups = [
+        ['Relevant data', item.data],
+        ['Software and platforms', item.software],
+        ['Equipment and infrastructure', item.hardware],
+        ['Typical outputs', item.outputs]
+    ].filter(([, values]) => Array.isArray(values) && values.length);
+    const techHtml = techGroups.length ? `<h2 class="sol-h"><i class="fas fa-layer-group"></i> Technology, data and deliverables</h2><div class="card-grid sol-tech-grid">${techGroups.map(([heading, values]) => `<article class="panel"><h3>${esc(heading)}</h3><ul>${values.map(v => `<li>${esc(v)}</li>`).join('')}</ul></article>`).join('')}</div>` : '';
+    const implementationHtml = item.implementation ? `<article class="panel sol-implementation"><h2 class="sol-h">Implementation approach</h2><p>${esc(item.implementation)}</p></article>` : '';
+
     const scenariosHtml = scenarios.map(s =>
         `<article class="sol-scenario"><div class="sol-scenario-icon"><i class="fas ${esc(s.icon || 'fa-location-crosshairs')}"></i></div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></article>`
     ).join('');
@@ -281,6 +304,8 @@ function renderSolution(mount, item) {
             <h2 class="sol-h"><i class="fas fa-diagram-project"></i> How the solution works</h2>
             <div class="sol-flow">${workflowHtml}</div>
 
+            ${techHtml}
+
             <h2 class="sol-h"><i class="fas fa-lightbulb"></i> Practical application scenarios</h2>
             <div class="sol-scenarios">${scenariosHtml}</div>
 
@@ -292,6 +317,8 @@ function renderSolution(mount, item) {
             </div>
 
             ${casesHtml}
+
+            ${implementationHtml}
 
             <p class="note sol-note"><i class="fas fa-circle-info"></i> We lead with the solution and its value. Detailed equipment, software and procurement configurations are tailored to each country and discussed during consultation.</p>
 

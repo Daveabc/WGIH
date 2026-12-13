@@ -84,7 +84,9 @@ router.get('/:type', (req, res) => {
   if (!type) return res.status(404).json({ error: 'unknown_type' });
   const where = {};
   if (req.query.country) where.country_id = req.query.country;
-  const items = repo.list(type, { where, includeUnpublished: false }).map(sanitize);
+  if (req.query.id) where.id = String(req.query.id);
+  if (req.query.group_key) where.group_key = String(req.query.group_key);
+  const items = repo.list(type, { where, includeUnpublished: false, limit: Math.min(Number(req.query.limit) || 500, 500) }).map(sanitize);
   res.json({ ok: true, items });
 });
 

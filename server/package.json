@@ -2,7 +2,7 @@
   "name": "wgih-api",
   "version": "1.0.0",
   "private": true,
-  "description": "WGIH management API — auth, roles, and content administration backend.",
+  "description": "WGIH management API \u2014 auth, roles, and content administration backend.",
   "main": "src/app.js",
   "type": "commonjs",
   "scripts": {
@@ -14,7 +14,9 @@
     "dev": "node src/app.js",
     "migrate-cms": "node src/db/migrate-cms.js",
     "test": "node test/cms.smoke.js && node test/migration.safety.js",
-    "test:migrations": "node test/migration.safety.js"
+    "test:migrations": "node test/migration.safety.js",
+    "seed:solutions": "node src/db/seed-solutions-catalog.js",
+    "migrate:schema-only": "node src/db/migrate-schema-only.js"
   },
   "engines": {
     "node": ">=18"
