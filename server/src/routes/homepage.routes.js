@@ -19,6 +19,9 @@ const pub = express.Router();
 const admin = express.Router();
 
 const LIVE = "published = 1 AND approval_status = 'approved'";
+
+// Public homepage representative card: office facts only — private contact columns never leave the server.
+const REP_CARD = 'SELECT id, name, iso, flag, city, blurb, hero, rep_name, rep_title, rep_photo FROM countries WHERE published = 1 AND status = \'active\' ORDER BY display_order ASC, name ASC';
 const DEFAULT_GALLERY = { auto: false, sources: ['events', 'programs'], max: 6 };
 const VIDEO_RE = /\.(mp4|webm)(\?|$)/i;
 
@@ -76,8 +79,9 @@ pub.get('/', (req, res) => {
   const partners = rows('SELECT id, name, logo, url FROM partners WHERE published = 1 AND logo IS NOT NULL AND logo != \'\' ORDER BY display_order ASC, id ASC LIMIT 30');
   const slides = rows('SELECT id, image, heading, subheading, description, primary_label, primary_href, secondary_label, secondary_href FROM hero_slides WHERE published = 1 ORDER BY display_order ASC, id ASC');
   const announcements = rows(`SELECT id, title, link FROM announcements WHERE ${LIVE} AND (starts_at IS NULL OR starts_at = '' OR starts_at <= date('now')) AND (ends_at IS NULL OR ends_at = '' OR ends_at >= date('now')) ORDER BY display_order ASC, rowid DESC LIMIT 1`);
+  const reps = rows(REP_CARD);
   res.set('Cache-Control', 'no-cache');
-  res.json({ ok: true, sections, slides, news, announcements, companies, training, events, partners,
+  res.json({ ok: true, sections, slides, news, announcements, companies, training, events, partners, reps,
     gallery: { max: cfg.max, items: galleryItems(cfg) } });
 });
 

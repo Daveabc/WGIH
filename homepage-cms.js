@@ -62,6 +62,24 @@
     if (prev) prev.style.display = multi ? '' : 'none'; if (next) next.style.display = multi ? '' : 'none'; if (ind) ind.style.display = multi ? '' : 'none';
   }
 
+  /* ---------------- country representatives ---------------- */
+  function renderReps(items) {
+    var wrap = $('.reps-section'); if (!wrap) return;
+    if (!items || !items.length) return; // keep static fallback
+    var list = $('.reps-grid', wrap);
+    if (!list) return;
+    list.innerHTML = items.map(function (r) {
+      var photo = safeUrl(r.rep_photo) || '';
+      var href = 'country.html?id=' + encodeURIComponent(r.id);
+      return '<a class="rep-card" href="' + esc(href) + '" style="text-decoration:none;color:inherit">' +
+        (photo ? '<img src="' + esc(photo) + '" alt="' + esc(r.rep_name || r.name) + '" loading="lazy" class="rep-photo">' : '<div class="rep-photo rep-photo-placeholder"><i class="fas fa-user" aria-hidden="true"></i></div>') +
+        '<div class="rep-info"><div class="rep-flag">' + esc(r.flag || '') + '</div>' +
+        '<h4 class="rep-name">' + esc(r.rep_name || '—') + '</h4>' +
+        '<p class="rep-title">' + esc(r.rep_title || ('Country Representative, ' + r.name)) + '</p>' +
+        '<p class="rep-country">' + esc(r.name) + '</p></div></a>';
+    }).join('');
+  }
+
   /* ---------------- news / events / companies / training / gallery / partners ---------------- */
   function renderNews(items) {
     var list = $('.news-sidebar .news-list'); if (!list || !items.length) return;
@@ -128,7 +146,7 @@
   }
 
   /* ---------------- section visibility + order ---------------- */
-  var NODES = { hero: '.hero-section', news: '.news-sidebar', services: '.services-section', network: '.network-card', companies: '.companies-card', programs: '.training-card', events: '.events-section', gallery: '.gallery-section', partners: '.partners-section' };
+  var NODES = { hero: '.hero-section', news: '.news-sidebar', services: '.services-section', network: '.network-card', companies: '.companies-card', programs: '.training-card', reps: '.reps-section', events: '.events-section', gallery: '.gallery-section', partners: '.partners-section' };
   function applySections(sections) {
     if (!sections || !sections.length) return;
     var pos = {}, vis = {}; sections.forEach(function (s, i) { pos[s.key] = i; vis[s.key] = !!s.visible; });
@@ -146,7 +164,7 @@
     if (wrap) { var h = $(NODES.hero), n = $(NODES.news); if (h && n && pos.news < pos.hero) wrap.insertBefore(n, h); else if (h && n) wrap.appendChild(n); }
     var blocks = [
       { el: wrap, keys: ['hero', 'news'] }, { el: $('.services-section'), keys: ['services'] }, { el: feat, keys: ['network', 'companies', 'programs'] },
-      { el: $('.events-section'), keys: ['events'] }, { el: $('.gallery-section'), keys: ['gallery'] }, { el: $('.partners-section'), keys: ['partners'] }
+      { el: $('.reps-section'), keys: ['reps'] }, { el: $('.events-section'), keys: ['events'] }, { el: $('.gallery-section'), keys: ['gallery'] }, { el: $('.partners-section'), keys: ['partners'] }
     ].filter(function (b) { return b.el; });
     blocks.forEach(function (b) { if (!shown(b.keys)) b.el.style.display = 'none'; else if (b.el !== feat && b.keys.length > 1) b.el.style.display = ''; else if (b.el === feat) b.el.style.display = ''; });
     var main = $('.main-content');
@@ -160,8 +178,8 @@
 
   function run(d) {
     var steps = [
-      function () { renderSlider(d.slides || []); }, function () { renderNews(d.news || []); }, function () { renderCompanies(d.companies || []); },
-      function () { renderTraining(d.training || []); }, function () { renderEvents(d.events || []); }, function () { renderGallery(d.gallery); },
+      function () { renderSlider(d.slides || []); }, function () { renderNews(d.news || []); }, function () { renderReps(d.reps || []); },
+      function () { renderCompanies(d.companies || []); }, function () { renderTraining(d.training || []); }, function () { renderEvents(d.events || []); }, function () { renderGallery(d.gallery); },
       function () { renderPartners(d.partners || []); }, function () { renderAnnouncement(d.announcements || []); }, function () { applySections(d.sections); }
     ];
     // one failing section must never blank or break the others

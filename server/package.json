@@ -16,7 +16,8 @@
     "test": "node test/cms.smoke.js && node test/migration.safety.js",
     "test:migrations": "node test/migration.safety.js",
     "seed:solutions": "node src/db/seed-solutions-catalog.js",
-    "migrate:schema-only": "node src/db/migrate-schema-only.js"
+    "migrate:schema-only": "node src/db/migrate-schema-only.js",
+    "migrate:reps": "node src/db/migrate-reps.js"
   },
   "engines": {
     "node": ">=18"
