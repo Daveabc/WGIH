@@ -9,27 +9,55 @@
   var W = window.WGIH; if (!W) return;
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
 
-  // Countries: synchronous same-origin fetch so pages.js/countries-boot.js render DB data on first paint.
+  // Countries: overlay CMS fields onto the existing static directory.
+  // Keep every reviewed frontend country when the public API returns only a partial list.
   try {
     var x = new XMLHttpRequest(); x.open('GET', '/api/public/countries', false); x.send();
     if (x.status === 200) {
       var items = (JSON.parse(x.responseText).items) || [];
       if (items.length && Array.isArray(W.countries)) {
-        var byId = {}; W.countries.forEach(function (c) { byId[c.id] = c; });
-        W.countries = items.map(function (d) {
-          var base = byId[d.id] || { gallery: [] };
+        var apiById = {};
+        items.forEach(function (d) { if (d && d.id) apiById[String(d.id)] = d; });
+
+        function mergeCountry(base, d) {
           var c = Object.assign({}, base, d.details || {});
-          ['name', 'flag', 'iso', 'city', 'intro', 'blurb', 'phone', 'email', 'hero'].forEach(function (k) { if (d[k]) c[k] = d[k]; });
-          c.id = d.id; c.x = d.map_x || base.x; c.y = d.map_y || base.y;
+          ['name', 'flag', 'iso', 'city', 'intro', 'blurb', 'phone', 'email', 'hero'].forEach(function (k) {
+            if (d[k]) c[k] = d[k];
+          });
+          c.id = d.id;
+          c.x = d.map_x || base.x;
+          c.y = d.map_y || base.y;
           var rep = Object.assign({}, base.rep || {});
-          if (d.rep_name) rep.name = d.rep_name; if (d.rep_title) rep.title = d.rep_title; if (d.rep_photo) rep.photo = d.rep_photo;
-          if (d.rep_bio) rep.bio = d.rep_bio; if (d.rep_email) rep.email = d.rep_email; if (d.rep_phone) rep.phone = d.rep_phone;
+          if (d.rep_name) rep.name = d.rep_name;
+          if (d.rep_title) rep.title = d.rep_title;
+          if (d.rep_photo) rep.photo = d.rep_photo;
+          if (d.rep_bio) rep.bio = d.rep_bio;
+          if (d.rep_email) rep.email = d.rep_email;
+          if (d.rep_phone) rep.phone = d.rep_phone;
           if (rep.name) c.rep = rep;
           return c;
+        }
+
+        var staticCountries = W.countries.slice();
+        var staticIds = {};
+        var merged = staticCountries.map(function (base) {
+          staticIds[String(base.id)] = true;
+          var d = apiById[String(base.id)];
+          return d ? mergeCountry(base, d) : base;
         });
+
+        // Keep support for future CMS-managed offices that are not yet in content.js.
+        items.forEach(function (d) {
+          if (d && d.id && !staticIds[String(d.id)]) {
+            staticIds[String(d.id)] = true;
+            merged.push(mergeCountry({ gallery: [] }, d));
+          }
+        });
+
+        W.countries = merged;
       }
     }
-  } catch (e) { /* keep static data */ }
+  } catch (e) { /* keep all static countries */ }
 
   // Document attachments on detail pages.
   var MAP = { 'event.html': 'events', 'program.html': 'programs', 'article.html': 'articles', 'company.html': 'companies' };
