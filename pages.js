@@ -155,11 +155,20 @@ function renderDetail(page) {
     const data = window.WGIH;
     if (page === 'solution') {
         mount.innerHTML = '<div class="wrap section"><p>Loading solution…</p></div>';
+        // Resolve the existing frontend content as a safe fallback if the public
+        // catalogue API is unavailable or does not contain the requested item.
+        const fallback = (window.WGIH && Array.isArray(window.WGIH.solutions))
+            ? window.WGIH.solutions.find(item => String(item.id) === String(id || ''))
+            : null;
         fetch('/api/public/solutions?id=' + encodeURIComponent(id || '')).then(r => { if (!r.ok) throw new Error('Unable to load this solution.'); return r.json(); }).then(payload => {
             const raw = payload.items && payload.items[0];
-            if (!raw) { mount.innerHTML = '<div class="wrap section"><h1>Solution not found</h1><p>This solution may not be published yet or the link may be incorrect.</p><a class="btn btn-green" href="solutions.html">Browse all solutions</a></div>'; return; }
-            const item = normalizePublicSolution(raw); renderSolution(mount, item);
-        }).catch(() => { mount.innerHTML = '<div class="wrap section"><h1>Solution unavailable</h1><p>Please return to the solutions catalogue and try again.</p><a class="btn btn-green" href="solutions.html">Browse all solutions</a></div>'; });
+            if (raw) { renderSolution(mount, normalizePublicSolution(raw)); return; }
+            if (fallback) { renderSolution(mount, fallback); return; }
+            mount.innerHTML = '<div class="wrap section"><h1>Solution not found</h1><p>This solution may not be published yet or the link may be incorrect.</p><a class="btn btn-green" href="solutions.html">Browse all solutions</a></div>';
+        }).catch(() => {
+            if (fallback) { renderSolution(mount, fallback); return; }
+            mount.innerHTML = '<div class="wrap section"><h1>Solution unavailable</h1><p>Please return to the solutions catalogue and try again.</p><a class="btn btn-green" href="solutions.html">Browse all solutions</a></div>';
+        });
         return;
     }
     if (page === 'company') return renderCompany(mount, find(data.companies, id) || data.companies[0]);
