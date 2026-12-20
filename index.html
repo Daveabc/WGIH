@@ -611,7 +611,45 @@
     <script src="auth.js?v=3"></script>
     <script src="site-dynamic.js?v=3"></script>
     <script src="content-loader.js"></script>
-    <script src="homepage-cms.js?v=2"></script>
+    <script src="homepage-cms.js?v=3"></script>
+    <script>
+    // Keep the six reviewed public representatives visible even when the live CMS
+    // payload contains only a partial country list. This preserves static fallback
+    // markup and does not change CMS records or call any write API.
+    (function () {
+        var grid = document.querySelector('.reps-section .reps-grid');
+        if (!grid) return;
+        var required = ['ethiopia', 'ghana', 'kenya', 'rwanda', 'nigeria', 'south-africa'];
+        var initial = Array.prototype.slice.call(grid.querySelectorAll(':scope > .rep-card'));
+        if (initial.length !== required.length) return;
+        var fallback = initial.map(function (card) { return card.cloneNode(true); });
+        var restoring = false;
+
+        function hasAllRepresentatives() {
+            var ids = Array.prototype.map.call(
+                grid.querySelectorAll(':scope > .rep-card'),
+                function (card) {
+                    var href = card.getAttribute('href') || '';
+                    var match = href.match(/[?&]id=([^&#]+)/);
+                    return match ? decodeURIComponent(match[1]) : '';
+                }
+            );
+            return required.every(function (id) { return ids.indexOf(id) !== -1; });
+        }
+
+        function restoreIfIncomplete() {
+            if (restoring || hasAllRepresentatives()) return;
+            restoring = true;
+            while (grid.firstChild) grid.removeChild(grid.firstChild);
+            fallback.forEach(function (card) { grid.appendChild(card.cloneNode(true)); });
+            restoring = false;
+        }
+
+        var observer = new MutationObserver(restoreIfIncomplete);
+        observer.observe(grid, { childList: true });
+        restoreIfIncomplete();
+    })();
+    </script>
     <script src="analytics.js"></script>
 </body>
 </html>
