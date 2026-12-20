@@ -1826,3 +1826,68 @@ body {
     .nav-menu.open { display: flex; }
     .nav-item { border-bottom: none; padding: 10px 12px; }
 }
+
+
+/* ===== Homepage: Space and Geospatial Solutions ===== */
+.solutions-home-section {
+    padding: 38px 30px 42px;
+    background: #f5f9f7;
+}
+.solutions-home-intro {
+    margin: 7px 0 0;
+    color: var(--text-light);
+    font-size: 14px;
+}
+.solutions-home-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 22px;
+}
+.solutions-home-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid #e0ebe6;
+    border-radius: 14px;
+    background: #fff;
+    color: var(--text-dark);
+    text-decoration: none;
+    box-shadow: 0 5px 18px rgba(16, 60, 50, 0.05);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.solutions-home-card:hover {
+    transform: translateY(-3px);
+    border-color: #b9d8cb;
+    box-shadow: 0 9px 24px rgba(16, 60, 50, 0.10);
+}
+.solutions-home-icon {
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #e8f2ee;
+    color: #0b6b5a;
+    font-size: 20px;
+}
+.solutions-home-card > span:nth-child(2) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+.solutions-home-card strong { font-size: 14px; line-height: 1.35; }
+.solutions-home-card small { color: var(--text-light); font-size: 12px; line-height: 1.45; }
+.solutions-home-arrow { color: #0b6b5a; font-size: 13px; }
+@media (max-width: 980px) {
+    .solutions-home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+    .solutions-home-section { padding: 28px 15px 32px; }
+    .solutions-home-grid { grid-template-columns: 1fr; gap: 12px; }
+}
