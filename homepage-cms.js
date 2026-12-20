@@ -65,7 +65,14 @@
   /* ---------------- country representatives ---------------- */
   function renderReps(items) {
     var wrap = $('.reps-section'); if (!wrap) return;
-    if (!items || !items.length) return; // keep static fallback
+    if (!items || !items.length) return; // keep the six-card static fallback
+    // Never replace the complete static presentation with a partial CMS response.
+    // The homepage's required public representatives are these six country IDs.
+    var required = ['ethiopia', 'ghana', 'kenya', 'rwanda', 'nigeria', 'south-africa'];
+    var byId = {};
+    items.forEach(function (r) { if (r && r.id) byId[String(r.id)] = r; });
+    if (!required.every(function (id) { return byId[id] && safeUrl(byId[id].rep_photo); })) return;
+    items = required.map(function (id) { return byId[id]; });
     var list = $('.reps-grid', wrap);
     if (!list) return;
     list.innerHTML = items.map(function (r) {
@@ -150,9 +157,15 @@
   function applySections(sections) {
     if (!sections || !sections.length) return;
     var pos = {}, vis = {}; sections.forEach(function (s, i) { pos[s.key] = i; vis[s.key] = !!s.visible; });
-    Object.keys(NODES).forEach(function (k) { var el = $(NODES[k]); if (el && k in vis) el.style.display = vis[k] ? '' : 'none'; });
+    Object.keys(NODES).forEach(function (k) {
+      var el = $(NODES[k]);
+      // Representatives are a protected frontend fallback until the CMS payload
+      // contains the complete six-country set; stale section settings cannot hide them.
+      if (k === 'reps') { if (el) el.style.display = ''; return; }
+      if (el && k in vis) el.style.display = vis[k] ? '' : 'none';
+    });
     var order = function (keys) { var p = keys.filter(function (k) { return k in pos; }).map(function (k) { return pos[k]; }); return p.length ? Math.min.apply(null, p) : 1e6; };
-    var shown = function (keys) { return keys.some(function (k) { return !(k in vis) || vis[k]; }); };
+    var shown = function (keys) { return keys.indexOf('reps') !== -1 || keys.some(function (k) { return !(k in vis) || vis[k]; }); };
     // featured cards reorder inside their grid; the grid shrinks to the number of visible cards
     var feat = $('.featured-sections');
     if (feat) {
