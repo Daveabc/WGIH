@@ -24,12 +24,13 @@ async function init() {
 // --- Overview Dashboard ---
 async function renderOverview() {
   try {
-    const stats = await apiCall('GET', '/dashboard/stats');
+    const response = await apiCall('GET', '/dashboard/stats');
+    const stats = response.stats || response;
     const html = `
-      <div class="stat-box"><h3>${stats.totalUsers || 0}</h3><p>Users</p></div>
-      <div class="stat-box"><h3>${stats.totalCompanies || 0}</h3><p>Companies</p></div>
-      <div class="stat-box"><h3>${stats.totalEvents || 0}</h3><p>Events</p></div>
-      <div class="stat-box"><h3>${stats.pendingApprovals || stats.pending || 0}</h3><p>Pending</p></div>
+      <div class="stat-box"><h3>${stats.users || 0}</h3><p>Users</p></div>
+      <div class="stat-box"><h3>${stats.companies || 0}</h3><p>Companies</p></div>
+      <div class="stat-box"><h3>${stats.events || 0}</h3><p>Events</p></div>
+      <div class="stat-box"><h3>${stats.pending || 0}</h3><p>Pending</p></div>
       <div class="stat-box"><h3>${stats.newPartnerInquiries || 0}</h3><p>New Partner Enquiries</p></div>
     `;
     const container = document.querySelector('[data-stats]');
