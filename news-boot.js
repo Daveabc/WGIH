@@ -2,7 +2,7 @@
     if (!window.WGIH) return;
     const list = document.getElementById('article-list');
     if (list) {
-        list.innerHTML = WGIH.articles.map(item => '<a class="news-row" data-kind="' + item.cat + '" href="article.html?id=' + item.id + '"><img src="' + item.image + '" alt=""><div><small>' + item.date + ' · ' + item.cat + '</small><strong>' + item.title + '</strong></div></a>').join('');
+        list.innerHTML = WGIH.articles.map(item => '<a class="news-row" data-kind="' + item.cat + '" href="article.html?id=' + item.id + '"><img src="' + item.image + '" alt="' + item.title + '"><div><small>' + (item.date ? item.date + ' · ' : '') + item.cat + '</small><strong>' + item.title + '</strong></div></a>').join('');
     }
     const events = document.getElementById('event-list');
     if (events) {
