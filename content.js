@@ -27,8 +27,8 @@ const WGIH = {
     handshake: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1400&q=80",
     tower: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1200&q=80",
     map: "images/world-map.svg",
-    news1: "images/news-1.jpg",
-    news2: "images/news-2.jpg",
+    news1: "images/news/kazakhstan-joint-education-mou.webp",
+    news2: "images/news/star-vision-welcomes-wgih.webp",
     news3: "images/news-3.jpg",
     e1: "images/event-1.jpg",
     e2: "images/event-2.jpg",
@@ -728,16 +728,46 @@ WGIH.countries = [
 ];
 
 WGIH.articles = [
-  { id: "beijing-conference", title: "International Geospatial Conference Opens in Beijing", date: "Nov 12, 2025", cat: "International Cooperation", image: WGIH.img.news1,
-    body: ["This sample story marks the opening of an international geospatial gathering in Beijing.", "Delegates in the illustration compare earth-observation uses in agriculture, cities and disaster response.", "Replace this text with the confirmed communiqué when the newsroom is live."] },
-  { id: "ground-station", title: "New Satellite Ground Station Commissioned", date: "Nov 10, 2025", cat: "Space and Satellite News", image: WGIH.img.news2,
-    body: ["A sample report on a ground station used to receive earth-observation data.", "The prototype does not claim a specific new station has been commissioned by WGIH.", "The layout is ready for a confirmed technical brief, photos and quotes."] },
-  { id: "addis-demo", title: "ETRSS-1 Ground Station Test in Addis Ababa", date: "Nov 08, 2025", cat: "Country Office Activities", image: WGIH.img.news3,
-    body: ["Sample country-office note about a ground-station demonstration in Addis Ababa.", "Figures, partners and results should be added only when officially confirmed.", "The Ethiopia office page links here as a local update."] },
-  { id: "industry-window", title: "Manufacturers Outline Sample Export Interests", date: "Oct 28, 2025", cat: "Business and Industry News", image: WGIH.img.factory,
-    body: ["A sample business brief on how factory profiles appear beside dealership opportunities.", "No company named in the prototype should be read as a signed WGIH partner.", "Editors can later swap in confirmed releases."] },
-  { id: "announcement-prototype", title: "WGIH Website Prototype Opens for Review", date: "Oct 02, 2025", cat: "WGIH Announcements", image: WGIH.img.earth,
-    body: ["This announcement is part of the visual prototype.", "Navigation, galleries and detail pages are front-end only.", "Payments, login and applications are not connected."] }
+  {
+    id: "kazakhstan-joint-education-mou",
+    title: "WGIH Signs Joint-Education MoU with Kazakhstan’s Higher College of Geodesy, Cartography and Construction",
+    date: "",
+    cat: "International Cooperation",
+    image: WGIH.img.news1,
+    body: [
+      "The World Geospatial Information Home (WGIH) and Kazakhstan’s Higher College of Geodesy, Cartography and Construction have marked a step toward closer educational cooperation with the signing of a memorandum of understanding (MoU). The signing is documented in the accompanying photograph, which shows representatives with the flags of Kazakhstan and China at the table.",
+      "The college’s specialist focus on geodesy, cartography and construction aligns closely with WGIH’s work as an international platform for connecting geospatial institutions, country representatives, technology providers and industry. WGIH aims to help translate institutional relationships into practical opportunities for education, professional exchange and the wider use of geospatial technologies.",
+      "The MoU provides a basis for the two institutions to develop their cooperation. Potential areas for follow-up may include technical and professional training, academic exchange, applied learning and opportunities for students and practitioners to engage with current surveying, mapping and spatial-data technologies.",
+      "Geodesy, cartographic production, GNSS, remote sensing, and the use of drone and satellite imagery are relevant fields for further technical exchange. The specific activities, responsibilities and timelines will be shaped by the institutions through their subsequent coordination.",
+      "For WGIH, this engagement reflects its broader objective of linking education with country-level needs and the capabilities of the geospatial industry. For the college, it opens a channel for international institutional exchange and closer engagement with a wider geospatial network."
+    ]
+  },
+  {
+    id: "star-vision-welcomes-wgih",
+    title: "STAR.VISION Welcomes WGIH Delegation to Explore Future Collaboration",
+    date: "Nov 19, 2026",
+    cat: "Business and Industry News",
+    image: WGIH.img.news2,
+    body: [
+      "STAR.VISION warmly welcomed a delegation from the World Geospatial Information Home (WGIH) for a meeting focused on exploring opportunities for future collaboration between the two organisations. The welcome message at the venue recognised the visiting WGIH delegation and set the tone for an exchange centred on shared interests and possible areas of cooperation.",
+      "WGIH staff and country representatives took part in the visit. During the discussions, STAR.VISION introduced its technology capabilities and areas of work, while the WGIH delegation explained the platform’s international role and the opportunities emerging across its country network. The country representatives also shared perspectives on priorities and potential opportunities in their respective markets.",
+      "The exchange brought together complementary strengths. WGIH works to connect country-level requirements, institutions, training opportunities and geospatial businesses. STAR.VISION’s portfolio includes satellite imagery and remote-sensing applications, AI-enabled Digital Earth solutions, emergency and disaster-response technologies, and its Space App Store ecosystem.",
+      "The participants discussed how these capabilities could relate to needs identified through WGIH’s network, including access to Earth-observation information, geospatial application development, disaster-related services, technology exchange and capacity development. The country representatives’ contributions helped place the discussion in the context of practical opportunities across different markets.",
+      "The visit provided a constructive opportunity for both sides to become better acquainted with each other’s capabilities and to discuss possible next steps. Further coordination will determine which cooperation areas can be developed into concrete activities; the meeting itself was an exploratory discussion rather than an announcement of a signed project or agreement."
+    ]
+  },
+  {
+    id: "addis-demo", title: "ETRSS-1 Ground Station Test in Addis Ababa", date: "Nov 08, 2025", cat: "Country Office Activities", image: WGIH.img.news3,
+    body: ["Sample country-office note about a ground-station demonstration in Addis Ababa.", "Figures, partners and results should be added only when officially confirmed.", "The Ethiopia office page links here as a local update."]
+  },
+  {
+    id: "industry-window", title: "Manufacturers Outline Sample Export Interests", date: "Oct 28, 2025", cat: "Business and Industry News", image: WGIH.img.factory,
+    body: ["A sample business brief on how factory profiles appear beside dealership opportunities.", "No company named in the prototype should be read as a signed WGIH partner.", "Editors can later swap in confirmed releases."]
+  },
+  {
+    id: "announcement-prototype", title: "WGIH Website Prototype Opens for Review", date: "Oct 02, 2025", cat: "WGIH Announcements", image: WGIH.img.earth,
+    body: ["This announcement is part of the visual prototype.", "Navigation, galleries and detail pages are front-end only.", "Payments, login and applications are not connected."]
+  }
 ];
 
 WGIH.events = [

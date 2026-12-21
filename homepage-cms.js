@@ -33,7 +33,7 @@
 
   /* ---------------- slider ---------------- */
   function renderSlider(slides) {
-    var slider = $('.hero-slider'); if (!slider || !slides.length) return;
+    var slider = $('.hero-slider'); if (!slider || slider.getAttribute('data-preserve-curated') === 'true' || !slides.length) return;
     slider.innerHTML = slides.map(function (s, i) {
       var poster = /poster/i.test(s.image || '');
       var img = safeUrl(s.image); if (!img) return '';
@@ -89,7 +89,7 @@
 
   /* ---------------- news / events / companies / training / gallery / partners ---------------- */
   function renderNews(items) {
-    var list = $('.news-sidebar .news-list'); if (!list || !items.length) return;
+    var list = $('.news-sidebar .news-list'); if (!list || list.getAttribute('data-preserve-curated') === 'true' || !items.length) return;
     list.innerHTML = items.map(function (a) {
       var href = safeUrl(a.link) || 'article.html?id=' + encodeURIComponent(a.id);
       var img = safeUrl(a.image) || 'images/news-1.jpg';
@@ -102,7 +102,7 @@
   }
 
   function renderEvents(items) {
-    var grid = $('.events-grid'); if (!grid || !items.length) return;
+    var grid = $('.events-grid'); if (!grid || grid.getAttribute('data-preserve-curated') === 'true' || !items.length) return;
     grid.innerHTML = items.map(function (e) {
       var href = safeUrl(e.link) || 'event.html?id=' + encodeURIComponent(e.id);
       return '<a class="event-card" href="' + esc(href) + '" style="text-decoration:none;color:inherit;display:block;">' + (safeUrl(e.image) ? '<img src="' + esc(safeUrl(e.image)) + '" alt="' + esc(e.title) + '" loading="lazy">' : '') +
@@ -128,7 +128,7 @@
   }
 
   function renderGallery(g) {
-    var grid = $('.gallery-grid'); if (!grid || !g || !g.items || !g.items.length) return;
+    var grid = $('.gallery-grid'); if (!grid || grid.getAttribute('data-preserve-curated') === 'true' || !g || !g.items || !g.items.length) return;
     grid.innerHTML = g.items.slice(0, g.max || 6).map(function (it) {
       var u = safeUrl(it.image); if (!u) return '';
       if (it.kind === 'video') return '<a class="gallery-item video" href="' + esc(u) + '" target="_blank" rel="noopener"><video src="' + esc(u) + '#t=0.5" preload="metadata" muted playsinline style="width:100%;height:100%;object-fit:cover"></video><i class="fas fa-play"></i></a>';

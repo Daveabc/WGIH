@@ -624,7 +624,7 @@ function renderArticle(mount, item) {
             <div class="wrap">
                 <p class="crumb"><a href="news.html">News & Events</a> / ${esc(item.cat)}</p>
                 <h1>${esc(item.title)}</h1>
-                <p class="lede">${esc(item.date)}</p>
+                ${item.date ? `<p class="lede">${esc(item.date)}</p>` : ""}
             </div>
         </section>
         <div class="wrap" style="padding:22px 0 48px;max-width:860px;">
