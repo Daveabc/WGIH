@@ -193,7 +193,7 @@
     var steps = [
       function () { renderSlider(d.slides || []); }, function () { renderNews(d.news || []); }, function () { renderReps(d.reps || []); },
       function () { renderCompanies(d.companies || []); }, function () { renderTraining(d.training || []); }, function () { renderEvents(d.events || []); }, function () { renderGallery(d.gallery); },
-      function () { renderPartners(d.partners || []); }, function () { renderAnnouncement(d.announcements || []); }, function () { applySections(d.sections); }
+      function () { renderPartners(d.partners || []); }
     ];
     // one failing section must never blank or break the others
     steps.forEach(function (fn) { try { fn(); } catch (e) { if (window.console) console.warn('[homepage-cms]', e); } });
