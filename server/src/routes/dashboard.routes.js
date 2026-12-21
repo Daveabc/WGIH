@@ -33,6 +33,7 @@ router.get('/stats', requireAuth, (req, res) => {
     }
     stats.companies = db.prepare('SELECT COUNT(*) n FROM companies').get().n;
     stats.events = db.prepare('SELECT COUNT(*) n FROM events').get().n;
+    stats.newPartnerInquiries = db.prepare("SELECT COUNT(*) n FROM applications WHERE kind='partner_inquiry' AND handled=0").get().n;
     stats.news = db.prepare('SELECT COUNT(*) n FROM articles').get().n;
   } else if (user.role === 'country_rep') {
     const cid = user.countryId;
