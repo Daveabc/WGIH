@@ -181,7 +181,7 @@
 .sv-service-models>div { display:grid; gap:7px; padding:19px 21px; background:#fff; border:1px solid #dce8f4; border-radius:8px; }
 .sv-service-models b { color:#0b3655; font-size:15px; }
 .sv-service-models span { color:#647784; font-size:12px; line-height:1.6; }
-.sv-digital-grid .sv-solution-photo-card img { height:230px; }
+.sv-digital-grid .sv-solution-photo-card img { height:auto; aspect-ratio:16 / 9; object-fit:contain; background:#071522; }
 .sv-emergency-feature-image { display:block; width:100%; height:145px; object-fit:cover; border-radius:5px; margin-bottom:12px; background:#061522; }
 .sv-emergency-gallery { grid-template-columns:repeat(3,minmax(0,1fr)); }
 .sv-emergency-screen img { aspect-ratio:16/9; object-fit:contain; }
