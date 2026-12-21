@@ -619,17 +619,46 @@ function renderCountry(mount, item) {
 
 function renderArticle(mount, item) {
     document.title = item.title + ' | WGIH News';
+    const sections = Array.isArray(item.sections) && item.sections.length
+        ? item.sections.map(section => `
+            <section class="news-article-section">
+                <h2>${esc(section.heading || '')}</h2>
+                ${(section.paragraphs || []).map(paragraph => `<p>${esc(paragraph)}</p>`).join('')}
+            </section>
+        `).join('')
+        : (item.body || []).map(paragraph => `<p>${esc(paragraph)}</p>`).join('');
+
     mount.innerHTML = `
-        <section class="page-hero detail-hero" style="background-image:url('${item.image}')">
-            <div class="wrap">
-                <p class="crumb"><a href="news.html">News & Events</a> / ${esc(item.cat)}</p>
-                <h1>${esc(item.title)}</h1>
-                ${item.date ? `<p class="lede">${esc(item.date)}</p>` : ""}
+        <article class="news-article" data-article-id="${esc(item.id)}">
+            <header class="news-article-hero">
+                <img class="news-article-cover" src="${esc(item.image || '')}" alt="${esc(item.imageAlt || item.title)}"
+                     style="object-position:${esc(item.imagePosition || '50% 45%')};">
+                <div class="news-article-cover-shade"></div>
+                <div class="news-article-hero-content">
+                    <a class="news-article-breadcrumb" href="news.html"><i class="fas fa-arrow-left"></i> News &amp; Events</a>
+                    <span class="news-article-category">${esc(item.cat || 'WGIH News')}</span>
+                    <h1>${esc(item.title)}</h1>
+                    ${item.date ? `<p class="news-article-date"><i class="far fa-calendar"></i> ${esc(item.date)}</p>` : ''}
+                </div>
+            </header>
+
+            <div class="news-article-layout">
+                <div class="news-article-main">
+                    ${item.lead ? `<p class="news-article-lead">${esc(item.lead)}</p>` : ''}
+                    ${sections}
+                    ${item.imageCaption ? `<p class="news-article-caption"><i class="far fa-image"></i> ${esc(item.imageCaption)}</p>` : ''}
+                    <div class="news-article-end">
+                        <a class="news-article-back" href="news.html"><i class="fas fa-arrow-left"></i> Back to News &amp; Events</a>
+                    </div>
+                </div>
+                <aside class="news-article-aside">
+                    <span class="news-article-aside-kicker">WGIH NEWSROOM</span>
+                    <h2>Connecting institutions, expertise and opportunities.</h2>
+                    <p>Follow WGIH’s institutional engagements, international cooperation and developments across the geospatial community.</p>
+                    <a href="news.html">Browse more news <i class="fas fa-arrow-right"></i></a>
+                </aside>
             </div>
-        </section>
-        <div class="wrap" style="padding:22px 0 48px;max-width:860px;">
-            <article class="panel">${item.body.map(p => `<p style="margin-bottom:12px;">${esc(p)}</p>`).join('')}<p><a class="btn btn-green" href="news.html">Back to newsroom</a></p></article>
-        </div>`;
+        </article>`;
 }
 
 function renderEvent(mount, item) {
