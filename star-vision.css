@@ -279,3 +279,158 @@
  .sv-tab-panel { animation:none; }
  .sv-tab,.sv-back-top { transition:none; }
 }
+
+
+
+/* WGIH-coordinated supplier enquiry panel */
+.sv-wgih-contact-panel {
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  align-items: start;
+  gap: 38px;
+}
+.sv-wgih-contact-copy { min-width: 0; }
+.sv-wgih-contact-copy > p { max-width: 560px; }
+.sv-coordination-steps {
+  display: grid;
+  gap: 13px;
+  margin: 25px 0 22px;
+}
+.sv-coordination-steps > div {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  align-items: start;
+  gap: 12px;
+}
+.sv-coordination-steps > div > b {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border: 1px solid rgba(217,188,121,.55);
+  border-radius: 50%;
+  color: #e3c988;
+  font-size: 10px;
+  letter-spacing: .06em;
+}
+.sv-coordination-steps span { display: grid; gap: 4px; }
+.sv-coordination-steps strong { color: #fff; font-size: 13px; }
+.sv-coordination-steps small { color: #b8c8cf; font-size: 11px; line-height: 1.6; }
+.sv-coordination-note {
+  padding: 13px 14px;
+  border: 1px solid rgba(217,188,121,.22);
+  border-radius: 8px;
+  background: rgba(255,255,255,.045);
+  color: #b8c8cf !important;
+  font-size: 11px !important;
+  line-height: 1.65 !important;
+}
+.sv-coordination-note i { margin-right: 6px; color: #e1c27d; }
+.sv-wgih-form-wrap {
+  min-width: 0;
+  padding: 25px 25px 22px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 10px;
+  background: #fff;
+  color: #163b49;
+}
+.sv-wgih-form-kicker {
+  color: #147866;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .15em;
+}
+.sv-wgih-form-wrap h3 {
+  margin: 7px 0 18px;
+  color: #113746;
+  font-size: 23px;
+  letter-spacing: -.02em;
+}
+.sv-wgih-form-wrap form { display: grid; gap: 13px; }
+.sv-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.sv-wgih-form-wrap label {
+  display: grid;
+  gap: 6px;
+  color: #375460;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .025em;
+}
+.sv-wgih-form-wrap input,
+.sv-wgih-form-wrap select,
+.sv-wgih-form-wrap textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #dbe5e8;
+  border-radius: 6px;
+  padding: 11px 12px;
+  outline: none;
+  color: #163b49;
+  background: #f9fbfc;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.sv-wgih-form-wrap input:focus,
+.sv-wgih-form-wrap select:focus,
+.sv-wgih-form-wrap textarea:focus {
+  border-color: #2a927f;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(42,146,127,.12);
+}
+.sv-wgih-form-wrap textarea { resize: vertical; line-height: 1.6; }
+.sv-project-brief { display: grid; }
+.sv-form-honeypot {
+  position: absolute !important;
+  left: -10000px !important;
+  top: auto !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+}
+.sv-submit-inquiry {
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.sv-submit-inquiry:disabled { opacity: .65; cursor: wait; }
+.sv-inquiry-result {
+  margin: 0;
+  padding: 12px 13px;
+  border-radius: 7px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.sv-inquiry-result.is-success {
+  display: block;
+  color: #165d48;
+  border: 1px solid #c7e5d8;
+  background: #eef8f2;
+}
+.sv-inquiry-result.is-error {
+  display: block;
+  color: #8a302c;
+  border: 1px solid #f0ceca;
+  background: #fff3f1;
+}
+.sv-form-privacy {
+  margin: 0;
+  color: #7b8d94;
+  font-size: 9px;
+  line-height: 1.55;
+}
+.sv-wgih-disclaimer { line-height: 1.6; }
+@media(max-width:1000px) {
+  .sv-wgih-contact-panel { grid-template-columns: 1fr; gap: 25px; }
+}
+@media(max-width:620px) {
+  .sv-wgih-form-wrap { padding: 21px 17px; }
+  .sv-form-grid { grid-template-columns: 1fr; gap: 11px; }
+}
