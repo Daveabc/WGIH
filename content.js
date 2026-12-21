@@ -730,43 +730,78 @@ WGIH.countries = [
 WGIH.articles = [
   {
     id: "kazakhstan-joint-education-mou",
-    title: "WGIH Signs Joint-Education MoU with Kazakhstan’s Higher College of Geodesy, Cartography and Construction",
+    title: "WGIH and Kazakhstan’s Higher College of Geodesy, Cartography and Construction Sign Joint-Education MoU",
     date: "",
-    cat: "International Cooperation",
+    cat: "Institutional Cooperation",
     image: WGIH.img.news1,
-    body: [
-      "The World Geospatial Information Home (WGIH) and Kazakhstan’s Higher College of Geodesy, Cartography and Construction have marked a step toward closer educational cooperation with the signing of a memorandum of understanding (MoU). The signing is documented in the accompanying photograph, which shows representatives with the flags of Kazakhstan and China at the table.",
-      "The college’s specialist focus on geodesy, cartography and construction aligns closely with WGIH’s work as an international platform for connecting geospatial institutions, country representatives, technology providers and industry. WGIH aims to help translate institutional relationships into practical opportunities for education, professional exchange and the wider use of geospatial technologies.",
-      "The MoU provides a basis for the two institutions to develop their cooperation. Potential areas for follow-up may include technical and professional training, academic exchange, applied learning and opportunities for students and practitioners to engage with current surveying, mapping and spatial-data technologies.",
-      "Geodesy, cartographic production, GNSS, remote sensing, and the use of drone and satellite imagery are relevant fields for further technical exchange. The specific activities, responsibilities and timelines will be shaped by the institutions through their subsequent coordination.",
-      "For WGIH, this engagement reflects its broader objective of linking education with country-level needs and the capabilities of the geospatial industry. For the college, it opens a channel for international institutional exchange and closer engagement with a wider geospatial network."
+    imageAlt: "Representatives signing a joint-education memorandum at a table with Kazakhstan and China flags",
+    imagePosition: "50% 48%",
+    imageCaption: "Representatives sign the joint-education memorandum between WGIH and Kazakhstan’s Higher College of Geodesy, Cartography and Construction.",
+    lead: "The World Geospatial Information Home (WGIH) and Kazakhstan’s Higher College of Geodesy, Cartography and Construction have signed a memorandum of understanding on joint education, establishing a framework for closer institutional cooperation.",
+    sections: [
+      {
+        heading: "A formal framework for joint education",
+        paragraphs: [
+          "The memorandum creates a formal basis for the two institutions to develop cooperation in education. The signing brings together WGIH’s international geospatial network and a Kazakhstan-based college whose specialist focus includes geodesy, cartography and construction.",
+          "The signing photograph records the representatives completing the document exchange, with the flags of Kazakhstan and China displayed at the table. It marks an institutional step toward building a working relationship around education and professional development."
+        ]
+      },
+      {
+        heading: "Connecting specialist education with geospatial practice",
+        paragraphs: [
+          "Geodesy, cartography and construction are closely connected to the wider geospatial sector. Surveying, positioning, spatial data, mapping and digital technologies support infrastructure planning, land administration and the management of the built environment.",
+          "WGIH’s role is to connect institutions, country representatives, training opportunities and technology providers across its international network. Cooperation with a specialist education institution gives that network another channel through which academic knowledge and practical geospatial needs can be brought into closer contact."
+        ]
+      },
+      {
+        heading: "Turning the memorandum into practical cooperation",
+        paragraphs: [
+          "The memorandum establishes the basis for cooperation; the specific activities are to be developed by the two institutions through follow-up coordination. Possible areas for joint planning include educational exchange, professional training, technical knowledge-sharing and opportunities to connect students and practitioners with applied geospatial work.",
+          "The next stage is to identify priorities, agree on suitable activities and define the arrangements needed to deliver them. This will allow the institutions to move from the broad framework of the MoU toward a practical programme shaped by their respective capabilities and objectives."
+        ]
+      }
     ]
   },
   {
     id: "star-vision-welcomes-wgih",
-    title: "STAR.VISION Welcomes WGIH Delegation to Explore Future Collaboration",
-    date: "Nov 19, 2026",
-    cat: "Business and Industry News",
+    title: "STAR.VISION Welcomes WGIH Delegation to Discuss Future Collaboration",
+    date: "19 November 2026",
+    cat: "Industry & International Collaboration",
     image: WGIH.img.news2,
-    body: [
-      "STAR.VISION warmly welcomed a delegation from the World Geospatial Information Home (WGIH) for a meeting focused on exploring opportunities for future collaboration between the two organisations. The welcome message at the venue recognised the visiting WGIH delegation and set the tone for an exchange centred on shared interests and possible areas of cooperation.",
-      "WGIH staff and country representatives took part in the visit. During the discussions, STAR.VISION introduced its technology capabilities and areas of work, while the WGIH delegation explained the platform’s international role and the opportunities emerging across its country network. The country representatives also shared perspectives on priorities and potential opportunities in their respective markets.",
-      "The exchange brought together complementary strengths. WGIH works to connect country-level requirements, institutions, training opportunities and geospatial businesses. STAR.VISION’s portfolio includes satellite imagery and remote-sensing applications, AI-enabled Digital Earth solutions, emergency and disaster-response technologies, and its Space App Store ecosystem.",
-      "The participants discussed how these capabilities could relate to needs identified through WGIH’s network, including access to Earth-observation information, geospatial application development, disaster-related services, technology exchange and capacity development. The country representatives’ contributions helped place the discussion in the context of practical opportunities across different markets.",
-      "The visit provided a constructive opportunity for both sides to become better acquainted with each other’s capabilities and to discuss possible next steps. Further coordination will determine which cooperation areas can be developed into concrete activities; the meeting itself was an exploratory discussion rather than an announcement of a signed project or agreement."
+    imageAlt: "STAR.VISION welcomes WGIH staff and country representatives at a meeting, with the welcome message displayed on a screen",
+    imagePosition: "50% 32%",
+    imageCaption: "STAR.VISION displayed a welcome message for the visiting World Geospatial Information Home delegation.",
+    lead: "STAR.VISION warmly welcomed WGIH staff and country representatives on 19 November 2026 for an exchange focused on the capabilities of both organisations and opportunities for future collaboration.",
+    sections: [
+      {
+        heading: "A warm welcome and an exchange of introductions",
+        paragraphs: [
+          "The meeting opened with a welcome from STAR.VISION to the visiting WGIH delegation. The welcome message at the venue recognised the World Geospatial Information Home team and set the tone for a constructive discussion between the two organisations.",
+          "WGIH staff and the country representatives took part in the meeting. The WGIH side introduced its international network and explained how the country representatives connect local institutions, users and market opportunities with the wider organisation. STAR.VISION introduced its company profile, technology capabilities and areas of work."
+        ]
+      },
+      {
+        heading: "Country opportunities meet technology capabilities",
+        paragraphs: [
+          "The country representatives each shared opportunities and perspectives from their respective countries. Their contributions helped explain local priorities, potential areas of demand and the practical context in which geospatial services and space technologies may be introduced.",
+          "The discussion gave STAR.VISION an opportunity to understand the range of markets and institutional environments represented by WGIH, while the WGIH delegation gained a clearer view of the company’s technology portfolio. Both sides were able to compare needs and capabilities rather than treating cooperation as a general discussion without country-level context."
+        ]
+      },
+      {
+        heading: "Exploring the space and geospatial portfolio",
+        paragraphs: [
+          "STAR.VISION’s company portfolio spans space systems and computing, satellite imagery services, AI models and geospatial analytics, and digital platforms. Its materials describe optical, synthetic-aperture radar and hyperspectral Earth-observation data, alongside AI-enabled remote-sensing analysis and application platforms.",
+          "The company also presented its Digital Earth and application ecosystem, including Earth-007, Emergency007 and the Space App Store. These capabilities provide possible points of connection with the needs raised during the country presentations, including Earth-observation data access, spatial analysis, digital-earth applications and disaster-related monitoring."
+        ]
+      },
+      {
+        heading: "A basis for continued collaboration",
+        paragraphs: [
+          "The meeting was an opportunity for both organisations to understand one another’s capabilities and identify areas worth exploring further. The country representatives’ contributions were particularly valuable in relating STAR.VISION’s portfolio to opportunities and potential requirements across WGIH’s network.",
+          "Both sides discussed the prospect of continuing the dialogue and developing suitable cooperation opportunities. Follow-up discussions will be needed to identify priority countries or use cases and to determine which ideas can be advanced into concrete activities. The meeting was a collaboration discussion; it was not presented as the announcement of a signed project or final commercial agreement."
+        ]
+      }
     ]
-  },
-  {
-    id: "addis-demo", title: "ETRSS-1 Ground Station Test in Addis Ababa", date: "Nov 08, 2025", cat: "Country Office Activities", image: WGIH.img.news3,
-    body: ["Sample country-office note about a ground-station demonstration in Addis Ababa.", "Figures, partners and results should be added only when officially confirmed.", "The Ethiopia office page links here as a local update."]
-  },
-  {
-    id: "industry-window", title: "Manufacturers Outline Sample Export Interests", date: "Oct 28, 2025", cat: "Business and Industry News", image: WGIH.img.factory,
-    body: ["A sample business brief on how factory profiles appear beside dealership opportunities.", "No company named in the prototype should be read as a signed WGIH partner.", "Editors can later swap in confirmed releases."]
-  },
-  {
-    id: "announcement-prototype", title: "WGIH Website Prototype Opens for Review", date: "Oct 02, 2025", cat: "WGIH Announcements", image: WGIH.img.earth,
-    body: ["This announcement is part of the visual prototype.", "Navigation, galleries and detail pages are front-end only.", "Payments, login and applications are not connected."]
   }
 ];
 

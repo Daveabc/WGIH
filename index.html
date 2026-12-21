@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WGIH - World Geospatial Information Home</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=6">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -65,69 +65,40 @@
             <!-- HERO SLIDER -->
             <div class="hero-section">
                 <div class="hero-slider" data-preserve-curated="true">
-                    <!-- SLIDE 1: GiT4NHDM 2026 Conference Poster -->
-                    <div class="slide slide-poster active">
-                        <img src="images/git4nhdm-2026-poster.jpg" alt="GiT4NHDM 2026 — 11th International Conference on Geoinformation Technologies for Natural Hazards & Disaster Management">
-                        <div class="slide-overlay slide-overlay-poster"></div>
-                        <div class="slide-content">
-                            <h1>GiT4NHDM <span class="highlight">2026</span></h1>
-                            <p>10–11 December 2026 • Shaoxing, China • Hybrid Event</p>
-                            <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                                <a href="git4nhdm-2026.html" class="cta-button primary">
-                                    <i class="fas fa-info-circle"></i> Conference Details
-                                </a>
-                                <a href="images/documents/Program-Final.pdf" target="_blank" rel="noopener" class="cta-button primary">
-                                    <i class="fas fa-calendar-list"></i> Program
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- SUPPLIED SLIDER PHOTO 1 -->
-                    <div class="slide">
-                        <img src="images/home-slider/wgih-global-delegation.webp" alt="WGIH delegation at its international headquarters">
+                    <div class="slide active">
+                        <img src="images/home-slider/wgih-global-delegation.webp" alt="WGIH delegation at the international headquarters with country flags">
                         <div class="slide-overlay"></div>
                         <div class="slide-content">
-                            <h1>Global Geospatial<br>for a <span class="highlight">Smarter World</span></h1>
-                            <p>Innovation • Cooperation • Shared Prosperity</p>
-                            <a href="solutions.html" class="cta-button primary">
-                                <i class="fas fa-arrow-right"></i> Explore Our Solutions
-                            </a>
+                            <h1>Connecting a <span class="highlight">Global Network</span></h1>
+                            <p>Country representatives and partners working across borders.</p>
+                            <a href="countries.html" class="cta-button primary"><i class="fas fa-globe"></i> Explore Our Network</a>
                         </div>
                     </div>
-                    <!-- SUPPLIED SLIDER PHOTO 2 -->
                     <div class="slide">
-                        <img src="images/home-slider/yiwu-education-cooperation.webp" alt="Education and industry cooperation signing ceremony in Yiwu">
+                        <img src="images/home-slider/yiwu-education-cooperation.webp" alt="Yiwu Industrial and Commercial College and Yiwu Construction Investment Group signing an enterprise cooperation agreement">
                         <div class="slide-overlay"></div>
                         <div class="slide-content">
-                            <h1>Global Geospatial<br>for a <span class="highlight">Smarter World</span></h1>
-                            <p>Innovation • Cooperation • Shared Prosperity</p>
-                            <a href="solutions.html" class="cta-button primary">
-                                <i class="fas fa-arrow-right"></i> Explore Our Solutions
-                            </a>
+                            <h1>Education Meets <span class="highlight">Industry</span></h1>
+                            <p>Building practical links between learning institutions and enterprise.</p>
+                            <a href="academy.html" class="cta-button primary"><i class="fas fa-graduation-cap"></i> Training &amp; Academy</a>
                         </div>
                     </div>
-                    <!-- SUPPLIED SLIDER PHOTO 3 -->
                     <div class="slide">
-                        <img src="images/home-slider/kazakhstan-education-mou.webp" alt="Kazakhstan and China representatives signing an education cooperation memorandum">
+                        <img src="images/home-slider/kazakhstan-education-mou.webp" alt="Representatives signing an education cooperation memorandum with Kazakhstan">
                         <div class="slide-overlay"></div>
                         <div class="slide-content">
-                            <h1>Global Geospatial<br>for a <span class="highlight">Smarter World</span></h1>
-                            <p>Innovation • Cooperation • Shared Prosperity</p>
-                            <a href="solutions.html" class="cta-button primary">
-                                <i class="fas fa-arrow-right"></i> Explore Our Solutions
-                            </a>
+                            <h1>International <span class="highlight">Education Cooperation</span></h1>
+                            <p>Connecting geospatial education with international opportunities.</p>
+                            <a href="news.html" class="cta-button primary"><i class="fas fa-newspaper"></i> Read the News</a>
                         </div>
                     </div>
-                    <!-- SUPPLIED SLIDER PHOTO 4 -->
                     <div class="slide">
-                        <img src="images/home-slider/wgih-country-representatives.webp" alt="WGIH representatives standing before country flags">
+                        <img src="images/home-slider/wgih-country-representatives.webp" alt="WGIH country representatives and colleagues standing before national flags">
                         <div class="slide-overlay"></div>
                         <div class="slide-content">
-                            <h1>Global Geospatial<br>for a <span class="highlight">Smarter World</span></h1>
-                            <p>Innovation • Cooperation • Shared Prosperity</p>
-                            <a href="solutions.html" class="cta-button primary">
-                                <i class="fas fa-arrow-right"></i> Explore Our Solutions
-                            </a>
+                            <h1>Local Insight. <span class="highlight">Global Reach.</span></h1>
+                            <p>A connected network of country representatives and institutional partners.</p>
+                            <a href="about.html" class="cta-button primary"><i class="fas fa-info-circle"></i> About WGIH</a>
                         </div>
                     </div>
                 </div>
@@ -144,7 +115,6 @@
                     <span class="indicator"></span>
                     <span class="indicator"></span>
                     <span class="indicator"></span>
-                    <span class="indicator"></span>
                 </div>
             </div>
 
@@ -158,32 +128,22 @@
                 </div>
 
                 <div class="news-list" data-preserve-curated="true">
-                    <div class="news-item">
-                        <img src="images/news/kazakhstan-joint-education-mou.webp" alt="Kazakhstan joint-education MoU signing">
+                    <a class="news-item" href="article.html?id=kazakhstan-joint-education-mou" style="text-decoration:none;color:inherit;">
+                        <img src="images/news/kazakhstan-joint-education-mou.webp" alt="Representatives signing a joint-education memorandum with Kazakhstan’s Higher College of Geodesy, Cartography and Construction">
                         <div class="news-content">
-                            <div class="news-date">Institutional Cooperation</div>
-                            <h4>WGIH Signs Joint-Education MoU with Kazakhstan College</h4>
+                            <div class="news-date">International Cooperation</div>
+                            <h4>WGIH and Kazakhstan College Sign Joint-Education MoU</h4>
                         </div>
                         <i class="fas fa-arrow-right"></i>
-                    </div>
-
-                    <div class="news-item">
-                        <img src="images/news/star-vision-welcomes-wgih.webp" alt="STAR.VISION welcomes the WGIH delegation">
+                    </a>
+                    <a class="news-item" href="article.html?id=star-vision-welcomes-wgih" style="text-decoration:none;color:inherit;">
+                        <img src="images/news/star-vision-welcomes-wgih.webp" alt="STAR.VISION welcomes WGIH staff and country representatives">
                         <div class="news-content">
-                            <div class="news-date">Nov 19 2026</div>
-                            <h4>STAR.VISION Welcomes WGIH Delegation</h4>
+                            <div class="news-date">19 November 2026</div>
+                            <h4>STAR.VISION Hosts WGIH Delegation for Collaboration Talks</h4>
                         </div>
                         <i class="fas fa-arrow-right"></i>
-                    </div>
-
-                    <div class="news-item">
-                        <img src="images/news-3.jpg" alt="News">
-                        <div class="news-content">
-                            <div class="news-date">Nov 08 2025</div>
-                            <h4>Global Partners Explore New Opportunities</h4>
-                        </div>
-                        <i class="fas fa-arrow-right"></i>
-                    </div>
+                    </a>
                 </div>
 
                 <!-- Featured Event Banner: GiT4NHDM 2026 -->
@@ -261,46 +221,80 @@
             </div>
         </section>
 
-        <!-- SPACE & GEOSPATIAL SOLUTIONS: homepage entry points to the existing detail pages -->
-        <section class="solutions-home-section">
-            <div class="section-header">
-                <div>
-                    <h2><i class="fas fa-satellite"></i> Space and Geospatial Solutions</h2>
-                    <p class="solutions-home-intro">Advanced Technology. Real-World Applications.</p>
+        <!-- SPACE & GEOSPATIAL SOLUTIONS -->
+        <section class="solutions-showcase" aria-labelledby="solutions-showcase-title">
+            <div class="solutions-showcase-inner">
+                <div class="solutions-showcase-heading">
+                    <div class="solutions-showcase-intro">
+                        <span class="solutions-eyebrow">WGIH CAPABILITIES</span>
+                        <h2 id="solutions-showcase-title">Space &amp; Geospatial Solutions</h2>
+                        <p>Explore practical applications of satellite data, positioning, mapping and spatial intelligence — from observing the Earth to supporting decisions on the ground.</p>
+                    </div>
+                    <a href="solutions.html" class="solutions-catalogue-link">Explore the full catalogue <i class="fas fa-arrow-right"></i></a>
                 </div>
-                <a href="solutions.html" class="discover-link">Explore All Solutions <i class="fas fa-arrow-right"></i></a>
-            </div>
-            <div class="solutions-home-grid">
-                <a class="solutions-home-card" href="solution.html?id=satellite">
-                    <span class="solutions-home-icon"><i class="fas fa-satellite"></i></span>
-                    <span><strong>Satellite &amp; Remote Sensing</strong><small>Earth observation and satellite imagery applications</small></span>
-                    <i class="fas fa-arrow-right solutions-home-arrow"></i>
-                </a>
-                <a class="solutions-home-card" href="solution.html?id=surveying">
-                    <span class="solutions-home-icon"><i class="fas fa-map-marked-alt"></i></span>
-                    <span><strong>GIS &amp; Mapping Services</strong><small>Surveying, mapping and geospatial data</small></span>
-                    <i class="fas fa-arrow-right solutions-home-arrow"></i>
-                </a>
-                <a class="solutions-home-card" href="solution.html?id=telecom">
-                    <span class="solutions-home-icon"><i class="fas fa-location-crosshairs"></i></span>
-                    <span><strong>GNSS &amp; Positioning</strong><small>Precise positioning and navigation services</small></span>
-                    <i class="fas fa-arrow-right solutions-home-arrow"></i>
-                </a>
-                <a class="solutions-home-card" href="solution.html?id=disaster">
-                    <span class="solutions-home-icon"><i class="fas fa-house-flood-water"></i></span>
-                    <span><strong>Disaster Monitoring</strong><small>Hazard monitoring and early-warning support</small></span>
-                    <i class="fas fa-arrow-right solutions-home-arrow"></i>
-                </a>
-                <a class="solutions-home-card" href="solution.html?id=agriculture">
-                    <span class="solutions-home-icon"><i class="fas fa-seedling"></i></span>
-                    <span><strong>Smart Agriculture</strong><small>Geospatial applications for agricultural planning</small></span>
-                    <i class="fas fa-arrow-right solutions-home-arrow"></i>
-                </a>
-                <a class="solutions-home-card" href="solution.html?id=environment">
-                    <span class="solutions-home-icon"><i class="fas fa-leaf"></i></span>
-                    <span><strong>Environmental Monitoring</strong><small>Natural resources and environmental assessment</small></span>
-                    <i class="fas fa-arrow-right solutions-home-arrow"></i>
-                </a>
+
+                <div class="solutions-bento-grid">
+                    <a class="solution-tile solution-tile--featured" href="solution.html?id=satellite">
+                        <img src="images/hero-satellite.jpg" alt="Earth observation and satellite imagery" loading="lazy">
+                        <span class="solution-tile-overlay"></span>
+                        <span class="solution-tile-content">
+                            <span class="solution-tile-kicker">01 / EARTH OBSERVATION</span>
+                            <strong>Satellite &amp; Remote Sensing</strong>
+                            <span class="solution-tile-description">Turn optical and radar imagery into useful information for mapping, monitoring and planning.</span>
+                            <span class="solution-tile-action">Explore solution <i class="fas fa-arrow-right"></i></span>
+                        </span>
+                    </a>
+
+                    <a class="solution-tile solution-tile--surveying" href="solution.html?id=surveying">
+                        <img src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Drone used for surveying and mapping" loading="lazy">
+                        <span class="solution-tile-overlay"></span>
+                        <span class="solution-tile-content">
+                            <span class="solution-tile-kicker">02 / POSITION &amp; MAP</span>
+                            <strong>Surveying &amp; Mapping</strong>
+                            <span class="solution-tile-action">Explore solution <i class="fas fa-arrow-right"></i></span>
+                        </span>
+                    </a>
+
+                    <a class="solution-tile solution-tile--disaster" href="solution.html?id=disaster">
+                        <img src="https://images.unsplash.com/photo-1547683905-f686c993aae5?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Flood conditions viewed from above" loading="lazy">
+                        <span class="solution-tile-overlay"></span>
+                        <span class="solution-tile-content">
+                            <span class="solution-tile-kicker">03 / RESILIENCE</span>
+                            <strong>Disaster Monitoring &amp; Early Warning</strong>
+                            <span class="solution-tile-action">Explore solution <i class="fas fa-arrow-right"></i></span>
+                        </span>
+                    </a>
+
+                    <a class="solution-tile solution-tile--agriculture" href="solution.html?id=agriculture">
+                        <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Agricultural fields for precision farming" loading="lazy">
+                        <span class="solution-tile-overlay"></span>
+                        <span class="solution-tile-content">
+                            <span class="solution-tile-kicker">04 / FOOD SYSTEMS</span>
+                            <strong>Precision Agriculture</strong>
+                            <span class="solution-tile-action">Explore solution <i class="fas fa-arrow-right"></i></span>
+                        </span>
+                    </a>
+
+                    <a class="solution-tile solution-tile--urban" href="solution.html?id=urban">
+                        <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Urban skyline for smart-city planning" loading="lazy">
+                        <span class="solution-tile-overlay"></span>
+                        <span class="solution-tile-content">
+                            <span class="solution-tile-kicker">05 / BUILT ENVIRONMENT</span>
+                            <strong>Urban Development &amp; Smart Cities</strong>
+                            <span class="solution-tile-action">Explore solution <i class="fas fa-arrow-right"></i></span>
+                        </span>
+                    </a>
+
+                    <a class="solution-tile solution-tile--environment" href="solution.html?id=environment">
+                        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Forest landscape for environmental monitoring" loading="lazy">
+                        <span class="solution-tile-overlay"></span>
+                        <span class="solution-tile-content">
+                            <span class="solution-tile-kicker">06 / NATURAL RESOURCES</span>
+                            <strong>Environmental &amp; Forest Monitoring</strong>
+                            <span class="solution-tile-action">Explore solution <i class="fas fa-arrow-right"></i></span>
+                        </span>
+                    </a>
+                </div>
             </div>
         </section>
 
@@ -403,104 +397,6 @@
                     <p>Join Global Training &amp; Conferences</p>
                     <a href="academy.html" class="card-btn">View Programs <i class="fas fa-arrow-right"></i></a>
                 </div>
-            </div>
-        </section>
-
-        <!-- LATEST EVENTS -->
-        <section class="events-section">
-            <div class="section-header">
-                <h3><i class="fas fa-calendar"></i> Latest Events</h3>
-                <a href="news.html#events" class="more-link">More Events <i class="fas fa-arrow-right"></i></a>
-            </div>
-            <div class="events-grid" data-preserve-curated="true">
-                <div class="event-card">
-                    <img src="images/wgih-activities/geospatial-roundtable.webp" alt="Event">
-                    <div class="event-info">
-                        <span class="event-date">NOW<br>DEC 22 - 25<br>2025</span>
-                        <h4>WGIH 2026 International Summit</h4>
-                        <p>Beijing, China</p>
-                    </div>
-                </div>
-                <div class="event-card">
-                    <img src="images/wgih-activities/technology-company-visit.webp" alt="Event">
-                    <div class="event-info">
-                        <span class="event-date">JAN<br>15 - 17<br>2026</span>
-                        <h4>Regional Geospatial Forum</h4>
-                        <p>Singapore</p>
-                    </div>
-                </div>
-                <div class="event-card">
-                    <img src="images/wgih-activities/wgih-and-ethiopia-gold-coffee.webp" alt="Event">
-                    <div class="event-info">
-                        <span class="event-date">FEB<br>10 - 12<br>2026</span>
-                        <h4>Tech Innovation Conference</h4>
-                        <p>Dubai, UAE</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- COUNTRY REPRESENTATIVES -->
-        <section class="reps-section">
-            <div class="section-header">
-                <h3><i class="fas fa-users"></i> Country Representatives</h3>
-                <a href="countries.html" class="more-link">All Offices <i class="fas fa-arrow-right"></i></a>
-            </div>
-            <div class="reps-grid">
-                <a class="rep-card" href="country.html?id=ethiopia" style="text-decoration:none;color:inherit">
-                    <img src="images/reps/dawit-kassaw.jpg" alt="Dawit Kassaw" class="rep-photo" loading="lazy">
-                    <div class="rep-info">
-                        <div class="rep-flag">🇪🇹</div>
-                        <h4 class="rep-name">Dawit Kassaw</h4>
-                        <p class="rep-title">Country Representative, Ethiopia</p>
-                        <p class="rep-country">Ethiopia</p>
-                    </div>
-                </a>
-                <a class="rep-card" href="country.html?id=ghana" style="text-decoration:none;color:inherit">
-                    <img src="images/reps/teddy-guh.jpg" alt="Teddy Guh" class="rep-photo" loading="lazy">
-                    <div class="rep-info">
-                        <div class="rep-flag">🇬🇭</div>
-                        <h4 class="rep-name">Teddy Guh</h4>
-                        <p class="rep-title">Country Representative, Ghana</p>
-                        <p class="rep-country">Ghana</p>
-                    </div>
-                </a>
-                <a class="rep-card" href="country.html?id=kenya" style="text-decoration:none;color:inherit">
-                    <img src="images/reps/ruth.jpg" alt="Ruth" class="rep-photo" loading="lazy">
-                    <div class="rep-info">
-                        <div class="rep-flag">🇰🇪</div>
-                        <h4 class="rep-name">Ruth</h4>
-                        <p class="rep-title">Country Representative, Kenya</p>
-                        <p class="rep-country">Kenya</p>
-                    </div>
-                </a>
-                <a class="rep-card" href="country.html?id=rwanda" style="text-decoration:none;color:inherit">
-                    <img src="images/reps/Yvonne.jpg" alt="Yvonne" class="rep-photo" loading="lazy">
-                    <div class="rep-info">
-                        <div class="rep-flag">🇷🇼</div>
-                        <h4 class="rep-name">Yvonne</h4>
-                        <p class="rep-title">Country Representative, Rwanda</p>
-                        <p class="rep-country">Rwanda</p>
-                    </div>
-                </a>
-                <a class="rep-card" href="country.html?id=nigeria" style="text-decoration:none;color:inherit">
-                    <img src="images/reps/glory.jpg" alt="Glory" class="rep-photo" loading="lazy">
-                    <div class="rep-info">
-                        <div class="rep-flag">🇳🇬</div>
-                        <h4 class="rep-name">Glory</h4>
-                        <p class="rep-title">Country Representative, Nigeria</p>
-                        <p class="rep-country">Nigeria</p>
-                    </div>
-                </a>
-                <a class="rep-card" href="country.html?id=south-africa" style="text-decoration:none;color:inherit">
-                    <img src="images/reps/maryline.jpg" alt="Maryline" class="rep-photo" loading="lazy">
-                    <div class="rep-info">
-                        <div class="rep-flag">🇿🇦</div>
-                        <h4 class="rep-name">Maryline</h4>
-                        <p class="rep-title">Country Representative, South Africa</p>
-                        <p class="rep-country">South Africa</p>
-                    </div>
-                </a>
             </div>
         </section>
 
@@ -643,11 +539,11 @@
         </form>
     </div>
 
-    <script src="script.js?v=4"></script>
+    <script src="script.js?v=5"></script>
     <script src="auth.js?v=3"></script>
     <script src="site-dynamic.js?v=3"></script>
     <script src="content-loader.js"></script>
-    <script src="homepage-cms.js?v=4"></script>
+    <script src="homepage-cms.js?v=5"></script>
     <script>
     // Keep the six reviewed public representatives visible even when the live CMS
     // payload contains only a partial country list. This preserves static fallback
