@@ -52,7 +52,7 @@
       <h1>From space-based observation<br><em>to intelligent world models.</em></h1>
       <p class="sv-hero-lede">Satellite systems, Earth-observation data, AI models and digital-world platforms—connected to help organisations understand a changing planet.</p>
       <div class="sv-hero-actions">
-        <a class="sv-btn sv-btn-gold" href="#capabilities">Explore capabilities <i class="fas fa-arrow-down"></i></a>
+        <a class="sv-btn sv-btn-gold" href="#sv-explorer" data-sv-switch="space">Explore capabilities <i class="fas fa-arrow-down"></i></a>
         <a class="sv-btn sv-btn-outline" href="https://star.vision/" target="_blank" rel="noopener">Visit STAR.VISION <i class="fas fa-arrow-up-right-from-square"></i></a>
       </div>
       <div class="sv-hero-footnote">Company-supplied product, platform and application visuals. Main catalogue crops retain their source page labels; 2022 capabilities are kept in a separate historical section.</div>
@@ -61,9 +61,41 @@
   </section>
 
 
-  <nav class="sv-quicknav" aria-label="STAR.VISION page sections"><div class="sv-wrap"><a href="#capabilities">Solutions</a><a href="#space-systems">Space systems</a><a href="#imagery">Satellite imagery</a><a href="#digital-earth">AI &amp; Digital Earth</a><a href="#emergency007">Emergency007</a><a href="#applications">Applications</a><a href="#contact">Contact</a></div></nav>
-
-  <section class="sv-wrap sv-intro sv-section" id="overview">
+  <section class="sv-explorer" id="sv-explorer" aria-label="Explore STAR.VISION capabilities">
+  <div class="sv-tabs-sticky">
+    <div class="sv-wrap">
+      <div class="sv-tabs-topline"><div><span>EXPLORE STAR.VISION</span><strong>Choose an area to explore</strong></div><div class="sv-active-label" id="sv-active-label">01 / COMPANY OVERVIEW</div></div>
+      <div class="sv-tab-list" role="tablist" aria-label="STAR.VISION sections">
+        <button class="sv-tab is-active" id="sv-tab-overview" type="button" role="tab" aria-selected="true" aria-controls="sv-panel-overview" tabindex="0" data-sv-tab="overview">
+  <i class="fas fa-building" aria-hidden="true"></i><span>Overview</span><small>Company & vision</small>
+</button>
+<button class="sv-tab" id="sv-tab-space" type="button" role="tab" aria-selected="false" aria-controls="sv-panel-space" tabindex="-1" data-sv-tab="space">
+  <i class="fas fa-satellite" aria-hidden="true"></i><span>Space systems</span><small>Satellites & computing</small>
+</button>
+<button class="sv-tab" id="sv-tab-imagery" type="button" role="tab" aria-selected="false" aria-controls="sv-panel-imagery" tabindex="-1" data-sv-tab="imagery">
+  <i class="fas fa-earth-americas" aria-hidden="true"></i><span>Satellite imagery</span><small>Optical · SAR · HS</small>
+</button>
+<button class="sv-tab" id="sv-tab-intelligence" type="button" role="tab" aria-selected="false" aria-controls="sv-panel-intelligence" tabindex="-1" data-sv-tab="intelligence">
+  <i class="fas fa-brain" aria-hidden="true"></i><span>AI & Digital Earth</span><small>Models · GIS · 3D</small>
+</button>
+<button class="sv-tab" id="sv-tab-emergency" type="button" role="tab" aria-selected="false" aria-controls="sv-panel-emergency" tabindex="-1" data-sv-tab="emergency">
+  <i class="fas fa-triangle-exclamation" aria-hidden="true"></i><span>Emergency007</span><small>Disaster intelligence</small>
+</button>
+<button class="sv-tab" id="sv-tab-applications" type="button" role="tab" aria-selected="false" aria-controls="sv-panel-applications" tabindex="-1" data-sv-tab="applications">
+  <i class="fas fa-layer-group" aria-hidden="true"></i><span>Applications</span><small>Cases & sectors</small>
+</button>
+<button class="sv-tab" id="sv-tab-legacy" type="button" role="tab" aria-selected="false" aria-controls="sv-panel-legacy" tabindex="-1" data-sv-tab="legacy">
+  <i class="fas fa-clock-rotate-left" aria-hidden="true"></i><span>Additional services</span><small>Historical scope</small>
+</button>
+<button class="sv-tab" id="sv-tab-contact" type="button" role="tab" aria-selected="false" aria-controls="sv-panel-contact" tabindex="-1" data-sv-tab="contact">
+  <i class="fas fa-handshake" aria-hidden="true"></i><span>Contact</span><small>Collaboration</small>
+</button>
+      </div>
+    </div>
+  </div>
+  <div class="sv-tab-panels">
+    <div class="sv-tab-panel" id="sv-panel-overview" role="tabpanel" aria-labelledby="sv-tab-overview" tabindex="0" data-sv-panel="overview">
+<section class="sv-wrap sv-intro sv-section" id="overview">
     <div class="sv-section-kicker">01 / COMPANY OVERVIEW</div>
     <div class="sv-intro-grid">
       <div>
@@ -82,8 +114,9 @@
       <div><span>04</span><b>Apply</b><small>Platforms · Decisions · Response</small></div>
     </div>
   </section>
-
-  <section class="sv-capabilities sv-section" id="capabilities">
+</div>
+<div class="sv-tab-panel" id="sv-panel-space" role="tabpanel" aria-labelledby="sv-tab-space" tabindex="0" data-sv-panel="space" hidden>
+<section class="sv-capabilities sv-section" id="capabilities">
     <div class="sv-wrap">
       <div class="sv-section-kicker">02 / CAPABILITY FRAMEWORK</div>
       <div class="sv-heading-row"><div><h2>One connected space-intelligence stack.</h2><p>From access to orbital observations through to analysis and operational platforms.</p></div><span class="sv-outline-number">4 PILLARS</span></div>
@@ -123,9 +156,7 @@
       </div>
     </div>
   </section>
-
-
-  <section class="sv-wrap sv-section sv-space-products" id="space-systems">
+<section class="sv-wrap sv-section sv-space-products" id="space-systems">
     <div class="sv-section-kicker">03 / SPACE SYSTEMS &amp; COMPUTING</div>
     <div class="sv-heading-row"><div><h2>Space hardware, connectivity and computing.</h2><p>Company product families span optical and SAR satellite systems, satellite communications, IoT connectivity and AI-computing infrastructure.</p></div><span class="sv-source-tag">PRODUCT FAMILIES</span></div>
     <div class="sv-solution-photo-grid">
@@ -135,8 +166,9 @@
     </div>
     <div class="sv-mini-note">Product names are taken from STAR.VISION's current product descriptions. Satellite access, operational status, delivery and technical specifications must be confirmed for each project.</div>
   </section>
-
-  <section class="sv-wrap sv-section sv-imagery" id="imagery">
+</div>
+<div class="sv-tab-panel" id="sv-panel-imagery" role="tabpanel" aria-labelledby="sv-tab-imagery" tabindex="0" data-sv-panel="imagery" hidden>
+<section class="sv-wrap sv-section sv-imagery" id="imagery">
     <div class="sv-section-kicker">04 / EARTH-OBSERVATION DATA</div>
     <div class="sv-heading-row"><div><h2>Choose the sensor for the question.</h2><p>Optical, hyperspectral and radar observations bring complementary views of the Earth's surface.</p></div><span class="sv-source-tag">MAY 2026 CATALOGUE</span></div>
     <div class="sv-imagery-grid">
@@ -160,9 +192,9 @@
     </div>
     <div class="sv-imagery-note"><i class="fas fa-circle-info"></i><p>STAR.VISION's official imagery page describes access to 100+ satellites and service models including traditional delivery, local receiving and satellite rental. The model specifications above are examples from its May 2026 catalogue, not a guarantee of current tasking availability.</p></div>
   </section>
-
-
-  <section class="sv-digital-solutions sv-section" id="digital-earth">
+</div>
+<div class="sv-tab-panel" id="sv-panel-intelligence" role="tabpanel" aria-labelledby="sv-tab-intelligence" tabindex="0" data-sv-panel="intelligence" hidden>
+<section class="sv-digital-solutions sv-section" id="digital-earth">
     <div class="sv-wrap">
       <div class="sv-section-kicker">05 / AI MODELS &amp; DIGITAL EARTH</div>
       <div class="sv-heading-row"><div><h2>Turn observations into usable intelligence.</h2><p>STAR.VISION describes service models that connect data access, AI models and application platforms.</p></div><span class="sv-outline-number">DATA → MODEL → PLATFORM</span></div>
@@ -174,15 +206,15 @@
       </div>
     </div>
   </section>
-
-  <section class="sv-airlandsea sv-section">
+<section class="sv-airlandsea sv-section">
     <div class="sv-wrap sv-airlandsea-grid">
       <div class="sv-airlandsea-copy"><div class="sv-section-kicker">06 / MULTI-ENVIRONMENT OBSERVATION</div><h2>Connect observations<br>across air, land and sea.</h2><p>The 2026 company profile illustrates a wider observation approach beyond satellite imagery alone: aerial target inspection, ground-level truth collection and unmanned maritime patrol are presented as complementary sources of information.</p><div class="sv-air-tags"><span><i class="fas fa-plane"></i> Air / target inspection</span><span><i class="fas fa-location-dot"></i> Land / ground truth</span><span><i class="fas fa-ship"></i> Sea / unmanned patrol</span></div></div>
       <figure class="sv-air-figure"><img src="https://star.vision/_next/static/media/pic21.451x-23ha0p4z.webp" alt="STAR.VISION company profile illustration of air, land and sea observations" loading="lazy"><figcaption>Illustration from the STAR.VISION 2026 company introduction.</figcaption></figure>
     </div>
   </section>
-
-  <section class="sv-emergency sv-section" id="emergency007">
+</div>
+<div class="sv-tab-panel" id="sv-panel-emergency" role="tabpanel" aria-labelledby="sv-tab-emergency" tabindex="0" data-sv-panel="emergency" hidden>
+<section class="sv-emergency sv-section" id="emergency007">
     <div class="sv-wrap">
       <div class="sv-section-kicker">07 / FEATURED APPLICATION</div>
       <div class="sv-emergency-head"><div><span class="sv-product-label">EMERGENCY007</span><h2>From disaster alert<br>to an evolving situation picture.</h2><p>Emergency007 is presented as an AI-assisted disaster monitoring and response platform that brings satellite imagery, weather information, news and ground observations into a unified event view.</p></div><div class="sv-emergency-side"><img class="sv-emergency-feature-image" src="https://star.vision/_next/static/media/pic%281%29.00m5j_833imy1.webp" alt="Emergency007 disaster monitoring platform concept visual" loading="lazy"><strong>See the event.</strong><strong>Understand the change.</strong><strong>Coordinate the next action.</strong><a href="https://emergency007.com/" target="_blank" rel="noopener">Visit Emergency007 <i class="fas fa-arrow-up-right-from-square"></i></a></div></div>
@@ -204,8 +236,9 @@
       <p class="sv-small-note">Emergency007 functions are described from the supplied platform material. The images in this gallery are official STAR.VISION website visuals, not the extracted platform screenshots. Satellite observation execution depends on available connected satellite resources, service arrangements and operational approval.</p>
     </div>
   </section>
-
-  <section class="sv-wrap sv-section sv-cases" id="applications">
+</div>
+<div class="sv-tab-panel" id="sv-panel-applications" role="tabpanel" aria-labelledby="sv-tab-applications" tabindex="0" data-sv-panel="applications" hidden>
+<section class="sv-wrap sv-section sv-cases" id="applications">
     <div class="sv-section-kicker">09 / APPLICATIONS &amp; EXAMPLES</div>
     <div class="sv-heading-row"><div><h2>Geospatial intelligence for real-world challenges.</h2><p>Company materials show examples and application directions across environment, cities, maritime settings and disaster monitoring.</p></div></div>
     <p class="sv-small-note">The case descriptions are based on company-supplied examples. The accompanying pictures are representative official STAR.VISION product and solution visuals, not separately verified photographs of each named deployment.</p>
@@ -217,9 +250,9 @@
     <div class="sv-sector-list"><span>Urban management &amp; situational awareness</span><span>Natural hazards &amp; emergency response</span><span>Agriculture &amp; forestry</span><span>Coastal &amp; marine monitoring</span><span>Natural resources &amp; environment</span><span>Fishery &amp; aquaculture</span><span>Education &amp; research</span><span>Finance, insurance &amp; commodities</span><span>Mapping &amp; geospatial analysis</span></div>
     <p class="sv-small-note">The cases above are company-supplied examples. The 2022 supplementary presentation also describes historical application examples in rice monitoring, pine-wilt disease monitoring, water-quality monitoring and land-subsidence analysis; these are listed in the accompanying content brief rather than presented here as current contracted deployments.</p>
   </section>
-
-
-  <section class="sv-legacy-services sv-section" id="additional-services">
+</div>
+<div class="sv-tab-panel" id="sv-panel-legacy" role="tabpanel" aria-labelledby="sv-tab-legacy" tabindex="0" data-sv-panel="legacy" hidden>
+<section class="sv-legacy-services sv-section" id="additional-services">
     <div class="sv-wrap">
       <div class="sv-section-kicker">08 / ADDITIONAL SERVICE SCOPE IN LEGACY MATERIAL</div>
       <div class="sv-heading-row"><div><h2>Additional space-programme capabilities documented in the 2022 deck.</h2><p>These areas are retained here for completeness, but are separated from the current 2026 product/service portfolio.</p></div><span class="sv-legacy-tag">CONFIRM BEFORE PROMOTION</span></div>
@@ -246,22 +279,27 @@
             <p class="sv-legacy-warning"><i class="fas fa-circle-info"></i> The items above come from the 2022 “Access to Space Made Easy V3” supplementary presentation. They are not represented here as currently available commercial services. Confirm present availability, delivery scope, operational status and contractual terms with STAR.VISION before listing them as active services.</p>
     </div>
   </section>
-
-  <section class="sv-partner-band sv-section">
+</div>
+<div class="sv-tab-panel" id="sv-panel-contact" role="tabpanel" aria-labelledby="sv-tab-contact" tabindex="0" data-sv-panel="contact" hidden>
+<section class="sv-partner-band sv-section">
     <div class="sv-wrap sv-partner-grid">
       <div><div class="sv-section-kicker">10 / COLLABORATION</div><h2>Build local value<br>from global space capability.</h2><p>STAR.VISION's public materials describe an open space ecosystem connecting infrastructure with agencies, companies, researchers and developers. Potential collaboration topics can be scoped around satellite data access, AI and GIS applications, platform deployment, technical cooperation and capacity development.</p><a href="https://star.vision/contact" class="sv-btn sv-btn-gold" target="_blank" rel="noopener">Discuss a collaboration <i class="fas fa-arrow-right"></i></a></div>
       <div class="sv-partner-visual"><img src="https://star.vision/_next/static/media/pic18.1yhtw0-iqeg6p.webp" alt="STAR.VISION satellite AI computing module diagram" loading="lazy"><span>SPACEBORNE COMPUTING · DATA · APPLICATIONS</span></div>
     </div>
   </section>
-
-  <section class="sv-wrap sv-section sv-contact" id="contact">
+<section class="sv-wrap sv-section sv-contact" id="contact">
     <div class="sv-contact-panel">
       <div><div class="sv-section-kicker">CONTACT THE COMPANY</div><h2>Explore a project with STAR.VISION.</h2><p>For satellite systems, imagery services, AI models, Digital Earth applications or Emergency007 enquiries, contact the company directly to confirm technical scope, data access and delivery arrangements.</p><div class="sv-contact-actions"><a class="sv-btn sv-btn-gold" href="https://star.vision/contact" target="_blank" rel="noopener">Official contact page <i class="fas fa-arrow-up-right-from-square"></i></a><a class="sv-btn sv-btn-light" href="https://star.vision/" target="_blank" rel="noopener">Company website <i class="fas fa-arrow-up-right-from-square"></i></a></div></div>
       <div class="sv-contact-details"><img src="https://star.vision/_next/static/media/logo_footer.0sq-s5sb0zl40.webp" alt="STAR.VISION"><p><i class="fas fa-location-dot"></i> 4th Floor, Building 2, Penghui Park, Yunqi Town, Xihu District, Hangzhou, Zhejiang, China 310013</p><p><i class="fas fa-phone"></i> 0571-86227683</p><p><i class="fas fa-globe"></i> <a href="https://star.vision/" target="_blank" rel="noopener">star.vision</a></p><small>Business contact details should be reconfirmed directly with STAR.VISION before formal procurement or partnership correspondence.</small></div>
     </div>
     <p class="sv-wgih-disclaimer">WGIH company showcase. This page summarises information supplied by STAR.VISION and selected information on the company's official website. Inclusion does not by itself represent WGIH certification, exclusive distribution, agency or endorsement.</p>
   </section>
+</div>
+
+  </div>
+</section>
 </main>
+<button class="sv-back-top" type="button" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i><span>TOP</span></button>
 
 <footer class="footer">
   <div class="footer-content">
@@ -274,5 +312,104 @@
 </footer>
 <script src="content.js"></script><script src="cms-public.js"></script><script src="pages.js"></script>
 <script src="auth.js?v=3"></script><script src="analytics.js"></script>
+<script>
+(function () {
+  "use strict";
+  var root = document.getElementById("sv-explorer");
+  if (!root) return;
+
+  var tabs = Array.prototype.slice.call(root.querySelectorAll("[data-sv-tab]"));
+  var panels = Array.prototype.slice.call(root.querySelectorAll("[data-sv-panel]"));
+  var activeLabel = document.getElementById("sv-active-label");
+  var labels = {
+    overview: "01 / COMPANY OVERVIEW",
+    space: "02 / SPACE SYSTEMS & COMPUTING",
+    imagery: "03 / EARTH-OBSERVATION DATA",
+    intelligence: "04 / AI, DIGITAL EARTH & OBSERVATION",
+    emergency: "05 / EMERGENCY007",
+    applications: "06 / APPLICATIONS & EXAMPLES",
+    legacy: "07 / ADDITIONAL SERVICE SCOPE",
+    contact: "08 / CONTACT & COLLABORATION"
+  };
+
+  function activate(name, moveToExplorer) {
+    var selected = tabs.find(function (tab) { return tab.getAttribute("data-sv-tab") === name; });
+    if (!selected) return;
+
+    tabs.forEach(function (tab) {
+      var active = tab === selected;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", active ? "true" : "false");
+      tab.setAttribute("tabindex", active ? "0" : "-1");
+    });
+
+    panels.forEach(function (panel) {
+      panel.hidden = panel.getAttribute("data-sv-panel") !== name;
+    });
+
+    if (activeLabel) activeLabel.textContent = labels[name] || "";
+    if (moveToExplorer) root.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  tabs.forEach(function (tab, index) {
+    tab.addEventListener("click", function () {
+      activate(tab.getAttribute("data-sv-tab"), true);
+    });
+    tab.addEventListener("keydown", function (event) {
+      var next = index;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (index + 1) % tabs.length;
+      else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      tabs[next].focus();
+      activate(tabs[next].getAttribute("data-sv-tab"), false);
+    });
+  });
+
+  document.querySelectorAll("[data-sv-switch]").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+      activate(link.getAttribute("data-sv-switch"), true);
+    });
+  });
+
+  var backTop = document.querySelector(".sv-back-top");
+  if (backTop) {
+    backTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  // Honour links to sections that now live inside tab panels.
+  var sectionTabs = {
+    overview: "overview",
+    capabilities: "space",
+    "space-systems": "space",
+    imagery: "imagery",
+    "digital-earth": "intelligence",
+    emergency007: "emergency",
+    applications: "applications",
+    "additional-services": "legacy",
+    contact: "contact"
+  };
+  function openHashTarget() {
+    var id = window.location.hash.slice(1);
+    var key = sectionTabs[id];
+    if (!key) return;
+    activate(key, false);
+    var target = document.getElementById(id);
+    if (target) window.setTimeout(function () {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 80);
+  }
+  if (window.location.hash) openHashTarget();
+  window.addEventListener("hashchange", openHashTarget);
+
+  // Start in a clean overview state when no deep link is supplied.
+  if (!window.location.hash) activate("overview", false);
+})();
+</script>
 </body>
 </html>
