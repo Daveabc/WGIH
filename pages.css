@@ -1268,3 +1268,45 @@
     .news-article-main { padding: 22px 18px; border-radius: 13px; }
     .news-article-section h2 { font-size: 19px; }
 }
+
+
+
+/* News & Events empty states keep the original tabs useful without fabricated listings. */
+.news-empty-state {
+    display: grid;
+    justify-items: center;
+    gap: 11px;
+    min-height: 210px;
+    padding: 36px 22px;
+    border: 1px dashed #cbdadf;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #fff 0%, #f5f9fa 100%);
+    color: #587078;
+    text-align: center;
+}
+.news-empty-state > i {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border-radius: 15px;
+    background: #e6f1ee;
+    color: #147765;
+    font-size: 20px;
+}
+.news-empty-state h3 {
+    margin: 2px 0 0;
+    color: #193d49;
+    font-size: 18px;
+}
+.news-empty-state p {
+    max-width: 540px;
+    margin: 0;
+    color: #667b83;
+    font-size: 13px;
+    line-height: 1.7;
+}
+.news-feature img {
+    object-fit: cover;
+    object-position: 50% 32%;
+}
