@@ -24,6 +24,7 @@ const publicRoutes = require('./routes/public.routes');
 const mediaRoutes = require('./routes/media.routes');
 const library = require('./routes/library.routes');
 const homepage = require('./routes/homepage.routes');
+const applicationsRoutes = require('./routes/applications.routes');
 
 const app = express();
 const PORT = Number(process.env.PORT || 3001);
@@ -88,6 +89,7 @@ function guardWrites(req, res, next) {
 // Apply CSRF protection to state-changing routes.
 app.use('/api/auth', doubleCsrfProtection, authRoutes);
 app.use('/api/users', doubleCsrfProtection, usersRoutes);
+app.use('/api/applications', doubleCsrfProtection, applicationsRoutes);
 app.use('/api/content', doubleCsrfProtection, guardWrites, contentRoutes);
 app.use('/api/countries', doubleCsrfProtection, guardWrites, countriesRoutes);
 app.use('/api/dashboard/gallery-auto', doubleCsrfProtection, guardWrites, homepage.admin);
