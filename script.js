@@ -23,44 +23,70 @@ function initializeCompanyCarousel() {
 
 // ===== SLIDER FUNCTIONALITY =====
 function initializeSlider() {
-    let currentSlide = 0;
-    const slides = document.querySelectorAll('.slide');
-    const indicators = document.querySelectorAll('.indicator');
-    const prevBtn = document.querySelector('.nav-prev');
-    const nextBtn = document.querySelector('.nav-next');
+    const slider = document.querySelector('.hero-slider');
+    if (!slider) return;
+
+    const host = slider.parentElement;
+    const slides = Array.from(slider.querySelectorAll('.slide'));
+    const indicators = Array.from(host.querySelectorAll('.slide-indicators .indicator'));
+    const prevBtn = host.querySelector('.nav-prev');
+    const nextBtn = host.querySelector('.nav-next');
+    if (!slides.length) return;
+
+    let currentSlide = Math.max(0, slides.findIndex(slide => slide.classList.contains('active')));
+    let timer = null;
+    const intervalMs = 6000;
 
     const showSlide = (n) => {
-        if (!slides[n]) return;
-        slides.forEach(slide => slide.classList.remove('active'));
-        indicators.forEach(ind => ind.classList.remove('active'));
-
-        slides[n].classList.add('active');
-        if (indicators[n]) indicators[n].classList.add('active');
+        currentSlide = (n + slides.length) % slides.length;
+        slides.forEach((slide, index) => slide.classList.toggle('active', index === currentSlide));
+        indicators.forEach((indicator, index) => indicator.classList.toggle('active', index === currentSlide));
     };
 
-    const nextSlide = () => {
-        currentSlide = (currentSlide + 1) % slides.length;
-        showSlide(currentSlide);
+    const nextSlide = () => showSlide(currentSlide + 1);
+    const prevSlide = () => showSlide(currentSlide - 1);
+
+    const stopAutoScroll = () => {
+        if (timer !== null) {
+            clearInterval(timer);
+            timer = null;
+        }
+    };
+    const startAutoScroll = () => {
+        stopAutoScroll();
+        if (slides.length > 1 && !document.hidden) {
+            timer = setInterval(nextSlide, intervalMs);
+        }
     };
 
-    const prevSlide = () => {
-        currentSlide = (currentSlide - 1 + slides.length) % slides.length;
-        showSlide(currentSlide);
-    };
+    if (prevBtn) prevBtn.addEventListener('click', () => {
+        prevSlide();
+        startAutoScroll();
+    });
+    if (nextBtn) nextBtn.addEventListener('click', () => {
+        nextSlide();
+        startAutoScroll();
+    });
 
-    if (!slides.length || !prevBtn || !nextBtn) return;
-
-    prevBtn.addEventListener('click', prevSlide);
-    nextBtn.addEventListener('click', nextSlide);
-
-    indicators.forEach((ind, index) => {
-        ind.addEventListener('click', () => {
-            currentSlide = index;
-            showSlide(currentSlide);
+    indicators.forEach((indicator, index) => {
+        indicator.addEventListener('click', () => {
+            showSlide(index);
+            startAutoScroll();
         });
     });
 
-    // Auto-advance disabled — slides change on arrow/indicator click only.
+    // Pause while the visitor is interacting with the slider; resume on exit.
+    slider.addEventListener('mouseenter', stopAutoScroll);
+    slider.addEventListener('mouseleave', startAutoScroll);
+    slider.addEventListener('focusin', stopAutoScroll);
+    slider.addEventListener('focusout', startAutoScroll);
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopAutoScroll();
+        else startAutoScroll();
+    });
+
+    showSlide(currentSlide);
+    startAutoScroll();
 }
 
 // ===== NEWS TICKER =====
