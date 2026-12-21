@@ -105,3 +105,66 @@ table.dash-tbl th { font-size: 11px; text-transform: uppercase; letter-spacing: 
   .dash-side button { white-space: nowrap; margin-bottom: 0; }
   .dash-form .grid2 { grid-template-columns: 1fr; }
 }
+
+
+/* WGIH Partner Enquiry Desk */
+.partner-enquiry-card {
+  margin: 0 0 13px;
+  padding: 18px 20px;
+  border: 1px solid var(--dash-line);
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 5px 16px rgba(16, 54, 46, .045);
+}
+.partner-enquiry-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.partner-enquiry-id {
+  color: var(--dash-muted);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .13em;
+}
+.partner-enquiry-status {
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+}
+.partner-enquiry-status.is-new { color: #895b13; background: #fff4dc; }
+.partner-enquiry-status.is-handled { color: #216b50; background: #e5f4ec; }
+.partner-enquiry-card h3 {
+  margin: 0 0 8px;
+  color: var(--dash-text);
+  font-size: 18px;
+}
+.partner-enquiry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 17px;
+  color: var(--dash-muted);
+  font-size: 11px;
+}
+.partner-enquiry-meta span { display: inline-flex; gap: 6px; align-items: center; }
+.partner-enquiry-meta i { color: var(--dash-green); }
+.partner-enquiry-message {
+  margin: 15px 0;
+  padding: 13px 15px;
+  border-left: 3px solid var(--dash-green);
+  border-radius: 0 8px 8px 0;
+  background: #f6f9f8;
+  color: #435a59;
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.partner-enquiry-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.partner-enquiry-actions a { text-decoration: none; }
+@media (max-width: 600px) {
+  .partner-enquiry-card { padding: 15px; }
+  .partner-enquiry-top { align-items: flex-start; }
+}

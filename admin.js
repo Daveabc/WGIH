@@ -17,18 +17,21 @@ async function init() {
   renderOverview();
   setupViewSwitcher();
   setupContentForms();
+  setupPartnerEnquiries();
   setupLogout();
 }
 
 // --- Overview Dashboard ---
 async function renderOverview() {
   try {
-    const stats = await apiCall('GET', '/dashboard/stats');
+    const response = await apiCall('GET', '/dashboard/stats');
+    const stats = response.stats || response;
     const html = `
-      <div class="stat-box"><h3>${stats.totalUsers || 0}</h3><p>Users</p></div>
-      <div class="stat-box"><h3>${stats.totalCompanies || 0}</h3><p>Companies</p></div>
-      <div class="stat-box"><h3>${stats.totalEvents || 0}</h3><p>Events</p></div>
-      <div class="stat-box"><h3>${stats.pendingApprovals || 0}</h3><p>Pending</p></div>
+      <div class="stat-box"><h3>${stats.users || 0}</h3><p>Users</p></div>
+      <div class="stat-box"><h3>${stats.companies || 0}</h3><p>Companies</p></div>
+      <div class="stat-box"><h3>${stats.events || 0}</h3><p>Events</p></div>
+      <div class="stat-box"><h3>${stats.pending || 0}</h3><p>Pending</p></div>
+      <div class="stat-box"><h3>${stats.newPartnerInquiries || 0}</h3><p>New Partner Enquiries</p></div>
     `;
     const container = document.querySelector('[data-stats]');
     if (container) container.innerHTML = html;
@@ -54,6 +57,7 @@ function setupViewSwitcher() {
       else if (panelName === 'users') loadUsers();
       else if (panelName === 'countries') loadCountries();
       else if (panelName === 'approvals') loadApprovals();
+      else if (panelName === 'partner-enquiries') loadPartnerEnquiries();
       else if (panelName === 'homepage') renderHomepageManager();
       else loadContentList(panelName);
     });
@@ -249,6 +253,79 @@ function setupContentForms() {
 
   const newUserBtn = document.querySelector('[data-new-user]');
   if (newUserBtn) newUserBtn.addEventListener('click', editUser);
+}
+
+
+// --- WGIH Partner Enquiry Desk ---
+function adminEscape(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[char]));
+}
+
+async function loadPartnerEnquiries() {
+  const host = document.querySelector('[data-partner-enquiries]');
+  if (!host) return;
+  host.innerHTML = '<p class="empty">Loading WGIH enquiries…</p>';
+  try {
+    const data = await apiCall('GET', '/applications');
+    const items = data.items || [];
+    if (!items.length) {
+      host.innerHTML = '<p class="empty">No partner enquiries have been submitted yet.</p>';
+      return;
+    }
+    host.innerHTML = items.map(item => {
+      const date = item.created_at ? new Date(item.created_at.replace(' ', 'T') + 'Z').toLocaleString() : 'Date unavailable';
+      const status = Number(item.handled) === 1;
+      return `
+        <article class="partner-enquiry-card">
+          <div class="partner-enquiry-top">
+            <span class="partner-enquiry-id">WGIH ENQUIRY #${Number(item.id)}</span>
+            <span class="partner-enquiry-status ${status ? 'is-handled' : 'is-new'}">${status ? 'Handled' : 'New enquiry'}</span>
+          </div>
+          <h3>${adminEscape(item.name)}</h3>
+          <div class="partner-enquiry-meta">
+            <span><i class="fas fa-envelope"></i> ${adminEscape(item.email)}</span>
+            ${item.org ? `<span><i class="fas fa-building"></i> ${adminEscape(item.org)}</span>` : ''}
+            <span><i class="fas fa-tag"></i> ${adminEscape(item.ref_id || 'Partner')}</span>
+            <span><i class="far fa-clock"></i> ${adminEscape(date)}</span>
+          </div>
+          <p class="partner-enquiry-message">${adminEscape(item.message).replace(/\r?\n/g, '<br>')}</p>
+          <div class="partner-enquiry-actions">
+            <a class="dbtn dbtn-sm" href="mailto:${encodeURIComponent(item.email || '')}?subject=${encodeURIComponent('WGIH enquiry follow-up')}" aria-label="Reply to ${adminEscape(item.name)} by email"><i class="fas fa-reply"></i> Reply by email</a>
+            <button class="dbtn dbtn-sm ${status ? 'dbtn-ghost' : 'dbtn-green'}" type="button"
+              data-partner-inquiry-id="${Number(item.id)}" data-next-handled="${status ? '0' : '1'}">
+              ${status ? 'Reopen' : 'Mark handled'}
+            </button>
+          </div>
+        </article>`;
+    }).join('');
+  } catch (error) {
+    host.innerHTML = '<p class="empty">Unable to load partner enquiries. Please refresh this view.</p>';
+    console.error('[partner-enquiries] load error:', error);
+  }
+}
+
+function setupPartnerEnquiries() {
+  const host = document.querySelector('[data-partner-enquiries]');
+  if (!host || host.dataset.bound === 'true') return;
+  host.dataset.bound = 'true';
+  host.addEventListener('click', async (event) => {
+    const button = event.target.closest('[data-partner-inquiry-id]');
+    if (!button) return;
+    button.disabled = true;
+    try {
+      await apiCall('PATCH', '/applications/' + button.dataset.partnerInquiryId + '/handled', {
+        handled: Number(button.dataset.nextHandled)
+      });
+      showMessage(Number(button.dataset.nextHandled) ? 'Enquiry marked as handled.' : 'Enquiry reopened.');
+      await loadPartnerEnquiries();
+      renderOverview();
+    } catch (error) {
+      button.disabled = false;
+      showMessage(error.message || 'Unable to update enquiry.', true);
+    }
+  });
 }
 
 // --- Logout ---

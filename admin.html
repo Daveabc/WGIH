@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard | WGIH</title>
-    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="dashboard.css?v=2">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="dash">
@@ -18,6 +18,7 @@
             <button data-view="users"><i class="fas fa-users"></i> Users</button>
             <button data-view="countries"><i class="fas fa-flag"></i> Countries</button>
             <button data-view="approvals"><i class="fas fa-clipboard-check"></i> Approvals</button>
+            <button data-view="partner-enquiries"><i class="fas fa-handshake-angle"></i> Partner Enquiries</button>
             <button data-view="companies"><i class="fas fa-industry"></i> Companies</button>
             <button data-view="investors"><i class="fas fa-sack-dollar"></i> Investors</button>
             <button data-view="programs"><i class="fas fa-graduation-cap"></i> Programs</button>
@@ -61,6 +62,12 @@
                 <div class="panel-card"><div data-approvals></div></div>
             </section>
 
+            <section class="view" data-view-panel="partner-enquiries">
+                <h1>Partner Enquiries</h1>
+                <p class="sub">Commercial and technical requests submitted through WGIH. Review each request and coordinate the appropriate supplier or country-office follow-up.</p>
+                <div class="panel-card"><div data-partner-enquiries></div></div>
+            </section>
+
             <!-- Generic content views share one renderer -->
             <section class="view" data-view-panel="companies"><h1>Companies</h1><p class="sub">All company listings.</p><div class="panel-card"><button class="dbtn dbtn-green" data-new="companies"><i class="fas fa-plus"></i> Add company</button></div><div class="panel-card"><div data-list="companies"></div></div></section>
             <section class="view" data-view-panel="investors"><h1>Investors</h1><p class="sub">All investor profiles.</p><div class="panel-card"><button class="dbtn dbtn-green" data-new="investors"><i class="fas fa-plus"></i> Add investor</button></div><div class="panel-card"><div data-list="investors"></div></div></section>
@@ -87,7 +94,7 @@
     <div class="dash-modal" data-modal><div class="sheet"><div data-modal-body></div></div></div>
 
     <script src="dashboard-common.js"></script>
-    <script src="admin.js"></script>
+    <script src="admin.js?v=2"></script>
     <script src="admin-extras.js"></script>
     <script src="admin-cms.js"></script>
 </body>

@@ -86,5 +86,42 @@ const DOCX = Buffer.concat([Buffer.from([0x50, 0x4b, 3, 4]), Buffer.alloc(64)]);
   r = await pub('GET', '/api/public/hero_slides'); assert.ok(r.j.items.length > 0);
   r = await pub('GET', '/api/public/partners'); assert.ok(r.j.items.length > 0); console.log('ok  public countries/slides/partners');
   r = await pub('POST', '/api/upload'); assert.ok([403, 404].includes(r.s)); console.log('ok  legacy open /api/upload removed');
+  // Public supplier enquiries are routed into WGIH's private coordination inbox.
+  r = await pub('POST', '/api/applications', {
+    name: 'WGIH Test Lead',
+    email: 'lead@example.test',
+    org: 'Test Organisation',
+    message: 'Company: STAR.VISION\\nArea of interest: Satellite imagery\\nEnquiry type: Technical consultation\\nProject brief: Test request for the enquiry workflow.',
+    refType: 'company',
+    refId: 'star-vision'
+  });
+  assert.strictEqual(r.s, 201, JSON.stringify(r.j));
+  const inquiryId = r.j.id;
+  assert.ok(inquiryId);
+  assert.strictEqual(db.prepare("SELECT COUNT(*) n FROM applications WHERE id=? AND kind='partner_inquiry'").get(inquiryId).n, 1);
+
+  r = await pub('GET', '/api/applications');
+  assert.strictEqual(r.s, 401, 'public users must not read the WGIH enquiry inbox');
+  r = await rep('GET', '/api/applications');
+  assert.strictEqual(r.s, 403, 'country representatives must not read the central partner enquiry inbox');
+
+  r = await admin('GET', '/api/applications');
+  assert.strictEqual(r.s, 200, JSON.stringify(r.j));
+  assert.ok(r.j.items.some(item => item.id === inquiryId && item.ref_id === 'star-vision'));
+
+  r = await admin('PATCH', '/api/applications/' + inquiryId + '/handled', { handled: 1 });
+  assert.strictEqual(r.s, 200, JSON.stringify(r.j));
+  assert.strictEqual(db.prepare('SELECT handled FROM applications WHERE id=?').get(inquiryId).handled, 1);
+
+  r = await pub('POST', '/api/applications', {
+    name: 'X',
+    email: 'not-an-email',
+    message: 'This should be rejected as an invalid email address.',
+    refType: 'company',
+    refId: 'star-vision'
+  });
+  assert.strictEqual(r.s, 400);
+  console.log('ok  public STAR.VISION enquiry is stored, private to admins, and can be marked handled');
+
   console.log('\nALL CMS SMOKE TESTS PASSED'); server.close(); process.exit(0);
 })().catch((e) => { console.error('FAIL', e); process.exit(1); });

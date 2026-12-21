@@ -29,7 +29,7 @@ function migrateContent(db) {
   // If db not provided, create a new connection (for standalone runs)
   const inStandalone = !db;
   if (inStandalone) {
-    const dbPath = path.join(__dirname, '../../data/wgih.db');
+    const dbPath = process.env.DB_PATH || path.join(__dirname, '../../data/wgih.db');
     db = new Database(dbPath);
     db.pragma('foreign_keys = ON');
   }
