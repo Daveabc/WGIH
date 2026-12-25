@@ -627,6 +627,16 @@ function renderArticle(mount, item) {
             </section>
         `).join('')
         : (item.body || []).map(paragraph => `<p>${esc(paragraph)}</p>`).join('');
+    const gallery = Array.isArray(item.gallery) && item.gallery.length
+        ? `<section class="news-article-section">
+            <h2>Event Photo Gallery</h2>
+            <div class="gallery-mosaic">${item.gallery.map(photo => `
+                <a href="${esc(photo.image)}" target="_blank" rel="noopener">
+                    <img src="${esc(photo.image)}" alt="${esc(photo.alt || item.title)}" title="${esc(photo.caption || '')}" loading="lazy">
+                </a>
+            `).join('')}</div>
+        </section>`
+        : '';
 
     mount.innerHTML = `
         <article class="news-article" data-article-id="${esc(item.id)}">
@@ -646,6 +656,7 @@ function renderArticle(mount, item) {
                 <div class="news-article-main">
                     ${item.lead ? `<p class="news-article-lead">${esc(item.lead)}</p>` : ''}
                     ${sections}
+                    ${gallery}
                     ${item.imageCaption ? `<p class="news-article-caption"><i class="far fa-image"></i> ${esc(item.imageCaption)}</p>` : ''}
                     <div class="news-article-end">
                         <a class="news-article-back" href="news.html"><i class="fas fa-arrow-left"></i> Back to News &amp; Events</a>

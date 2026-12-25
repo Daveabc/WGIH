@@ -729,6 +729,67 @@ WGIH.countries = [
 
 WGIH.articles = [
   {
+    id: "wgih-hangzhou-office-zhejiang-africa-exchange-2026",
+    title: "WGIH Hangzhou Office Partners Visit Zhejiang–Africa Service Center and Discuss 2027 Plans",
+    date: "24 December 2026",
+    cat: "Institutional Cooperation",
+    image: "images/news/wgih-hangzhou-partners-visit-2026.webp",
+    imageAlt: "WGIH Hangzhou Office partners and colleagues at the Zhejiang–Africa Service Center",
+    imagePosition: "50% 45%",
+    imageCaption: "Partners of the WGIH Hangzhou Office and the Zhejiang–Africa Service Center during the exchange on 24 December 2026.",
+    lead: "On the afternoon of 24 December 2026, partners of the World Geospatial Information Home (WGIH) Hangzhou Office visited the new premises of the Zhejiang–Africa Service Center for an exchange focused on recent cooperation and plans for 2027. The visit combined a tour of the centre with practical discussions about future activities, information-sharing and resource coordination.",
+    sections: [
+      {
+        heading: "Visiting the New Zhejiang–Africa Service Center",
+        paragraphs: [
+          "The WGIH Hangzhou Office’s international organization partners visited the Service Center’s new premises and learned about the layout, service functions and arrangements for day-to-day coordination. The WGIH Hangzhou Office is based at the Zhejiang–Africa Service Center, and the two sides maintain close, regular contact.",
+          "As the liaison location for the Hangzhou Office, the Service Center continues to provide venue support, daily coordination and activity services, while maintaining regular communication with the office’s partners. The visit offered an opportunity to see the new facilities in person and to strengthen working relationships."
+        ]
+      },
+      {
+        heading: "Christmas Greetings and Appreciation",
+        paragraphs: [
+          "As the gathering took place on Christmas Eve, the Director of the Service Center presented holiday gifts to the visiting partners and extended Christmas greetings. The Director thanked them for their continued support and cooperation with the Center’s work and wished everyone a successful year of exchange and collaboration ahead."
+        ]
+      },
+      {
+        heading: "Reviewing 2026 and Discussing Priorities for 2027",
+        paragraphs: [
+          "The meeting began with informal conversations about recent work and daily life. Participants then briefly reviewed their exchanges and cooperation during 2026, looking back at activities held and items already taken forward.",
+          "Each partner subsequently shared plans and priorities for 2027. Drawing on the characteristics of their respective organizations, participants discussed annual work priorities, activity arrangements, ways to connect resources and opportunities for future cooperation. They expressed a shared interest in using the Hangzhou Office as a local platform to strengthen regular information-sharing, organize activities together and connect resources, while turning proposed cooperation items into practical actions."
+        ]
+      },
+      {
+        heading: "Visit to the China Cooperation Center for Special Economic Zones in BRICS Countries",
+        paragraphs: [
+          "After the meeting, the group visited the China Cooperation Center for Special Economic Zones in BRICS Countries. Participants learned about the development of the platform and the international cooperation resources it brings together. The visit provided useful reference for potential follow-up connections and future cooperation."
+        ]
+      }
+    ],
+    gallery: [
+      {
+        image: "images/news/wgih-hangzhou-office-exchange-2026.webp",
+        alt: "WGIH Hangzhou Office partners and Zhejiang–Africa Service Center colleagues at the office",
+        caption: "Partners meet at the WGIH Hangzhou Office."
+      },
+      {
+        image: "images/news/wgih-hangzhou-2027-planning-meeting-2026.webp",
+        alt: "Participants exchange updates and discuss plans around a meeting table",
+        caption: "Discussion on 2026 activities and priorities for 2027."
+      },
+      {
+        image: "images/news/wgih-hangzhou-partners-visit-2026.webp",
+        alt: "Participants pose together at the Zhejiang–Africa Service Center",
+        caption: "Group photograph at the Zhejiang–Africa Service Center."
+      },
+      {
+        image: "images/news/wgih-brics-cooperation-centre-visit-2026.webp",
+        alt: "Participants visit the China Cooperation Center for Special Economic Zones in BRICS Countries",
+        caption: "Visit to the China Cooperation Center for Special Economic Zones in BRICS Countries."
+      }
+    ]
+  },
+  {
     id: "kazakhstan-joint-education-mou",
     title: "WGIH and Kazakhstan’s Higher College of Geodesy, Cartography and Construction Sign Joint-Education MoU",
     date: "",
