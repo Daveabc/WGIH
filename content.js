@@ -798,8 +798,8 @@ WGIH.articles = [
         caption: "Fig. 3: 2026 Annual Conference on National Industry-Education Integration Community for Intelligent Surveying and Mapping."
       },
       {
-        image: "images/news/henan-college-seminar-discussion-2026.webp",
-        alt: "A participant speaking during the WGIH and Henan College exchange",
+        image: "images/news/henan-wgih-country-representatives-2026.png",
+        alt: "WGIH representatives from Kazakhstan, Nigeria, Ethiopia and Rwanda sharing overviews of geospatial industry and education in their countries",
         caption: "Fig. 4: WGIH representatives from Kazakhstan, Nigeria, Ethiopia and Rwanda shared overviews of geospatial industry and education in their countries."
       },
       {
