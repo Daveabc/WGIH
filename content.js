@@ -793,7 +793,7 @@ WGIH.articles = [
         caption: "Fig. 2: Henan Center of World Geospatial Information Home unveiled by Hans Ni, head of WGIH, and Prof. Lingjie Zhang, president of Henan College of Surveying and Mapping."
       },
       {
-        image: "images/home-slider/henan-college-delegation-2026.webp",
+        image: "images/home-slider/henan-college-delegation-2026.webp?v=69390acb",
         alt: "Participants attending the 2026 Annual Conference on National Industry-Education Integration Community for Intelligent Surveying and Mapping",
         caption: "Fig. 3: 2026 Annual Conference on National Industry-Education Integration Community for Intelligent Surveying and Mapping."
       },
