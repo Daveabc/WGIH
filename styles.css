@@ -482,6 +482,12 @@ body {
     right: 0;
     bottom: 0;
     background: linear-gradient(135deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 102, 204, 0.2) 100%); /* dark -> blue, matches --primary-teal */
+}
+
+/* Keep the two Henan photos clearer without changing the slider layout or other slides. */
+.slide img[src*="henan-college-delegation-2026.webp"] + .slide-overlay,
+.slide img[src*="henan-college-training-visit-2026.webp"] + .slide-overlay {
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 102, 204, 0.06) 100%);
     z-index: 1;
 }
 
