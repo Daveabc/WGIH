@@ -2125,3 +2125,150 @@ body {
     }
 }
 
+
+
+/* ===== COMPACT MOBILE HEADER AND HOMEPAGE ORDER ===== */
+/* Keep the brand and key controls visible without letting the header dominate a phone screen. */
+@media (max-width: 768px) {
+    .header-top {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+        padding: 6px 12px 7px;
+    }
+    .header-left {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        width: 100%;
+        min-width: 0;
+    }
+    .logo-section {
+        gap: 8px;
+        min-width: 0;
+    }
+    .logo {
+        height: 34px;
+        width: auto;
+    }
+    .logo-text {
+        font-size: 11px;
+        line-height: 1.15;
+    }
+    .org-name { font-size: 14px; }
+    .org-subtitle { font-size: 8px; }
+    .tagline { display: none; }
+
+    .header-right {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        min-width: 0;
+        padding: 0;
+    }
+    .language-selector {
+        flex: 0 0 auto;
+        gap: 4px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+    .language-selector select {
+        max-width: 62px;
+        font-size: 11px;
+    }
+    .auth-buttons {
+        flex: 0 0 auto;
+        gap: 6px;
+    }
+    .login-btn,
+    .register-btn {
+        padding: 5px 9px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+    .search-box {
+        flex: 1 1 88px;
+        min-width: 70px;
+        max-width: 120px;
+        margin-left: auto;
+    }
+    .search-box input {
+        min-width: 0;
+        width: 100%;
+        padding: 6px 7px;
+        font-size: 11px;
+    }
+    .search-box button {
+        flex: 0 0 30px;
+        width: 30px;
+        height: 28px;
+        padding: 0 7px;
+        font-size: 13px;
+    }
+    .nav-toggle {
+        margin: 4px 12px;
+        padding: 5px 10px;
+        font-size: 14px;
+    }
+}
+
+/* Keep the home feature sequence predictable on phones/tablets, even when CMS ordering changes. */
+@media (max-width: 1024px) {
+    .hero-section-wrapper {
+        display: flex;
+        flex-direction: column;
+    }
+    .hero-section-wrapper > .hero-section {
+        order: 1;
+        width: 100%;
+        flex: 0 0 auto;
+    }
+    .hero-section-wrapper > .news-sidebar {
+        order: 2;
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-top {
+        gap: 4px;
+        padding: 5px 10px 6px;
+    }
+    .logo { height: 31px; }
+    .logo-text { font-size: 10px; }
+    .org-name { font-size: 13px; }
+    .org-subtitle { font-size: 7.5px; }
+    .header-right { gap: 6px; }
+    .auth-buttons { gap: 5px; }
+    .login-btn,
+    .register-btn {
+        padding: 5px 7px;
+        font-size: 10px;
+    }
+    .search-box {
+        min-width: 66px;
+        max-width: 105px;
+    }
+    .search-box input {
+        padding: 5px 6px;
+        font-size: 10px;
+    }
+    .search-box button {
+        flex-basis: 27px;
+        width: 27px;
+        padding: 0 6px;
+    }
+}
+@media (max-width: 340px) {
+    .language-selector { gap: 2px; }
+    .language-selector select { max-width: 54px; font-size: 10px; }
+    .login-btn,
+    .register-btn { padding: 4px 6px; font-size: 9.5px; }
+    .search-box { min-width: 60px; max-width: 92px; }
+}
