@@ -733,7 +733,7 @@ WGIH.articles = [
     title: "WGIH Representatives Participate in International Cooperation and Exchange Seminar in Zhengzhou, China",
     date: "26–27 December 2026",
     cat: "Institutional Cooperation",
-    image: "images/news/henan-college-international-seminar-2026.webp",
+    image: "images/news/henan-college-international-seminar-2026.svg",
     imageAlt: "Participants at the international cooperation and exchange seminar at Henan College of Surveying and Mapping in Zhengzhou",
     imagePosition: "50% 50%",
     imageCaption: "The WGIH delegation participates in the international cooperation and exchange seminar at Henan College of Surveying and Mapping, Zhengzhou, 26–27 December 2026.",
@@ -771,22 +771,22 @@ WGIH.articles = [
     ],
     gallery: [
       {
-        image: "images/home-slider/henan-college-delegation-2026.webp",
+        image: "images/home-slider/henan-college-delegation-2026.svg",
         alt: "WGIH delegation and college representatives posing together outside Henan College of Surveying and Mapping",
         caption: "The WGIH delegation at Henan College of Surveying and Mapping."
       },
       {
-        image: "images/home-slider/henan-college-training-visit-2026.webp",
+        image: "images/home-slider/henan-college-training-visit-2026.svg",
         alt: "Delegates viewing surveying and geospatial equipment during the college visit",
         caption: "A visit to the college's surveying and geospatial training equipment."
       },
       {
-        image: "images/news/henan-college-seminar-discussion-2026.webp",
+        image: "images/news/henan-college-seminar-discussion-2026.svg",
         alt: "Participants taking part in a seminar discussion at the college",
         caption: "Institutional exchange and discussion during the seminar."
       },
       {
-        image: "images/news/henan-college-practical-training-visit-2026.webp",
+        image: "images/news/henan-college-practical-training-visit-2026.svg",
         alt: "Participants viewing practical surveying training equipment",
         caption: "Learning about practical training facilities and equipment."
       }
