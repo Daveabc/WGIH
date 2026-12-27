@@ -631,9 +631,12 @@ function renderArticle(mount, item) {
         ? `<section class="news-article-section">
             <h2>Event Photo Gallery</h2>
             <div class="gallery-mosaic">${item.gallery.map(photo => `
-                <a href="${esc(photo.image)}" target="_blank" rel="noopener">
-                    <img src="${esc(photo.image)}" alt="${esc(photo.alt || item.title)}" title="${esc(photo.caption || '')}" loading="lazy">
-                </a>
+                <figure class="article-photo">
+                    <a href="${esc(photo.image)}" target="_blank" rel="noopener">
+                        <img src="${esc(photo.image)}" alt="${esc(photo.alt || item.title)}" loading="lazy">
+                    </a>
+                    ${photo.caption ? `<figcaption>${esc(photo.caption)}</figcaption>` : ''}
+                </figure>
             `).join('')}</div>
         </section>`
         : '';
