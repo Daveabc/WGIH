@@ -2105,3 +2105,23 @@ body {
     .solutions-catalogue-link { transition: none; }
     .solution-tile:hover { transform: none; }
 }
+
+/* Position hero-slider captions in the lower image area to keep faces unobstructed. */
+.hero-slider .slide-content {
+    top: auto;
+    bottom: 8%;
+    transform: none;
+}
+
+@media (max-width: 768px) {
+    .hero-slider .slide-content {
+        bottom: 10%;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-slider .slide-content {
+        bottom: 12%;
+    }
+}
+
