@@ -28,6 +28,11 @@ function initializeSlider() {
 
     const host = slider.parentElement;
     const slides = Array.from(slider.querySelectorAll('.slide'));
+    // Keep the curated Henan College feature as the first slide, regardless of DOM injection order.
+    const featuredSlide = slider.querySelector('.slide img[src*="college-slider1.jpg"]');
+    if (featuredSlide && featuredSlide.parentElement !== slider.firstElementChild) {
+        slider.insertBefore(featuredSlide.parentElement, slider.firstElementChild);
+    }
     const indicators = Array.from(host.querySelectorAll('.slide-indicators .indicator'));
     const prevBtn = host.querySelector('.nav-prev');
     const nextBtn = host.querySelector('.nav-next');
