@@ -40,7 +40,7 @@ function initializeSlider() {
 
     let currentSlide = Math.max(0, slides.findIndex(slide => slide.classList.contains('active')));
     let timer = null;
-    const intervalMs = 6000;
+    const intervalMs = 3500;
 
     const showSlide = (n) => {
         currentSlide = (n + slides.length) % slides.length;
