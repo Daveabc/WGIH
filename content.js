@@ -781,6 +781,13 @@ WGIH.articles = [
         ]
       }
     ],
+    inlineFigures: [
+      { afterLead: true, galleryIndex: 2 },
+      { sectionIndex: 0, afterParagraph: 1, galleryIndex: 0 },
+      { sectionIndex: 0, afterParagraph: 2, galleryIndex: 1 },
+      { sectionIndex: 3, afterParagraph: 1, galleryIndex: 3 },
+      { sectionIndex: 3, afterParagraph: 3, galleryIndex: 4 }
+    ],
     gallery: [
       {
         image: "images/home-slider/dec-27-2026-2.png",
