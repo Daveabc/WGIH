@@ -727,68 +727,85 @@ WGIH.countries = [
     facts: [["Office city", "Pretoria"], ["Role", "Sample southern office"], ["Focus", "Industry and energy"]] }
 ];
 
-WGIH.articles = [
+WGIH.articles = [ 
   {
     id: "wgih-zhengzhou-henan-college-seminar-2026",
-    title: "WGIH Representatives Participate in International Cooperation and Exchange Seminar in Zhengzhou, China",
-    date: "26–27 December 2026",
+    title: "Henan Center of World Geospatial Information Home Established",
+    date: "27 December 2026",
     cat: "Institutional Cooperation",
-    image: "images/news/henan-college-international-seminar-2026.webp",
-    imageAlt: "Participants at the international cooperation and exchange seminar at Henan College of Surveying and Mapping in Zhengzhou",
+    image: "images/home-slider/dec-27-2026-3.png",
+    imageAlt: "Official identity graphic of the Henan Center of World Geospatial Information Home",
     imagePosition: "50% 50%",
-    imageCaption: "The WGIH delegation participates in the international cooperation and exchange seminar at Henan College of Surveying and Mapping, Zhengzhou, 26–27 December 2026.",
-    lead: "Representatives of World Geoinformation Home (WGIH), led by its President, Mr. Hans Ni, participated in the International Cooperation and Exchange Seminar and related institutional activities held on 26–27 December 2026 at Henan College of Surveying and Mapping (河南测绘职业学院) in Zhengzhou, Henan Province, China. The delegation brought together country representatives from several regions: Mr. Dawit Kassaw, Ethiopian Representative; Ms. Glory, Nigerian Representative; Ms. Aigerim S., Kazakhstan Representative; and Ms. Yvonne, Rwandan Representative.",
+    lead: "On December 27, 2026, the Annual Conference on National Industry-Education Integration Community for Intelligent Surveying and Mapping was held at Henan College of Surveying and Mapping. More than 100 professionals from surveying and mapping vocational and technical colleges, universities and enterprises across China attended. During the conference, Deqing iSpatial Co., Ltd. (the operator of World Geospatial Information Home, WGIH) and Henan College of Surveying and Mapping officially signed a cooperation agreement to jointly build the Henan Center of World Geospatial Information Home and unveiled the center.",
     sections: [
       {
-        heading: "International Exchange in Zhengzhou",
+        heading: "A New Regional Hub for International Geospatial Cooperation",
         paragraphs: [
-          "The two-day visit provided an opportunity for WGIH representatives to engage with the college community and exchange perspectives on international cooperation in surveying, mapping and geospatial education. The programme included institutional activities and discussions with the college's leadership.",
-          "The visit brought together WGIH's international network and a specialist higher vocational institution based in Zhengzhou, creating a setting for academic and professional knowledge exchange."
+          "The agreement establishes a framework for Deqing iSpatial Co., Ltd., the operator of World Geospatial Information Home (WGIH), and Henan College of Surveying and Mapping to jointly build the Henan Center of World Geospatial Information Home. The center was officially unveiled during the conference on December 27, 2026.",
+          "The signing was completed by Hans Ni, head of WGIH, and Prof. Chunyang Li, vice president of Henan College of Surveying and Mapping. The center was unveiled by Hans Ni and Prof. Lingjie Zhang, president of the college."
         ]
       },
       {
-        heading: "Discussions with College Leadership",
+        heading: "Henan College of Surveying and Mapping",
         paragraphs: [
-          "The WGIH delegation held constructive discussions with the President and academic deans of Henan College of Surveying and Mapping. The exchange focused on potential ways to strengthen international academic and institutional cooperation.",
-          "Topics discussed included exchange programmes for teachers, academic staff and students; the joint development and publication of academic books and educational materials; knowledge and experience sharing in surveying, mapping and geospatial technologies; academic collaboration and joint research; and professional capacity development.",
-          "The participants also explored future partnerships and other areas of mutual interest, considering how the institutions' respective experience and capabilities could support practical cooperation."
+          "Henan College of Surveying and Mapping was founded in 1978. It is the only public college in China specializing in surveying, mapping and geospatial information that is registered with the Ministry of Education and qualified to enroll students for full-time regular higher education.",
+          "The college has two provincial-level virtual simulation training bases, two provincial-level research platforms, and a Henan Provincial Vocational College “Double-Qualified” Teacher Training and Development Base. It has been approved as a construction entity of a high-level specialty group under the second phase of Henan Province’s “Double High Education” Program, and is a core base for cultivating high-quality technical and skilled talents in the surveying, mapping and geospatial information industry.",
+          "The college has the operational foundation and international channels to undertake the regional functions of World Geospatial Information Home."
         ]
       },
       {
-        heading: "Connecting Education, Research and Professional Practice",
+        heading: "Three Core Functions of the Henan Center",
         paragraphs: [
-          "The discussions highlighted the value of connecting technical education with the evolving needs of the geospatial sector. Areas such as GNSS, geographic information systems (GIS), remote sensing, UAV surveying, digital mapping, engineering surveying and land-resource management offer opportunities for exchange between educators, students and practitioners.",
-          "Both sides expressed interest in strengthening institutional connections and exploring practical opportunities for long-term cooperation. The seminar provided a platform for sharing educational experience and identifying possible areas for follow-up. The discussions were exploratory; specific activities and arrangements remain subject to further coordination between the parties."
+          "The Henan Center of World Geospatial Information Home will undertake three core functions.",
+          "First, it will serve as a “relay station” for international geospatial information resources to reach Henan and for Henan geospatial information enterprises to expand internationally.",
+          "Second, it will serve as a “practical training base” through which surveying, mapping and geospatial information vocational education can empower international industry cooperation.",
+          "Third, it will serve as a “demonstration site” for high-level internationalization in the “Double High Education” construction of vocational education."
         ]
       },
       {
-        heading: "WGIH's Commitment to Global Geospatial Cooperation",
+        heading: "Building Practical International Cooperation",
         paragraphs: [
-          "WGIH remains committed to promoting global geospatial cooperation, advancing knowledge exchange and connecting educational institutions, professionals and industry stakeholders across countries.",
-          "Through its international network, WGIH seeks to support dialogue between institutions and help identify practical opportunities for education, research, professional development and collaboration across the surveying, mapping and wider geospatial community."
+          "To enable the Henan Center to carry out its work pragmatically, on the afternoon of December 26, 2026, following multiple prior exchanges between the two parties, Hans Ni, head of WGIH, together with WGIH representatives from Kazakhstan, Nigeria, Ethiopia and Rwanda, held in-depth matching and exchange discussions with the college leadership and deans of relevant schools of Henan College of Surveying and Mapping.",
+          "Both sides identified potential cooperation with vocational colleges in the relevant countries in areas including international textbooks, courses, trainer training, student and faculty exchanges, student skills competitions, and vocational education standards.",
+          "The discussions connected the college’s specialist education and training capabilities with WGIH’s international network, helping identify practical areas for follow-up cooperation."
+        ]
+      },
+      {
+        heading: "About World Geospatial Information Home (WGIH)",
+        paragraphs: [
+          "World Geospatial Information Home (WGIH) is an international cooperation and exchange platform for the geospatial information industry established with the support of the Deqing County People’s Government, leveraging the advantages of the United Nations Global Geospatial Knowledge and Innovation Centre located in Deqing and the industrial foundation of Deqing Geospatial Information Town.",
+          "The platform was officially announced at the first UN GEONOW on October 21, 2024; in January 2025, it launched construction while operating; and on May 30, 2025, during the 9th National Science and Technology Workers’ Day, it was officially unveiled and put into operation.",
+          "The platform adopts an innovative operating mechanism of “government sets the stage, societies make connections, and enterprise operates.” It brings together an international reception hub for the overseas geospatial information industry, attracts geospatial information-related associations, societies, industrial institutions and technical teams from Belt and Road partner countries to establish liaison offices and representative offices, and thereby builds a precise, efficient and pragmatic international cooperation platform for the geospatial information industry.",
+          "It promotes knowledge sharing and capacity building, advances project cooperation and industrial implementation, and injects new momentum into global geospatial information governance and the development of the geospatial information industry. Currently, WGIH has signed residency agreements with relevant institutions in 17 countries and has carried out fruitful work.",
+          "To empower more enterprises to “go global,” the Beijing Office, Hainan Office and Hangzhou Office of WGIH have been established successively. Welcome to cooperate and please feel free to inquire."
         ]
       }
     ],
     gallery: [
       {
-        image: "images/home-slider/henan-college-delegation-2026.webp",
-        alt: "WGIH delegation and college representatives posing together outside Henan College of Surveying and Mapping",
-        caption: "The WGIH delegation at Henan College of Surveying and Mapping."
+        image: "images/home-slider/dec-27-2026-2.png",
+        alt: "Hans Ni and Prof. Chunyang Li signing the cooperation agreement for the Henan Center of World Geospatial Information Home",
+        caption: "Fig. 1: Agreement signed by Hans Ni, head of WGIH, and Prof. Chunyang Li, vice president of Henan College of Surveying and Mapping."
       },
       {
-        image: "images/home-slider/henan-college-training-visit-2026.webp",
-        alt: "Delegates viewing surveying and geospatial equipment during the college visit",
-        caption: "A visit to the college's surveying and geospatial training equipment."
+        image: "images/home-slider/dec-27-2026-1.png",
+        alt: "Hans Ni and Prof. Lingjie Zhang unveiling the Henan Center of World Geospatial Information Home",
+        caption: "Fig. 2: Henan Center of World Geospatial Information Home unveiled by Hans Ni, head of WGIH, and Prof. Lingjie Zhang, president of Henan College of Surveying and Mapping."
+      },
+      {
+        image: "images/news/henan-college-international-seminar-2026.webp",
+        alt: "Participants attending the 2026 Annual Conference on National Industry-Education Integration Community for Intelligent Surveying and Mapping",
+        caption: "Fig. 3: 2026 Annual Conference on National Industry-Education Integration Community for Intelligent Surveying and Mapping."
       },
       {
         image: "images/news/henan-college-seminar-discussion-2026.webp",
-        alt: "Participants taking part in a seminar discussion at the college",
-        caption: "Institutional exchange and discussion during the seminar."
+        alt: "A participant speaking during the WGIH and Henan College exchange",
+        caption: "Fig. 4: WGIH representatives from Kazakhstan, Nigeria, Ethiopia and Rwanda shared overviews of geospatial industry and education in their countries."
       },
       {
-        image: "images/news/henan-college-practical-training-visit-2026.webp",
-        alt: "Participants viewing practical surveying training equipment",
-        caption: "Learning about practical training facilities and equipment."
+        image: "images/home-slider/college-slider1.jpg",
+        alt: "WGIH delegation and Henan College representatives during their institutional cooperation visit",
+        caption: "Fig. 5: Group photo of the WGIH delegation and Henan College representatives."
       }
     ]
   },
