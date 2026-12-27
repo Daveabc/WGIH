@@ -2321,33 +2321,37 @@ body {
 }
 
 
-/* MOBILE HERO CAPTION FIT: keep the photo visible and size the caption to the device. */
+/* MOBILE HERO CAPTION FIT: lighter, more compact caption panel on phones only. */
 @media (max-width: 768px) {
     .hero-slider .slide .slide-content {
         top: auto !important;
-        bottom: 44px !important;
-        left: 14px !important;
-        right: 14px !important;
-        width: auto !important;
-        max-width: none !important;
+        bottom: 42px !important;
+        left: 4% !important;
+        right: auto !important;
+        width: 92% !important;
+        max-width: 540px !important;
         transform: none !important;
         box-sizing: border-box;
-        padding: 11px 13px 10px;
-        border-radius: 10px;
-        background: linear-gradient(90deg, rgba(3, 18, 10, 0.84), rgba(3, 18, 10, 0.62));
-        backdrop-filter: blur(2px);
+        padding: 8px 11px 8px;
+        border-radius: 9px;
+        background: linear-gradient(90deg, rgba(3, 18, 10, 0.70), rgba(3, 18, 10, 0.46));
+        backdrop-filter: blur(1.5px);
     }
 
     .hero-slider .slide .slide-content h1 {
-        font-size: clamp(16px, 2.5vw, 21px);
-        line-height: 1.12;
-        margin: 0 0 6px;
+        font-size: clamp(15px, 2.3vw, 19px);
+        line-height: 1.1;
+        margin: 0 0 5px;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
     }
 
     .hero-slider .slide .slide-content p {
-        font-size: 12px;
-        line-height: 1.35;
-        margin: 0 0 8px;
+        font-size: 11px;
+        line-height: 1.3;
+        margin: 0 0 6px;
         display: -webkit-box;
         -webkit-box-orient: vertical;
         -webkit-line-clamp: 2;
@@ -2355,13 +2359,13 @@ body {
     }
 
     .hero-slider .slide .slide-content > div {
-        gap: 6px !important;
+        gap: 5px !important;
     }
 
     .hero-slider .slide .slide-content .cta-button {
-        padding: 7px 11px;
-        font-size: 11px;
-        line-height: 1.2;
+        padding: 6px 10px;
+        font-size: 10.5px;
+        line-height: 1.15;
         border-radius: 5px;
     }
 
@@ -2395,28 +2399,30 @@ body {
 
 @media (max-width: 480px) {
     .hero-slider .slide .slide-content {
-        bottom: 36px !important;
-        left: 8px !important;
-        right: 8px !important;
-        padding: 8px 10px 9px;
+        bottom: 34px !important;
+        left: 6% !important;
+        width: 88% !important;
+        padding: 7px 9px 7px;
         border-radius: 8px;
+        background: linear-gradient(90deg, rgba(3, 18, 10, 0.66), rgba(3, 18, 10, 0.42));
     }
 
     .hero-slider .slide .slide-content h1 {
-        font-size: clamp(14px, 4vw, 17px);
-        line-height: 1.12;
-        margin-bottom: 5px;
+        font-size: clamp(13px, 3.7vw, 16px);
+        line-height: 1.1;
+        margin-bottom: 4px;
     }
 
     .hero-slider .slide .slide-content p {
-        font-size: 10.5px;
-        line-height: 1.28;
-        margin-bottom: 6px;
+        font-size: 10px;
+        line-height: 1.25;
+        margin-bottom: 5px;
+        -webkit-line-clamp: 1;
     }
 
     .hero-slider .slide .slide-content .cta-button {
-        padding: 6px 9px;
-        font-size: 10px;
+        padding: 5px 8px;
+        font-size: 9.5px;
     }
 
     .hero-slider .slide-nav {
