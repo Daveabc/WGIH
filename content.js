@@ -729,6 +729,70 @@ WGIH.countries = [
 
 WGIH.articles = [
   {
+    id: "wgih-zhengzhou-henan-college-seminar-2026",
+    title: "WGIH Representatives Participate in International Cooperation and Exchange Seminar in Zhengzhou, China",
+    date: "26–27 December 2026",
+    cat: "Institutional Cooperation",
+    image: "images/news/henan-college-international-seminar-2026.webp",
+    imageAlt: "Participants at the international cooperation and exchange seminar at Henan College of Surveying and Mapping in Zhengzhou",
+    imagePosition: "50% 50%",
+    imageCaption: "The WGIH delegation participates in the international cooperation and exchange seminar at Henan College of Surveying and Mapping, Zhengzhou, 26–27 December 2026.",
+    lead: "Representatives of World Geoinformation Home (WGIH), led by its President, Mr. Hans Ni, participated in the International Cooperation and Exchange Seminar and related institutional activities held on 26–27 December 2026 at Henan College of Surveying and Mapping (河南测绘职业学院) in Zhengzhou, Henan Province, China. The delegation brought together country representatives from several regions: Mr. Dawit Kassaw, Ethiopian Representative; Ms. Glory, Nigerian Representative; Ms. Aigerim S., Kazakhstan Representative; and Ms. Yvonne, Rwandan Representative.",
+    sections: [
+      {
+        heading: "International Exchange in Zhengzhou",
+        paragraphs: [
+          "The two-day visit provided an opportunity for WGIH representatives to engage with the college community and exchange perspectives on international cooperation in surveying, mapping and geospatial education. The programme included institutional activities and discussions with the college's leadership.",
+          "The visit brought together WGIH's international network and a specialist higher vocational institution based in Zhengzhou, creating a setting for academic and professional knowledge exchange."
+        ]
+      },
+      {
+        heading: "Discussions with College Leadership",
+        paragraphs: [
+          "The WGIH delegation held constructive discussions with the President and academic deans of Henan College of Surveying and Mapping. The exchange focused on potential ways to strengthen international academic and institutional cooperation.",
+          "Topics discussed included exchange programmes for teachers, academic staff and students; the joint development and publication of academic books and educational materials; knowledge and experience sharing in surveying, mapping and geospatial technologies; academic collaboration and joint research; and professional capacity development.",
+          "The participants also explored future partnerships and other areas of mutual interest, considering how the institutions' respective experience and capabilities could support practical cooperation."
+        ]
+      },
+      {
+        heading: "Connecting Education, Research and Professional Practice",
+        paragraphs: [
+          "The discussions highlighted the value of connecting technical education with the evolving needs of the geospatial sector. Areas such as GNSS, geographic information systems (GIS), remote sensing, UAV surveying, digital mapping, engineering surveying and land-resource management offer opportunities for exchange between educators, students and practitioners.",
+          "Both sides expressed interest in strengthening institutional connections and exploring practical opportunities for long-term cooperation. The seminar provided a platform for sharing educational experience and identifying possible areas for follow-up. The discussions were exploratory; specific activities and arrangements remain subject to further coordination between the parties."
+        ]
+      },
+      {
+        heading: "WGIH's Commitment to Global Geospatial Cooperation",
+        paragraphs: [
+          "WGIH remains committed to promoting global geospatial cooperation, advancing knowledge exchange and connecting educational institutions, professionals and industry stakeholders across countries.",
+          "Through its international network, WGIH seeks to support dialogue between institutions and help identify practical opportunities for education, research, professional development and collaboration across the surveying, mapping and wider geospatial community."
+        ]
+      }
+    ],
+    gallery: [
+      {
+        image: "images/home-slider/henan-college-delegation-2026.webp",
+        alt: "WGIH delegation and college representatives posing together outside Henan College of Surveying and Mapping",
+        caption: "The WGIH delegation at Henan College of Surveying and Mapping."
+      },
+      {
+        image: "images/home-slider/henan-college-training-visit-2026.webp",
+        alt: "Delegates viewing surveying and geospatial equipment during the college visit",
+        caption: "A visit to the college's surveying and geospatial training equipment."
+      },
+      {
+        image: "images/news/henan-college-seminar-discussion-2026.webp",
+        alt: "Participants taking part in a seminar discussion at the college",
+        caption: "Institutional exchange and discussion during the seminar."
+      },
+      {
+        image: "images/news/henan-college-practical-training-visit-2026.webp",
+        alt: "Participants viewing practical surveying training equipment",
+        caption: "Learning about practical training facilities and equipment."
+      }
+    ]
+  },
+  {
     id: "wgih-hangzhou-office-zhejiang-africa-exchange-2026",
     title: "WGIH Hangzhou Office Partners Visit Zhejiang–Africa Service Center and Discuss 2027 Plans",
     date: "24 December 2026",
