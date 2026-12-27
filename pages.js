@@ -619,62 +619,164 @@ function renderCountry(mount, item) {
 
 function renderArticle(mount, item) {
     document.title = item.title + ' | WGIH News';
+
+    const inlineFigures = Array.isArray(item.inlineFigures) ? item.inlineFigures : [];
+    const renderInlineFigure = function (placement) {
+        const photo = item.gallery && item.gallery[placement.galleryIndex];
+        if (!photo) return '';
+        return '<figure class="news-article-inline-figure">' +
+            '<img src="' + esc(photo.image) + '" alt="' + esc(photo.alt || item.title) + '" loading="lazy">' +
+            (photo.caption ? '<figcaption>' + esc(photo.caption) + '</figcaption>' : '') +
+            '</figure>';
+    };
+    const leadFigures = inlineFigures
+        .filter(function (placement) { return placement.afterLead; })
+        .map(renderInlineFigure).join('');
+
     const sections = Array.isArray(item.sections) && item.sections.length
-        ? item.sections.map(section => `
-            <section class="news-article-section">
-                <h2>${esc(section.heading || '')}</h2>
-                ${(section.paragraphs || []).map(paragraph => `<p>${esc(paragraph)}</p>`).join('')}
-            </section>
-        `).join('')
-        : (item.body || []).map(paragraph => `<p>${esc(paragraph)}</p>`).join('');
+        ? item.sections.map(function (section, sectionIndex) {
+            const paragraphs = (section.paragraphs || []).map(function (paragraph, paragraphIndex) {
+                const figures = inlineFigures.filter(function (placement) {
+                    return placement.sectionIndex === sectionIndex &&
+                        placement.afterParagraph === paragraphIndex + 1;
+                }).map(renderInlineFigure).join('');
+                return '<p>' + esc(paragraph) + '</p>' + figures;
+            }).join('');
+            return '<section class="news-article-section">' +
+                '<h2>' + esc(section.heading || '') + '</h2>' + paragraphs +
+                '</section>';
+        }).join('')
+        : (item.body || []).map(function (paragraph) {
+            return '<p>' + esc(paragraph) + '</p>';
+        }).join('');
+
     const gallery = Array.isArray(item.gallery) && item.gallery.length
-        ? `<section class="news-article-section">
-            <h2>Event Photo Gallery</h2>
-            <div class="gallery-mosaic">${item.gallery.map(photo => `
-                <figure class="article-photo">
-                    <a href="${esc(photo.image)}" target="_blank" rel="noopener">
-                        <img src="${esc(photo.image)}" alt="${esc(photo.alt || item.title)}" loading="lazy">
-                    </a>
-                    ${photo.caption ? `<figcaption>${esc(photo.caption)}</figcaption>` : ''}
-                </figure>
-            `).join('')}</div>
-        </section>`
+        ? '<section class="news-article-section">' +
+            '<h2>Event Photo Gallery</h2>' +
+            '<div class="gallery-mosaic">' + item.gallery.map(function (photo, index) {
+                return '<figure class="article-photo">' +
+                    '<a href="' + esc(photo.image) + '" class="article-gallery-link" data-gallery-index="' + index +
+                    '" aria-label="View image ' + (index + 1) + ': ' + esc(photo.alt || item.title) + '">' +
+                    '<img src="' + esc(photo.image) + '" alt="' + esc(photo.alt || item.title) + '" loading="lazy">' +
+                    '</a>' +
+                    (photo.caption ? '<figcaption>' + esc(photo.caption) + '</figcaption>' : '') +
+                    '</figure>';
+            }).join('') + '</div></section>'
         : '';
 
-    mount.innerHTML = `
-        <article class="news-article" data-article-id="${esc(item.id)}">
-            <header class="news-article-hero">
-                <img class="news-article-cover" src="${esc(item.image || '')}" alt="${esc(item.imageAlt || item.title)}"
-                     style="object-position:${esc(item.imagePosition || '50% 45%')};">
-                <div class="news-article-cover-shade"></div>
-                <div class="news-article-hero-content">
-                    <a class="news-article-breadcrumb" href="news.html"><i class="fas fa-arrow-left"></i> News &amp; Events</a>
-                    <span class="news-article-category">${esc(item.cat || 'WGIH News')}</span>
-                    <h1>${esc(item.title)}</h1>
-                    ${item.date ? `<p class="news-article-date"><i class="far fa-calendar"></i> ${esc(item.date)}</p>` : ''}
-                </div>
-            </header>
+    const lightbox = Array.isArray(item.gallery) && item.gallery.length
+        ? '<div class="article-gallery-lightbox" data-gallery-lightbox hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Event photo gallery">' +
+            '<button type="button" class="article-gallery-close" data-gallery-action="close" aria-label="Close gallery"><i class="fas fa-times"></i></button>' +
+            '<button type="button" class="article-gallery-prev" data-gallery-action="prev" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>' +
+            '<figure class="article-gallery-viewer-figure">' +
+                '<img data-lightbox-image src="" alt="">' +
+                '<figcaption data-lightbox-caption></figcaption>' +
+            '</figure>' +
+            '<button type="button" class="article-gallery-next" data-gallery-action="next" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>' +
+            '<div class="article-gallery-counter" data-gallery-counter></div>' +
+          '</div>'
+        : '';
 
-            <div class="news-article-layout">
-                <div class="news-article-main">
-                    ${item.lead ? `<p class="news-article-lead">${esc(item.lead)}</p>` : ''}
-                    ${sections}
-                    ${gallery}
-                    ${item.imageCaption ? `<p class="news-article-caption"><i class="far fa-image"></i> ${esc(item.imageCaption)}</p>` : ''}
-                    <div class="news-article-end">
-                        <a class="news-article-back" href="news.html"><i class="fas fa-arrow-left"></i> Back to News &amp; Events</a>
-                    </div>
-                </div>
-                <aside class="news-article-aside">
-                    <span class="news-article-aside-kicker">WGIH NEWSROOM</span>
-                    <h2>Connecting institutions, expertise and opportunities.</h2>
-                    <p>Follow WGIH’s institutional engagements, international cooperation and developments across the geospatial community.</p>
-                    <a href="news.html">Browse more news <i class="fas fa-arrow-right"></i></a>
-                </aside>
-            </div>
-        </article>`;
+    mount.innerHTML =
+        '<article class="news-article" data-article-id="' + esc(item.id) + '">' +
+            '<header class="news-article-hero">' +
+                '<img class="news-article-cover" src="' + esc(item.image || '') + '" alt="' + esc(item.imageAlt || item.title) + '"' +
+                    ' style="object-position:' + esc(item.imagePosition || '50% 45%') + ';">' +
+                '<div class="news-article-cover-shade"></div>' +
+                '<div class="news-article-hero-content">' +
+                    '<a class="news-article-breadcrumb" href="news.html"><i class="fas fa-arrow-left"></i> News &amp; Events</a>' +
+                    '<span class="news-article-category">' + esc(item.cat || 'WGIH News') + '</span>' +
+                    '<h1>' + esc(item.title) + '</h1>' +
+                    (item.date ? '<p class="news-article-date"><i class="far fa-calendar"></i> ' + esc(item.date) + '</p>' : '') +
+                '</div>' +
+            '</header>' +
+            '<div class="news-article-layout">' +
+                '<div class="news-article-main">' +
+                    (item.lead ? '<p class="news-article-lead">' + esc(item.lead) + '</p>' : '') +
+                    leadFigures +
+                    sections +
+                    gallery +
+                    (item.imageCaption ? '<p class="news-article-caption"><i class="far fa-image"></i> ' + esc(item.imageCaption) + '</p>' : '') +
+                    '<div class="news-article-end"><a class="news-article-back" href="news.html"><i class="fas fa-arrow-left"></i> Back to News &amp; Events</a></div>' +
+                '</div>' +
+                '<aside class="news-article-aside">' +
+                    '<span class="news-article-aside-kicker">WGIH NEWSROOM</span>' +
+                    '<h2>Connecting institutions, expertise and opportunities.</h2>' +
+                    '<p>Follow WGIH’s institutional engagements, international cooperation and developments across the geospatial community.</p>' +
+                    '<a href="news.html">Browse more news <i class="fas fa-arrow-right"></i></a>' +
+                '</aside>' +
+            '</div>' +
+            lightbox +
+        '</article>';
+
+    const root = mount.querySelector('.news-article');
+    const viewer = root && root.querySelector('[data-gallery-lightbox]');
+    if (!viewer || !item.gallery || !item.gallery.length) return;
+
+    const viewerImage = viewer.querySelector('[data-lightbox-image]');
+    const viewerCaption = viewer.querySelector('[data-lightbox-caption]');
+    const viewerCounter = viewer.querySelector('[data-gallery-counter]');
+    const closeButton = viewer.querySelector('[data-gallery-action="close"]');
+    let currentIndex = 0;
+
+    const showImage = function (index) {
+        currentIndex = (index + item.gallery.length) % item.gallery.length;
+        const photo = item.gallery[currentIndex];
+        viewerImage.src = photo.image;
+        viewerImage.alt = photo.alt || item.title;
+        viewerCaption.textContent = photo.caption || '';
+        viewerCounter.textContent = (currentIndex + 1) + ' / ' + item.gallery.length;
+    };
+
+    const openGallery = function (index) {
+        showImage(index);
+        viewer.hidden = false;
+        viewer.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('article-gallery-open');
+        closeButton.focus();
+    };
+
+    const closeGallery = function () {
+        viewer.hidden = true;
+        viewer.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('article-gallery-open');
+        const returnFocus = root.querySelector('[data-gallery-index="' + currentIndex + '"]');
+        if (returnFocus) returnFocus.focus();
+    };
+
+    root.addEventListener('click', function (event) {
+        const link = event.target.closest && event.target.closest('[data-gallery-index]');
+        if (!link || !root.contains(link)) return;
+        event.preventDefault();
+        openGallery(Number(link.getAttribute('data-gallery-index')) || 0);
+    });
+
+    viewer.addEventListener('click', function (event) {
+        const control = event.target.closest && event.target.closest('[data-gallery-action]');
+        if (!control) {
+            if (event.target === viewer) closeGallery();
+            return;
+        }
+        const action = control.getAttribute('data-gallery-action');
+        if (action === 'close') closeGallery();
+        if (action === 'next') showImage(currentIndex + 1);
+        if (action === 'prev') showImage(currentIndex - 1);
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (viewer.hidden) return;
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            closeGallery();
+        } else if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            showImage(currentIndex + 1);
+        } else if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            showImage(currentIndex - 1);
+        }
+    });
 }
-
 function renderEvent(mount, item) {
     document.title = item.title + ' | WGIH Events';
     mount.innerHTML = `
