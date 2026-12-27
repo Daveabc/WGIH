@@ -1,4 +1,5 @@
 {
   "buildCommand": "echo 'Static HTML deployment'",
-  "outputDirectory": "."
+  "outputDirectory": ".",
+  "cleanUrls": true
 }
