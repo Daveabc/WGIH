@@ -2319,3 +2319,112 @@ body {
         height: clamp(250px, 70vw, 340px) !important;
     }
 }
+
+
+/* MOBILE HERO CAPTION FIT: keep the photo visible and size the caption to the device. */
+@media (max-width: 768px) {
+    .hero-slider .slide .slide-content {
+        top: auto !important;
+        bottom: 44px !important;
+        left: 14px !important;
+        right: 14px !important;
+        width: auto !important;
+        max-width: none !important;
+        transform: none !important;
+        box-sizing: border-box;
+        padding: 11px 13px 10px;
+        border-radius: 10px;
+        background: linear-gradient(90deg, rgba(3, 18, 10, 0.84), rgba(3, 18, 10, 0.62));
+        backdrop-filter: blur(2px);
+    }
+
+    .hero-slider .slide .slide-content h1 {
+        font-size: clamp(16px, 2.5vw, 21px);
+        line-height: 1.12;
+        margin: 0 0 6px;
+    }
+
+    .hero-slider .slide .slide-content p {
+        font-size: 12px;
+        line-height: 1.35;
+        margin: 0 0 8px;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+    }
+
+    .hero-slider .slide .slide-content > div {
+        gap: 6px !important;
+    }
+
+    .hero-slider .slide .slide-content .cta-button {
+        padding: 7px 11px;
+        font-size: 11px;
+        line-height: 1.2;
+        border-radius: 5px;
+    }
+
+    .hero-slider .slide-nav {
+        right: 9px;
+        bottom: 8px;
+        gap: 6px;
+    }
+
+    .hero-slider .slide-nav .nav-prev,
+    .hero-slider .slide-nav .nav-next {
+        width: 28px;
+        height: 28px;
+        font-size: 11px;
+    }
+
+    .hero-slider .slide-indicators {
+        bottom: 13px;
+        gap: 6px;
+    }
+
+    .hero-slider .slide-indicators .indicator {
+        width: 7px;
+        height: 7px;
+    }
+
+    .hero-slider .slide-indicators .indicator.active {
+        width: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-slider .slide .slide-content {
+        bottom: 36px !important;
+        left: 8px !important;
+        right: 8px !important;
+        padding: 8px 10px 9px;
+        border-radius: 8px;
+    }
+
+    .hero-slider .slide .slide-content h1 {
+        font-size: clamp(14px, 4vw, 17px);
+        line-height: 1.12;
+        margin-bottom: 5px;
+    }
+
+    .hero-slider .slide .slide-content p {
+        font-size: 10.5px;
+        line-height: 1.28;
+        margin-bottom: 6px;
+    }
+
+    .hero-slider .slide .slide-content .cta-button {
+        padding: 6px 9px;
+        font-size: 10px;
+    }
+
+    .hero-slider .slide-nav {
+        right: 7px;
+        bottom: 5px;
+    }
+
+    .hero-slider .slide-indicators {
+        bottom: 11px;
+    }
+}
