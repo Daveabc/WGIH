@@ -1509,3 +1509,12 @@ body.article-gallery-open {
         right: 8px;
     }
 }
+
+
+/* NEWS PROSE EDGE ALIGNMENT: consistent paragraph edges on desktop and mobile. */
+.news-article-main .news-article-lead,
+.news-article-main .news-article-section p {
+    text-align: justify;
+    text-align-last: left;
+    hyphens: auto;
+}
