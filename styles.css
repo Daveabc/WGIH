@@ -2434,3 +2434,19 @@ body {
         bottom: 11px;
     }
 }
+
+/* New Year hero artwork: explicitly layer the PNG artwork beneath its caption. */
+.hero-slider .slide img[src*="happy-new-year-2027-"] {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    z-index: 0;
+}
+.hero-slider .slide img[src*="happy-new-year-2027-"] + .slide-overlay {
+    z-index: 1;
+}
+
