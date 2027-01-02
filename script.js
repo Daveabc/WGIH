@@ -1,4 +1,4 @@
-// WGIH Website - Main JavaScript
+﻿// WGIH Website - Main JavaScript
 
 document.addEventListener('DOMContentLoaded', function() {
     initializeSlider();
@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // ===== COMPANY LOGO CAROUSEL =====
 // Duplicates the logo track once so the CSS animation (translateX(-50%)) can
-// loop seamlessly — when the first copy scrolls fully offscreen, the
+// loop seamlessly â€” when the first copy scrolls fully offscreen, the
 // identical second copy is already in its place, so the loop point is
 // invisible to the eye.
 function initializeCompanyCarousel() {
@@ -27,16 +27,23 @@ function initializeSlider() {
     if (!slider) return;
 
     const host = slider.parentElement;
-    const slides = Array.from(slider.querySelectorAll('.slide'));
+    const allSlides = Array.from(slider.querySelectorAll('.slide'));
+    const slides = allSlides.filter(slide => {
+        const src = slide.querySelector('img')?.getAttribute('src') || '';
+        return /happy-new-year-2027-[12]\.png/i.test(src);
+    });
     // Keep the curated Henan College feature as the first slide, regardless of DOM injection order.
     const featuredSlide = slider.querySelector('.slide img[src*="college-slider1.jpg"]');
     if (featuredSlide && featuredSlide.parentElement !== slider.firstElementChild) {
         slider.insertBefore(featuredSlide.parentElement, slider.firstElementChild);
     }
-    const indicators = Array.from(host.querySelectorAll('.slide-indicators .indicator'));
+    const indicators = Array.from(host.querySelectorAll('.slide-indicators .indicator')).slice(0, slides.length);
     const prevBtn = host.querySelector('.nav-prev');
     const nextBtn = host.querySelector('.nav-next');
     if (!slides.length) return;
+    allSlides.forEach(slide => {
+        if (!slides.includes(slide)) slide.classList.remove('active');
+    });
 
     let currentSlide = Math.max(0, slides.findIndex(slide => slide.classList.contains('active')));
     let timer = null;
@@ -97,7 +104,7 @@ function initializeSlider() {
 // ===== NEWS TICKER =====
 // All 3 news items stay visible at all times. Instead of sliding items in
 // and out of view (which only ever showed one at a time), we rotate a
-// "is-live" highlight — a yellow pulse — across the items on an interval so
+// "is-live" highlight â€” a yellow pulse â€” across the items on an interval so
 // the cool animation is kept without hiding the other headlines.
 function initializeNewsTicker() {
     const newsList = document.querySelector('.news-list');
@@ -344,7 +351,7 @@ function initializeAIAgentWidget() {
             // Placeholder response until the AI backend is connected.
             setTimeout(() => {
                 addMessage(
-                    "Thanks! Our WGIH assistant is coming soon — it will answer " +
+                    "Thanks! Our WGIH assistant is coming soon â€” it will answer " +
                     "questions about our services and search the site for you.",
                     'bot'
                 );
@@ -362,3 +369,4 @@ function initializeAIAgentWidget() {
 }
 
 console.log('WGIH Website initialized successfully');
+
