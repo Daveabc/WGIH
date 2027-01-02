@@ -2451,3 +2451,19 @@ body {
     z-index: 1;
 }
 
+/* New Year 2027 homepage slides: explicitly render the complete supplied artwork. */
+.hero-slider .slide img[src*="happy-new-year-2027-1.png"],
+.hero-slider .slide img[src*="happy-new-year-2027-2.png"] {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    background: #071b16 !important;
+}
+.hero-slider .slide.active img[src*="happy-new-year-2027-1.png"],
+.hero-slider .slide.active img[src*="happy-new-year-2027-2.png"] {
+    z-index: 0;
+}
